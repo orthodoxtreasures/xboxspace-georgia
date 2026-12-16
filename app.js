@@ -5,8 +5,8 @@ const SETTINGS = {
   // ჩაწერე CallMeBot-ისგან მიღებული apikey. სანამ ცარიელია, მყიდველს WhatsApp გაეხსნება (ძველი გზა).
   botApiKey: '',
   // Telegram ბოტი: შეკვეთა მყისიერად მოდის Telegram-ზე. token — @BotFather-ისგან, chatId — tg.html გვერდიდან.
-  telegramToken: '',
-  telegramChatId: '',
+  telegramToken: '9278142363:AAH4yw6Mqh5om85DU_32qH1cxTt3M9hubZ8',
+  telegramChatId: '9293393583',
   // ელფოსტა: ყოველი შეკვეთის ასლი ამ მისამართზე (FormSubmit; პირველ შეკვეთაზე მოვა დასადასტურებელი წერილი — დააჭირე „Activate“).
   orderEmail: 'xboxspacegeorgia@gmail.com',
   deliveryFee: 10,            // ფიზიკური ნივთის მიწოდება, ₾
