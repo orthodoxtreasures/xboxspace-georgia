@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>სიახლეები — XBOX SPACE GEORGIA</title>
+<meta name="description" content="გეიმინგ სიახლეები: Xbox, ახალი თამაშები, Game Pass და გათამაშებები — XBOX SPACE GEORGIA.">
+<meta name="theme-color" content="#0a070d">
+<link rel="icon" href="img/crest.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@600;700&family=Fira+Sans+Condensed:ital,wght@0,600;0,800;1,800&family=Noto+Sans+Georgian:wght@400;500;700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#0a070d}
+.nPage{min-height:100vh;background:radial-gradient(70% 40% at 50% 0,rgba(46,232,131,.12),transparent 70%),radial-gradient(50% 40% at 100% 30%,rgba(24,119,242,.08),transparent 70%),#0a070d}
+.nTop{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:12px max(3vw,16px);background:#0c0810;border-bottom:1px solid rgba(255,255,255,.06)}
+.nBrand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.nBrand img{width:40px;filter:drop-shadow(0 2px 10px rgba(227,180,80,.4))}
+.nBrand b{font:800 17px/1 var(--disp);background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.nBrand small{display:block;font:700 8.5px/1 "Fira Sans",sans-serif;letter-spacing:.32em;color:var(--gold2);margin-top:3px}
+.nNav{margin-left:auto;display:flex;gap:8px;align-items:center}
+.nBtn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:12px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);transition:border-color .2s,background .2s}
+.nBtn:hover{border-color:#2ee883;background:rgba(46,232,131,.08)}
+.nBtn svg{width:16px;height:16px}
+.nBtn.gold{border:0;color:#2a1606;background:var(--foil)}
+.nLang{display:flex;border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow:hidden}
+.nLang button{border:0;background:none;color:var(--mute);font:700 12px "Fira Sans",sans-serif;padding:0 10px;min-height:38px;cursor:pointer}
+.nLang button[aria-pressed=true]{background:rgba(46,232,131,.14);color:#2ee883}
+.nHero{max-width:1120px;margin:0 auto;padding:clamp(34px,6vw,72px) max(3vw,16px) clamp(20px,3vw,32px);text-align:center}
+.nEye{display:inline-flex;align-items:center;gap:9px;padding:6px 14px;border-radius:99px;font:700 12px/1.4 "Fira Sans",sans-serif;letter-spacing:.16em;color:#bff7d2;background:rgba(46,232,131,.08);border:1px solid rgba(46,232,131,.32)}
+.nEye i{width:7px;height:7px;border-radius:50%;background:#2ee883;box-shadow:0 0 10px #2ee883;animation:nBl 1.6s infinite}
+@keyframes nBl{50%{opacity:.3}}
+.nHero h1{margin:18px 0 12px;font-family:var(--geo);font-weight:800;font-size:clamp(28px,4.6vw,56px);line-height:1.06;letter-spacing:-.02em}
+.nHero h1 span{display:block;background:linear-gradient(90deg,#2ee883,#a6ffcf 45%,#f7d98a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(46,232,131,.3))}
+.nHero p{margin:0 auto;max-width:620px;color:#cfc3dc;font-size:clamp(14px,1.4vw,16px);line-height:1.65}
+.nLine{width:120px;height:3px;margin:22px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,#2ee883,transparent)}
+.nWrap{max-width:1120px;margin:0 auto;padding:10px max(3vw,16px) 40px}
+.nList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.nCard{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01)),#110c16;border:1px solid rgba(255,255,255,.08);transition:transform .3s,border-color .3s,box-shadow .3s}
+.nCard:hover{transform:translateY(-3px);border-color:rgba(46,232,131,.45);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 30px rgba(46,232,131,.1)}
+.nMedia{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#0b0810;text-decoration:none}
+.nMedia>img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.nCard:hover .nMedia>img{transform:scale(1.04)}
+.nArt{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,rgba(24,119,242,.4),transparent 60%),radial-gradient(circle at 50% 120%,rgba(46,232,131,.35),transparent 60%),linear-gradient(160deg,#151020,#0b0810)}
+.nArt::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/28px 28px}
+.nArt img{position:relative;width:38%;opacity:.95;filter:drop-shadow(0 10px 20px rgba(0,0,0,.6))}
+.nChip{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 7px;border-radius:99px;background:#1877f2;color:#fff;font-size:11.5px;font-weight:700;box-shadow:0 4px 12px rgba(24,119,242,.45)}
+.nChip svg{width:13px;height:13px}
+.nPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:1.5px solid rgba(255,255,255,.6);box-shadow:0 10px 26px rgba(0,0,0,.5);transition:transform .25s,background .25s}
+.nPlay svg{width:24px;height:24px;margin-left:3px}
+.nCard:hover .nPlay{transform:translate(-50%,-50%) scale(1.08);background:#1877f2;border-color:#1877f2}
+.nBody{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;flex:1}
+.nBody time{font-size:12px;letter-spacing:.04em;color:var(--mute)}
+.nBody b{font-size:16px;line-height:1.35}
+.nBody p{margin:0;color:#cfc3dc;font-size:14px;line-height:1.6;white-space:pre-line}
+.nGo{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 16px;border-radius:12px;text-decoration:none;color:#fff;font-size:13.5px;font-weight:700;background:linear-gradient(135deg,#2d8cff,#1361d8);box-shadow:0 8px 20px rgba(24,119,242,.3)}
+.nGo svg{width:15px;height:15px}
+.nEmpty{text-align:center;color:var(--mute);padding:40px 0}
+.nFollow{max-width:1120px;margin:0 auto;padding:0 max(3vw,16px) 60px}
+.nFollowIn{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 20px;border-radius:18px;background:#110c16;border:1px solid rgba(255,255,255,.08)}
+.nFollowIn b{font-size:15px}
+.nSoc{display:flex;gap:8px;flex-wrap:wrap}
+.nSoc a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:12px;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700}
+.nSoc a svg{width:17px;height:17px}
+.nSoc .f{background:#1877f2}.nSoc .i{background:linear-gradient(45deg,#f9a826,#ee2a7b 50%,#8a3ab9)}.nSoc .t{background:#000;border:1px solid rgba(255,255,255,.18)}
+@media(max-width:600px){
+  .nTop{padding:10px 12px;gap:8px}.nBrand img{width:34px}.nBrand b{font-size:14px}.nBrand small{font-size:7px}
+  .nBtn span{display:none}.nBtn{padding:0 11px}
+  .nLang button{padding:0 8px;font-size:11px}
+  .nBody{padding:14px 15px 16px}.nBody b{font-size:15px}
+  .nFollowIn{flex-direction:column;align-items:stretch;text-align:center}.nSoc{display:grid;grid-template-columns:repeat(3,1fr)}.nSoc a{justify-content:center;padding:0 6px;font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){.nEye i{animation:none}}
+</style>
+</head>
+<body>
+<div class="nPage">
+  <header class="nTop">
+    <a class="nBrand" href="index.html"><img src="img/crest.webp" alt=""><span><b>XBOX SPACE</b><small>GEORGIA</small></span></a>
+    <nav class="nNav">
+      <div class="nLang" id="nLang"><button data-l="ka">KA</button><button data-l="en">EN</button><button data-l="ru">RU</button></div>
+      <a class="nBtn gold" href="index.html#catalog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/></svg><span data-n="news.shop">მაღაზია</span></a>
+      <a class="nBtn" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span data-n="news.home">მთავარი</span></a>
+    </nav>
+  </header>
+  <section class="nHero">
+    <span class="nEye"><i></i><span data-n="news.eye">XBOX SPACE · სიახლეები</span></span>
+    <h1><span data-n="news.t1" class="w1" style="display:inline;background:none;-webkit-background-clip:initial;background-clip:initial;color:inherit;filter:none">არ გამოტოვო</span> <span data-n="news.t2">გეიმინგ სიახლეები</span></h1>
+    <p data-n="news.sub"></p>
+    <div class="nLine"></div>
+  </section>
+  <main class="nWrap"><div class="nList" id="nList"></div></main>
+  <section class="nFollow"><div class="nFollowIn"><b data-n="news.follow">გამოგვყევი, რომ არაფერი გამოგრჩეს</b>
+    <div class="nSoc">
+      <a class="f" href="https://www.facebook.com/share/1961zqp3qr/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg>Facebook</a>
+      <a class="i" href="https://www.instagram.com/xbox_spacegeorgia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+      <a class="t" href="https://www.tiktok.com/@xbox_space_georgia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.5 4.5 0 0 1 15.5 3h-3.3v12.6a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a6 6 0 1 0 5.1 5.9V9.3a7.8 7.8 0 0 0 4.5 1.4V7.4a4.5 4.5 0 0 1-3.4-1.6z"/></svg>TikTok</a>
+    </div></div></section>
+</div>
+<script src="news.js"></script>
+<script src="i18n.js"></script>
+<script>
+(() => {
+  const D = window.I18N || {}, LS = ['ka', 'en', 'ru'];
+  let lang = 'ka'; try { const s = localStorage.getItem('xsg-lang'); if (LS.includes(s)) lang = s; } catch (e) {}
+  const t = k => (D[lang] || {})[k] ?? (D.ka || {})[k] ?? k;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const tx = v => v && typeof v === 'object' ? (v[lang] || v.ka || '') : (v || '');
+  const MON = { ka: ['იანვარი','თებერვალი','მარტი','აპრილი','მაისი','ივნისი','ივლისი','აგვისტო','სექტემბერი','ოქტომბერი','ნოემბერი','დეკემბერი'], en: ['January','February','March','April','May','June','July','August','September','October','November','December'], ru: ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'] };
+  const fd = s => { const d = new Date((s || '') + 'T12:00:00'); if (isNaN(d)) return ''; return lang === 'en' ? `${MON.en[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}` : `${d.getDate()} ${MON[lang][d.getMonth()]}, ${d.getFullYear()}`; };
+  const FB = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg>';
+  const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg>';
+  function render() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-n]').forEach(el => { el.textContent = t(el.dataset.n); });
+    document.querySelectorAll('#nLang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
+    const L = (window.NEWS || []).filter(Boolean);
+    document.getElementById('nList').innerHTML = !L.length ? `<p class="nEmpty">${esc(t('news.empty'))}</p>` : L.map(n => {
+      const fb = n.type === 'video' || n.type === 'post', vid = n.type === 'video';
+      const title = tx(n.title) || (vid ? t('news.vidT') : n.type === 'post' ? t('news.postT') : '');
+      const url = n.url ? esc(n.url) : '';
+      const media = n.img ? `<img src="${esc(n.img)}" alt="" loading="lazy">` : (fb ? `<span class="nArt"><img src="img/crest.webp" alt=""></span>` : '');
+      const mediaBox = media ? (url ? `<a class="nMedia" href="${url}" target="_blank" rel="noopener" aria-label="${esc(t('nw.watch'))}">` : '<div class="nMedia">') + media + (fb ? `<span class="nChip">${FB}${esc(t(vid ? 'nw.video' : 'nw.post'))}</span>` : '') + (vid ? `<span class="nPlay">${PLAY}</span>` : '') + (url ? '</a>' : '</div>') : '';
+      const btn = url ? `<a class="nGo" href="${url}" target="_blank" rel="noopener">${vid ? PLAY : fb ? FB : ''}${esc(fb ? t('nw.watch') : t('news.more'))}</a>` : '';
+      return `<article class="nCard">${mediaBox}<div class="nBody">${n.date ? `<time datetime="${esc(n.date)}">${esc(fd(n.date))}</time>` : ''}${title ? `<b>${esc(title)}</b>` : ''}${tx(n.text) ? `<p>${esc(tx(n.text))}</p>` : ''}${btn}</div></article>`;
+    }).join('');
+  }
+  document.getElementById('nLang').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; lang = b.dataset.l; try { localStorage.setItem('xsg-lang', lang); } catch (er) {} render(); });
+  render();
+})();
+</script>
+</body>
+</html>
