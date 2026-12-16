@@ -8,7 +8,7 @@ const SETTINGS = {
   telegramToken: '9278142363:AAH4yw6Mqh5om85DU_32qH1cxTt3M9hubZ8',
   telegramChatId: '9293393583',
   // ელფოსტა: ყოველი შეკვეთის ასლი ამ მისამართზე (FormSubmit; პირველ შეკვეთაზე მოვა დასადასტურებელი წერილი — დააჭირე „Activate“).
-  orderEmail: 'xboxspacegeorgia@gmail.com',
+  orderEmail: '',
   deliveryFee: 10,            // ფიზიკური ნივთის მიწოდება, ₾
   freeDeliveryFrom: 200,      // ამ თანხიდან მიწოდება უფასოა
   slideSeconds: 6,            // სლაიდის ხანგრძლივობა
