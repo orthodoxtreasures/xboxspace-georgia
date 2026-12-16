@@ -4,6 +4,11 @@ const SETTINGS = {
   // შეკვეთის ბოტი (CallMeBot): შეკვეთა ავტომატურად მოდის შენს WhatsApp-ზე.
   // ჩაწერე CallMeBot-ისგან მიღებული apikey. სანამ ცარიელია, მყიდველს WhatsApp გაეხსნება (ძველი გზა).
   botApiKey: '',
+  // Telegram ბოტი: შეკვეთა მყისიერად მოდის Telegram-ზე. token — @BotFather-ისგან, chatId — tg.html გვერდიდან.
+  telegramToken: '',
+  telegramChatId: '',
+  // ელფოსტა: ყოველი შეკვეთის ასლი ამ მისამართზე (FormSubmit; პირველ შეკვეთაზე მოვა დასადასტურებელი წერილი — დააჭირე „Activate“).
+  orderEmail: 'xboxspacegeorgia@gmail.com',
   deliveryFee: 10,            // ფიზიკური ნივთის მიწოდება, ₾
   freeDeliveryFrom: 200,      // ამ თანხიდან მიწოდება უფასოა
   slideSeconds: 6,            // სლაიდის ხანგრძლივობა
@@ -551,6 +556,30 @@ function sendBot() {
   const go = (n) => fetch(url, { mode: 'no-cors', keepalive: true }).catch(() => { if (n < 2) setTimeout(() => go(n + 1), 1500); });
   go(0);
 }
+// შეკვეთის ტექსტი მაღაზიისთვის — ყოველთვის ქართულად
+function shopText() { const prev = lang; lang = 'ka'; const txt = orderText(); lang = prev; return txt; }
+const retry = (fn, n = 0) => fn().catch(() => { if (n < 2) setTimeout(() => retry(fn, n + 1), 1500 * (n + 1)); });
+// Telegram: შეკვეთა პირდაპირ მაღაზიის Telegram-ზე
+function sendTelegram() {
+  const body = new URLSearchParams({ chat_id: SETTINGS.telegramChatId, text: '🛒 ახალი შეკვეთა საიტიდან\n\n' + shopText(), disable_web_page_preview: 'true' });
+  retry(() => fetch(`https://api.telegram.org/bot${SETTINGS.telegramToken}/sendMessage`, { method: 'POST', body, keepalive: true }).then(r => { if (!r.ok) throw r; }));
+}
+// ელფოსტა: შეკვეთის ასლი მაღაზიის მეილზე
+function sendEmail() {
+  const f = $('#orderForm'), tt = totals(), fd = new FormData();
+  const prev = lang; lang = 'ka';
+  fd.append('_subject', `🛒 ახალი შეკვეთა #${orderNo} — ${gel(tt.total).replace(/<[^>]+>/g, '')}`);
+  fd.append('_template', 'table'); fd.append('_captcha', 'false');
+  fd.append('შეკვეთის ნომერი', '#' + orderNo);
+  fd.append('სახელი', f.name.value.trim()); fd.append('ტელეფონი', f.phone.value.trim());
+  fd.append('პროდუქტები', cart.map(i => { const p = byId[i.id]; return `${pname(p)}${i.opt ? ' (' + popt(i.opt) + ')' : ''} × ${i.q} = ${p.price * i.q} ₾`; }).join('\n'));
+  if (tt.phys) fd.append('მიწოდება', tt.del ? tt.del + ' ₾' : 'უფასო');
+  fd.append('სულ', tt.total + ' ₾');
+  if (f.note.value.trim()) fd.append('კომენტარი', f.note.value.trim());
+  fd.append('დრო', new Date().toLocaleString('ka-GE'));
+  lang = prev;
+  retry(() => fetch(`https://formsubmit.co/ajax/${SETTINGS.orderEmail}`, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, keepalive: true }).then(r => { if (!r.ok) throw r; }));
+}
 function confetti() {
   const c = $('#confetti'); if (reduce) return;
   const cols = ['#f9e3a3', '#e3b450', '#7dfc8a', '#b49cff', '#ff5f7a', '#fff'];
@@ -578,7 +607,11 @@ function validate() {
 $('#orderForm').addEventListener('submit', e => {
   e.preventDefault(); if (!validate()) return;
   orderNo = 'XSG-' + String(Date.now()).slice(-5);
-  if (SETTINGS.botApiKey) sendBot(); else openWA();
+  const tg = SETTINGS.telegramToken && SETTINGS.telegramChatId;
+  if (tg) sendTelegram();
+  if (SETTINGS.botApiKey) sendBot();
+  if (SETTINGS.orderEmail) sendEmail();
+  if (!tg && !SETTINGS.botApiKey) openWA();
   $('#ckNo').textContent = `${t('ck.no')}: #${orderNo}`;
   $('#ckBody').hidden = true; $('#ckSteps').hidden = true; $('#ckBar').hidden = true; $('#ckDone').hidden = false; confetti();
   $('.ck').scrollTop = 0;

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Telegram ბოტის დაკავშირება — XBOX SPACE GEORGIA</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0a070d;color:#eee;padding:24px 16px 60px}
+  main{max-width:620px;margin:auto}
+  h1{font-size:24px;margin:0 0 6px;color:#f3d48a}
+  p.lead{color:#aaa;margin:0 0 24px}
+  .st{background:#15101a;border:1px solid #2b2232;border-radius:16px;padding:18px;margin-bottom:14px}
+  .st h2{font-size:17px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+  .st h2 i{font-style:normal;background:#2ee883;color:#06210f;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-weight:800;flex:none}
+  ol{margin:6px 0 0;padding-left:20px;color:#ccc}
+  code{background:#231a2a;padding:2px 6px;border-radius:6px;color:#f3d48a}
+  input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #3a2f42;background:#0e0a12;color:#fff;font:15px monospace;margin-top:8px}
+  button{margin-top:12px;padding:13px 18px;border:0;border-radius:12px;background:#2ee883;color:#06210f;font-weight:800;font-size:15px;cursor:pointer;width:100%}
+  button.sec{background:#2b2232;color:#eee}
+  button:disabled{opacity:.5;cursor:default}
+  .chat{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid #3a2f42;border-radius:12px;margin-top:8px;cursor:pointer}
+  .chat.on{border-color:#2ee883;background:#11261a}
+  .msg{margin-top:10px;font-size:14px}
+  .ok{color:#2ee883}.err{color:#ff6b6b}
+  pre{white-space:pre-wrap;word-break:break-all;background:#0e0a12;border:1px solid #3a2f42;border-radius:12px;padding:12px;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Telegram ბოტის დაკავშირება</h1>
+  <p class="lead">ამის შემდეგ ყოველი შეკვეთა საიტიდან მყისიერად მოგივა Telegram-ზე. ტოკენი არსად ინახება, მხოლოდ ამ გვერდზე გამოიყენება.</p>
+
+  <section class="st"><h2><i>1</i>შექმენი ბოტი</h2>
+    <ol>
+      <li>Telegram-ში გახსენი <code>@BotFather</code> და დააჭირე Start.</li>
+      <li>გაუგზავნე <code>/newbot</code>.</li>
+      <li>დაარქვი სახელი (მაგ. <code>XBOX SPACE შეკვეთები</code>) და მომხმარებლის სახელი, რომელიც <code>bot</code>-ით მთავრდება (მაგ. <code>xboxspace_orders_bot</code>).</li>
+      <li>BotFather მოგცემს ტოკენს, ასეთს: <code>123456789:AAH…</code>. დააკოპირე.</li>
+    </ol>
+  </section>
+
+  <section class="st"><h2><i>2</i>ჩასვი ტოკენი</h2>
+    <input id="tok" placeholder="123456789:AA..." autocomplete="off" spellcheck="false">
+  </section>
+
+  <section class="st"><h2><i>3</i>მიწერე შენს ბოტს</h2>
+    <p style="margin:0;color:#ccc">Telegram-ში გახსენი შენი ახალი ბოტი, დააჭირე <b>Start</b> და გაუგზავნე ნებისმიერი შეტყობინება (მაგ. „გამარჯობა“). თუ შეკვეთები ჯგუფში გინდა, ბოტი ჯგუფში დაამატე და იქ მიწერე.</p>
+    <button id="find">ჩატის პოვნა</button>
+    <div id="chats"></div>
+    <div class="msg" id="m1"></div>
+  </section>
+
+  <section class="st"><h2><i>4</i>სატესტო შეტყობინება</h2>
+    <button id="test" class="sec" disabled>სატესტო შეკვეთის გაგზავნა</button>
+    <div class="msg" id="m2"></div>
+  </section>
+
+  <section class="st" id="res" hidden><h2><i>✓</i>მზადაა</h2>
+    <p style="margin:0 0 8px;color:#ccc">ეს ორი მნიშვნელობა ჩაწერე <code>app.js</code>-ში, SETTINGS-ის <code>telegramToken</code> და <code>telegramChatId</code> ველებში (ან გაუგზავნე იმას, ვინც საიტს გიწყობს):</p>
+    <pre id="out"></pre>
+    <button id="copy" class="sec">დაკოპირება</button>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+let chat = null;
+const tok = () => $('#tok').value.trim();
+const api = (m, p) => fetch(`https://api.telegram.org/bot${tok()}/${m}`, { method: 'POST', body: new URLSearchParams(p || {}) }).then(r => r.json());
+const say = (el, t, ok) => { el.textContent = t; el.className = 'msg ' + (ok ? 'ok' : 'err'); };
+$('#find').onclick = async () => {
+  const m = $('#m1'); $('#chats').innerHTML = '';
+  if (!/^\d+:[\w-]{30,}$/.test(tok())) return say(m, 'ტოკენი არასწორია — დააკოპირე სრულად BotFather-ის შეტყობინებიდან.');
+  say(m, 'ვეძებ…', true);
+  try {
+    const me = await api('getMe'); if (!me.ok) return say(m, 'ტოკენი არ მუშაობს: ' + (me.description || ''));
+    await api('deleteWebhook');
+    const u = await api('getUpdates'); if (!u.ok) return say(m, 'შეცდომა: ' + (u.description || ''));
+    const seen = new Map();
+    u.result.forEach(x => { const c = (x.message || x.channel_post || x.my_chat_member || x.edited_message || {}).chat; if (c) seen.set(c.id, c); });
+    if (!seen.size) return say(m, `ბოტი @${me.result.username} ნაპოვნია, მაგრამ შეტყობინება ჯერ არ მიუღია. მიწერე მას Telegram-ში და კიდევ დააჭირე „ჩატის პოვნა“.`);
+    say(m, 'აირჩიე ჩატი, სადაც შეკვეთები მოვა:', true);
+    [...seen.values()].forEach((c, i) => {
+      const d = document.createElement('div'); d.className = 'chat';
+      d.innerHTML = `<span>${(c.title || [c.first_name, c.last_name].filter(Boolean).join(' ') || c.username || 'ჩატი').replace(/</g, '&lt;')}</span><small>${c.type === 'private' ? 'პირადი' : 'ჯგუფი'}</small>`;
+      d.onclick = () => { document.querySelectorAll('.chat').forEach(x => x.classList.remove('on')); d.classList.add('on'); chat = c.id; $('#test').disabled = false; };
+      $('#chats').appendChild(d); if (i === 0) d.click();
+    });
+  } catch (e) { say(m, 'ინტერნეტთან კავშირი ვერ მოხერხდა. სცადე თავიდან.'); }
+};
+$('#test').onclick = async () => {
+  const m = $('#m2');
+  try {
+    const r = await api('sendMessage', { chat_id: chat, text: '🛒 სატესტო შეკვეთა — XBOX SPACE GEORGIA\n\nთუ ამას ხედავ, ბოტი მუშაობს ✅' });
+    if (!r.ok) return say(m, 'ვერ გაიგზავნა: ' + (r.description || ''));
+    say(m, 'გაიგზავნა! შეამოწმე Telegram.', true);
+    $('#out').textContent = `telegramToken: '${tok()}',\ntelegramChatId: '${chat}',`; $('#res').hidden = false;
+  } catch (e) { say(m, 'ინტერნეტთან კავშირი ვერ მოხერხდა.'); }
+};
+$('#copy').onclick = () => navigator.clipboard.writeText($('#out').textContent).then(() => $('#copy').textContent = 'დაკოპირდა ✓');
+</script>
+</body>
+</html>
