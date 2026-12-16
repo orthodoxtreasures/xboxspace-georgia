@@ -2,13 +2,14 @@
 <html lang="ka">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b070e">
 <title>ადმინ პანელი — XBOX SPACE GEORGIA</title>
 <link rel="icon" href="img/crest.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="admin.css?v=2">
 </head>
 <body>
 
@@ -17,9 +18,11 @@
   <form class="lBox" id="loginForm">
     <img src="img/crest.webp" alt="" class="lCrest">
     <h1>ადმინ პანელი</h1>
-    <p id="loginHint">შეიყვანე პაროლი</p>
-    <input type="password" id="pass" placeholder="პაროლი" autocomplete="current-password" required>
-    <input type="password" id="pass2" placeholder="გაიმეორე პაროლი" autocomplete="new-password" hidden>
+    <p>XBOX SPACE GEORGIA</p>
+    <div class="pwWrap">
+      <input type="password" id="pass" placeholder="პაროლი" autocomplete="current-password" required>
+      <button type="button" class="pwEye" id="pwEye" aria-label="პაროლის ჩვენება"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    </div>
     <p class="err" id="loginErr" hidden></p>
     <button class="btn gold" type="submit" id="loginBtn">შესვლა</button>
     <a href="index.html" class="lBack">← საიტზე დაბრუნება</a>
@@ -29,11 +32,10 @@
 <!-- პანელი -->
 <div class="app" id="app" hidden>
   <header class="top">
-    <a href="index.html" class="brand"><img src="img/crest.webp" alt=""><span><b>XBOX SPACE</b><small>ადმინ პანელი</small></span></a>
-    <span class="dirty" id="dirty" hidden>● შეუნახავი ცვლილებები</span>
+    <a href="index.html" class="brand" target="_blank"><img src="img/crest.webp" alt=""><span><b>XBOX SPACE</b><small>ადმინ პანელი</small></span></a>
+    <span class="dirty" id="dirty" hidden><i></i><span>გამოუქვეყნებელი ცვლილებები</span></span>
     <div class="tActs">
       <button class="btn ghost" id="previewBtn" title="ნახე საიტზე, სანამ გამოაქვეყნებ"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span>გადახედვა</span></button>
-      <button class="btn ghost" id="downloadBtn" title="products.js ფაილის ჩამოტვირთვა"><svg viewBox="0 0 24 24"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg><span>ჩამოტვირთვა</span></button>
       <button class="btn gold" id="publishBtn"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>გამოქვეყნება</span></button>
       <button class="ibtn" id="settingsBtn" title="პარამეტრები"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       <button class="ibtn" id="logoutBtn" title="გასვლა"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
@@ -44,11 +46,15 @@
     <!-- სია -->
     <aside class="side" id="side">
       <div class="sHead">
-        <div class="stats" id="stats"></div>
-        <button class="btn gold wide" id="addBtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>ახალი პროდუქტი</button>
-        <input type="search" id="q" placeholder="ძიება…">
+        <div class="kpis" id="kpis"></div>
+        <div class="sBtns">
+          <button class="btn gold" id="addBtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>დამატება</button>
+          <button class="btn ghost" id="bulkBtn"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>ფასები და აქციები</button>
+        </div>
+        <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" placeholder="ძიება სახელით…"></div>
         <div class="fChips" id="fChips"></div>
       </div>
+      <p class="dragHint">⠿ გადაათრიე, რომ რიგი შეცვალო — ასე გამოჩნდება საიტზეც</p>
       <div class="list" id="list"></div>
     </aside>
 
@@ -57,7 +63,7 @@
       <div class="edEmpty" id="edEmpty">
         <img src="img/crest.webp" alt="">
         <h2>აირჩიე პროდუქტი ან დაამატე ახალი</h2>
-        <p>აქ შეცვლი სახელს, ფასს, ფოტოებს, აღწერას, ჟანრს და YouTube ტრეილერს. ცვლილებები ჯერ ინახება შენს ბრაუზერში, საიტზე კი ჩნდება „გამოქვეყნების“ შემდეგ.</p>
+        <p>აქ შეცვლი ფასს, ფასდაკლებას, ფოტოებს, აღწერას და ტრეილერს. ცვლილებები ჯერ ინახება ამ ბრაუზერში, საიტზე კი ჩნდება <b>„გამოქვეყნების“</b> შემდეგ.</p>
       </div>
       <form class="edForm" id="edForm" hidden autocomplete="off">
         <div class="edTop">
@@ -67,20 +73,41 @@
           <div class="edActs">
             <button type="button" class="ibtn" id="upBtn" title="ზემოთ აწევა"><svg viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg></button>
             <button type="button" class="ibtn" id="downBtn" title="ქვემოთ ჩამოწევა"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+            <button type="button" class="ibtn" id="topBtn" title="სიის თავში"><svg viewBox="0 0 24 24"><path d="M5 4h14M12 20V9M7 13l5-5 5 5"/></svg></button>
             <button type="button" class="ibtn" id="dupBtn" title="დუბლირება"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button>
             <button type="button" class="ibtn danger" id="delBtn" title="წაშლა"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>
           </div>
         </div>
 
         <nav class="tabs" id="tabs">
-          <button type="button" data-tab="main" aria-selected="true">მთავარი</button>
-          <button type="button" data-tab="text">აღწერა</button>
-          <button type="button" data-tab="media">ფოტოები</button>
-          <button type="button" data-tab="trailer">ტრეილერი</button>
+          <button type="button" data-tab="main" aria-selected="true">💰 ფასი და მთავარი</button>
+          <button type="button" data-tab="media">📷 ფოტოები</button>
+          <button type="button" data-tab="text">📝 აღწერა</button>
+          <button type="button" data-tab="trailer">▶ ტრეილერი</button>
         </nav>
 
         <!-- მთავარი -->
         <div class="pane" data-pane="main">
+          <div class="priceCard">
+            <div class="pcIn">
+              <div class="pcHead"><h3>ფასი</h3>
+                <label class="tg"><input type="checkbox" id="saleOn"><i></i><span>ფასდაკლება</span></label>
+              </div>
+              <div class="pcRow">
+                <label class="f big"><span id="priceLbl">ფასი, ₾</span><div class="money"><input name="price" type="number" inputmode="decimal" min="0" step="0.01" required><b>₾</b></div></label>
+                <label class="f big saleF oldF"><span>ძველი ფასი, ₾ <em>გადახაზული</em></span><div class="money"><input name="old" type="number" inputmode="decimal" min="0" step="0.01"><b>₾</b></div></label>
+                <label class="f big saleF"><span>ფასდაკლება</span><div class="money"><input id="pct" type="number" inputmode="decimal" min="1" max="95" step="1"><b>%</b></div></label>
+              </div>
+              <div class="pctChips saleF" id="pctChips"><span>სწრაფად:</span><button type="button" data-p="5">−5%</button><button type="button" data-p="10">−10%</button><button type="button" data-p="15">−15%</button><button type="button" data-p="20">−20%</button><button type="button" data-p="25">−25%</button><button type="button" data-p="30">−30%</button><button type="button" data-p="40">−40%</button><button type="button" data-p="50">−50%</button></div>
+              <label class="f"><span>აქციის / ნიშნის სახელი <em>ჩანს სურათზე, მაგ. „Black Friday“ ან „ახალი“</em></span><input name="badge" maxlength="30" placeholder="ცარიელი = ნიშანი არ აქვს"></label>
+              <div class="bChips" id="bChips"></div>
+            </div>
+            <div class="pcPrev">
+              <span class="pvLbl">ასე გამოჩნდება საიტზე</span>
+              <div class="pvCard" id="pvCard"></div>
+            </div>
+          </div>
+
           <div class="row2">
             <label class="f"><span>სახელი (ქართ.)</span><input name="name" required></label>
             <label class="f"><span>პლატფორმა</span><input name="platform" placeholder="Xbox Series X|S / Xbox One"></label>
@@ -88,11 +115,6 @@
           <div class="row2">
             <label class="f"><span>სახელი (English)</span><input name="nameEn" placeholder="ცარიელი = ქართული სახელი"></label>
             <label class="f"><span>სახელი (Русский)</span><input name="nameRu" placeholder="ცარიელი = ქართული სახელი"></label>
-          </div>
-          <div class="row3">
-            <label class="f"><span>ფასი, ₾</span><input name="price" type="number" min="0" step="0.01" required></label>
-            <label class="f"><span>ძველი ფასი, ₾ <em>ფასდაკლებისთვის</em></span><input name="old" type="number" min="0" step="0.01"></label>
-            <label class="f"><span>ნიშანი სურათზე</span><input name="badge" list="badges" placeholder="მაგ. ახალი"><datalist id="badges"><option>ფასდაკლება</option><option>ახალი</option><option>ჰიტი</option><option>Winter Sale ❄️</option><option>საუკეთესო ფასი</option></datalist></label>
           </div>
           <div class="f"><span>კატეგორია</span>
             <div class="seg" id="catSeg">
@@ -105,18 +127,34 @@
           <div class="f" id="platRow"><span>კონსოლი (თამაშისთვის)</span>
             <div class="checks"><label><input type="checkbox" name="c_series"> Xbox Series X|S</label><label><input type="checkbox" name="c_one"> Xbox One</label></div>
           </div>
-          <div class="checks big">
-            <label class="tg"><input type="checkbox" name="top"><i></i>ბესტსელერი (ჩანს ზემოთ)</label>
-            <label class="tg"><input type="checkbox" name="physical"><i></i>ფიზიკური ნივთი (მიწოდებით)</label>
+          <div class="toggles">
+            <label class="tg"><input type="checkbox" name="top"><i></i><span>⭐ ბესტსელერი <small>ჩანს ზემოთ</small></span></label>
+            <label class="tg"><input type="checkbox" name="physical"><i></i><span>📦 ფიზიკური ნივთი <small>მიწოდებით</small></span></label>
+            <label class="tg"><input type="checkbox" name="hidden"><i></i><span>🙈 დამალვა საიტიდან <small>მაგ. მარაგში არ არის</small></span></label>
           </div>
           <label class="f"><span>ვარიანტები / ფერები <em>მძიმით გამოყავი, მაგ.: შავი, თეთრი</em></span><input name="options" placeholder="ცარიელი = ვარიანტები არ აქვს"></label>
         </div>
 
+        <!-- ფოტოები -->
+        <div class="pane" data-pane="media" hidden>
+          <div class="f"><span>მთავარი ფოტო <em>კატალოგში და პროდუქტის გვერდზე</em></span>
+            <label class="drop cover" id="coverBox"><input type="file" accept="image/*" id="coverFile" hidden></label>
+            <div class="mActs"><label class="btn ghost"><input type="file" accept="image/*" id="coverFile2" hidden><svg viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>ფოტოს შეცვლა</label><button type="button" class="btn ghost" id="coverDel">წაშლა</button></div>
+          </div>
+          <div class="f"><span>გალერეა <em>გადაათრიე რიგის შესაცვლელად · ★ = მთავარად დაყენება</em></span>
+            <div class="gal" id="gal"></div>
+            <label class="drop small" id="galDrop"><input type="file" accept="image/*" id="galFile" multiple hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><b>ფოტოების დამატება</b><small>დააჭირე ან ჩააგდე აქ · რამდენიმე ერთად</small></label>
+          </div>
+          <div class="qual" id="qualRow"><span>ხარისხი:</span>
+            <button type="button" data-q="hq">მაღალი (2560px)</button><button type="button" data-q="max">მაქსიმალური (3200px)</button><button type="button" data-q="std">სტანდარტული (1600px)</button></div>
+          <p class="note">ფოტოები ინახება WebP ფორმატში მაღალ ხარისხში — მკვეთრია, თან საიტი სწრაფად იტვირთება.</p>
+        </div>
+
         <!-- აღწერა -->
         <div class="pane" data-pane="text" hidden>
-          <div class="f"><span>ჟანრი</span><div class="gChips" id="gChips"></div></div>
+          <div class="f"><span>ჟანრი <em>მხოლოდ თამაშებისთვის</em></span><div class="gChips" id="gChips"></div></div>
           <label class="f"><span>მოკლე აღწერა (ქართ.) <em>ბარათზე და სათაურის ქვეშ</em></span><textarea name="desc" rows="2"></textarea></label>
-          <label class="f"><span>სრული აღწერა (ქართ.) <em>პროდუქტის გვერდზე, „თამაშის შესახებ“</em></span><textarea name="about" rows="6"></textarea></label>
+          <label class="f"><span>სრული აღწერა (ქართ.) <em>პროდუქტის გვერდზე</em></span><textarea name="about" rows="7"></textarea></label>
           <details class="tr"><summary>English თარგმანი</summary>
             <label class="f"><span>Short description</span><textarea name="descEn" rows="2"></textarea></label>
             <label class="f"><span>Full description</span><textarea name="aboutEn" rows="5"></textarea></label>
@@ -127,48 +165,82 @@
           </details>
         </div>
 
-        <!-- ფოტოები -->
-        <div class="pane" data-pane="media" hidden>
-          <div class="f"><span>მთავარი ფოტო <em>კატალოგში და გვერდზე. ნებისმიერი ზომა — სრულად ჩაჯდება</em></span>
-            <div class="cover" id="coverBox"></div>
-            <div class="mActs"><label class="btn ghost"><input type="file" accept="image/*" id="coverFile" hidden>ფოტოს ატვირთვა</label><button type="button" class="btn ghost" id="coverDel">წაშლა</button></div>
-          </div>
-          <div class="f"><span>გალერეა <em>დამატებითი ფოტოები პროდუქტის გვერდზე · ★ = მთავარად დაყენება</em></span>
-            <div class="gal" id="gal"></div>
-            <div class="mActs"><label class="btn ghost"><input type="file" accept="image/*" id="galFile" multiple hidden>ფოტოების დამატება</label></div>
-          </div>
-          <p class="note">ფოტოები ავტომატურად მცირდება და იკუმშება (WebP), რომ საიტი სწრაფად ჩაიტვირთოს.</p>
-        </div>
-
         <!-- ტრეილერი -->
         <div class="pane" data-pane="trailer" hidden>
           <label class="f"><span>YouTube ტრეილერის ბმული</span><input name="trailer" placeholder="https://www.youtube.com/watch?v=…"></label>
           <div class="ytPrev" id="ytPrev"></div>
-          <p class="note">ჩასვი YouTube-ის ნებისმიერი ბმული (watch, youtu.be ან shorts). თუ ცარიელია, თამაშის გვერდზე გამოჩნდება ღილაკი „ტრეილერის ნახვა YouTube-ზე“.</p>
+          <p class="note">ჩასვი YouTube-ის ნებისმიერი ბმული (watch, youtu.be ან shorts).</p>
         </div>
       </form>
     </section>
   </div>
 </div>
 
+<!-- ახალი პროდუქტის ტიპი -->
+<div class="modal" id="addModal" hidden>
+  <div class="mBox">
+    <h2>რას ამატებ?</h2>
+    <div class="types" id="types">
+      <button type="button" data-t="accessories"><span>🔋</span><b>აქსესუარი</b><small>სადგამი, ბატარეა, კაბელი…</small></button>
+      <button type="button" data-t="controllers"><span>🕹️</span><b>კონტროლერი</b><small>ჯოისტიკი</small></button>
+      <button type="button" data-t="games"><span>🎮</span><b>თამაში</b><small>Xbox Series / One</small></button>
+      <button type="button" data-t="gamepass"><span>🟢</span><b>Game Pass</b><small>გამოწერა</small></button>
+    </div>
+    <div class="mBtns"><button type="button" class="btn ghost" data-x>გაუქმება</button></div>
+  </div>
+</div>
+
+<!-- ფასები და აქციები -->
+<div class="modal sheet" id="bulkModal" hidden>
+  <div class="mBox wide">
+    <div class="bkTop">
+      <h2>ფასები და აქციები</h2>
+      <button type="button" class="ibtn" data-x title="დახურვა"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="bkFilter">
+      <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="bq" placeholder="ძიება…"></div>
+      <div class="fChips" id="bChipsF"></div>
+    </div>
+    <div class="bkBar" id="bkBar">
+      <label class="chk"><input type="checkbox" id="bAll"> <span id="bCount">მონიშნე ყველა</span></label>
+      <div class="bkAct">
+        <div class="money sm"><input type="number" id="bPct" min="1" max="95" placeholder="20"><b>%</b></div>
+        <input id="bName" placeholder="აქციის სახელი, მაგ. Black Friday" maxlength="30">
+        <button type="button" class="btn gold" id="bApply">ფასდაკლების ჩაშვება</button>
+        <button type="button" class="btn ghost" id="bRemove">ფასდაკლების მოხსნა</button>
+      </div>
+      <div class="bkAct">
+        <span class="lbl">ფასის კორექტირება:</span>
+        <div class="money sm"><input type="number" id="bAdj" step="0.5" placeholder="10"><b id="bAdjU">%</b></div>
+        <div class="seg2" id="bAdjMode"><button type="button" data-m="pct" aria-pressed="true">%</button><button type="button" data-m="gel" aria-pressed="false">₾</button></div>
+        <button type="button" class="btn ghost" id="bAdjGo">გამოყენება</button>
+      </div>
+    </div>
+    <div class="bkTable" id="bkTable"></div>
+  </div>
+</div>
+
 <!-- პარამეტრები -->
 <div class="modal" id="setModal" hidden>
   <form class="mBox" id="setForm">
-    <h2>გამოქვეყნების პარამეტრები</h2>
-    <p class="note">„გამოქვეყნება“ ცვლილებებს პირდაპირ შენს GitHub საცავში ტვირთავს და საიტი 1–2 წუთში განახლდება. საჭიროა GitHub-ის ტოკენი, რომელსაც <b>Contents: Read and write</b> უფლება აქვს მხოლოდ ამ საცავზე.</p>
-    <div class="row2">
-      <label class="f"><span>GitHub მომხმარებელი</span><input name="owner" placeholder="მაგ. xboxspace"></label>
-      <label class="f"><span>საცავი (repository)</span><input name="repo" placeholder="მაგ. xboxspace-site"></label>
-    </div>
-    <div class="row2">
-      <label class="f"><span>ბრენჩი</span><input name="branch" placeholder="main"></label>
-      <label class="f"><span>საქაღალდე საცავში <em>თუ საიტი ფესვშია, ცარიელი</em></span><input name="dir" placeholder=""></label>
-    </div>
-    <label class="f"><span>GitHub ტოკენი <em>ინახება მხოლოდ ამ ბრაუზერში</em></span><input name="token" type="password" placeholder="github_pat_…"></label>
-    <hr>
-    <label class="f"><span>ახალი პაროლი პანელისთვის <em>ცარიელი = არ იცვლება</em></span><input name="newpass" type="password" autocomplete="new-password"></label>
+    <h2>პარამეტრები</h2>
+    <p class="note">„გამოქვეყნება“ ცვლილებებს პირდაპირ შენს GitHub საცავში ტვირთავს და საიტი 1–2 წუთში განახლდება. ამისთვის ერთხელ საჭიროა GitHub ტოკენი — <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">შექმენი აქ</a>: Repository access → <b>Only select repositories → xboxspace-georgia</b>, Permissions → <b>Contents: Read and write</b>.</p>
+    <label class="f"><span>GitHub ტოკენი <em>ინახება მხოლოდ ამ ბრაუზერში</em></span><input name="token" type="password" placeholder="github_pat_…" autocomplete="off"></label>
+    <div class="tokRow"><button type="button" class="btn ghost" id="tokTest">ტოკენის შემოწმება</button><span id="tokRes"></span></div>
+    <details class="tr"><summary>საცავის პარამეტრები</summary>
+      <div class="row2">
+        <label class="f"><span>GitHub მომხმარებელი</span><input name="owner"></label>
+        <label class="f"><span>საცავი</span><input name="repo"></label>
+      </div>
+      <div class="row2">
+        <label class="f"><span>ბრენჩი</span><input name="branch"></label>
+        <label class="f"><span>საქაღალდე <em>ფესვი = ცარიელი</em></span><input name="dir"></label>
+      </div>
+    </details>
     <div class="mBtns"><button type="button" class="btn ghost" data-x>დახურვა</button><button class="btn gold">შენახვა</button></div>
-    <button type="button" class="btn danger wide" id="resetDraft">ცვლილებების გაუქმება (დაბრუნება გამოქვეყნებულ ვერსიაზე)</button>
+    <hr>
+    <button type="button" class="btn ghost wide" id="downloadBtn"><svg viewBox="0 0 24 24"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>products.js-ის ჩამოტვირთვა (სარეზერვო ასლი)</button>
+    <button type="button" class="btn danger wide" id="resetDraft">გამოუქვეყნებელი ცვლილებების გაუქმება</button>
   </form>
 </div>
 
@@ -176,6 +248,7 @@
 <div class="modal" id="pubModal" hidden>
   <div class="mBox">
     <h2 id="pubT">გამოქვეყნება</h2>
+    <div class="pubBar"><i id="pubProg"></i></div>
     <div class="pubLog" id="pubLog"></div>
     <div class="mBtns"><button type="button" class="btn gold" data-x id="pubClose">დახურვა</button></div>
   </div>
@@ -184,6 +257,6 @@
 <div class="toast" id="toast"></div>
 
 <script src="products.js"></script>
-<script src="admin.js"></script>
+<script src="admin.js?v=2"></script>
 </body>
 </html>

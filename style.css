@@ -1887,3 +1887,14 @@ html{scrollbar-gutter:stable}
 .ppMedia .vMain,.pm .vMain,.vMain{touch-action:pan-x pan-y pinch-zoom}
 .vTrack{touch-action:pan-x pan-y pinch-zoom}
 #pmodal{contain:layout paint}
+/* v50 — შეკვეთა: მობილურზე ჯერ ფორმა (სახელი, ტელეფონი), პროდუქცია ქვემოთ */
+.ckMini{display:none}
+@media (max-width:860px){
+  .ckBody{display:flex;flex-direction:column}
+  .ckRight{order:-1}
+  .ckMini{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(227,180,80,.32);background:linear-gradient(135deg,rgba(227,180,80,.12),rgba(227,180,80,.03));color:var(--ink);font:700 14px var(--geo);cursor:pointer;text-align:left}
+  .ckMini #ckMiniT{flex:1}
+  .ckMini b{font:800 18px var(--disp);color:var(--gold2)}
+  .ckMini svg{width:18px;height:18px;color:var(--mute)}
+  .ckRight .oH{margin-top:4px}
+}

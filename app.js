@@ -25,7 +25,7 @@ const SETTINGS = {
 
 {
 document.documentElement.classList.add('js');
-const P = window.PRODUCTS || [];
+const P = (window.PRODUCTS || []).filter(p => !p.hidden);
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -532,6 +532,7 @@ function renderCart() {
     (tt.phys ? `<div><span>${esc(t('sum.del'))}</span><span>${tt.del ? gel(tt.del) : esc(t('sum.free'))}</span></div>` : '') +
     `<div class="tot"><span>${esc(t('sum.total'))}</span><span>${gel(tt.total)}</span></div>`;
   $('#ckBarTot').textContent = gel(tt.total).replace(/<[^>]+>/g, ''); $('#ckBar').hidden = $('#ckBody').hidden;
+  $('#ckMiniT').textContent = `${t('ck.your')} · ${n}`; $('#ckMiniTot').textContent = $('#ckBarTot').textContent;
   ckStep();
 }
 function ckStep() {
@@ -540,6 +541,7 @@ function ckStep() {
   $$('#ckSteps li').forEach((li, i) => { li.classList.toggle('on', i < st); li.classList.toggle('cur', i === st - 1); });
 }
 $('#orderForm').addEventListener('input', ckStep); $('#orderForm').addEventListener('focusin', ckStep);
+$('#ckMini').addEventListener('click', () => $('.ckLeft').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }));
 $('#ckShop').addEventListener('click', () => { close('#cart'); $('#catalog').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
 $('#ckBack').addEventListener('click', () => { $('#ckDone').hidden = true; close('#cart'); });
 let orderNo = '';
@@ -602,6 +604,7 @@ function validate() {
   if (!f.name.value.trim()) m = t('err.name');
   else if (f.phone.value.replace(/\D/g, '').length < 9) m = t('err.phone');
   err.textContent = m; err.hidden = !m;
+  if (m) { const el = !f.name.value.trim() ? f.name : f.phone; el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); setTimeout(() => el.focus({ preventScroll: true }), 250); }
   return !m;
 }
 $('#orderForm').addEventListener('submit', e => {
