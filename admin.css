@@ -337,3 +337,4 @@ details.tr .f+.f,details.tr .row2+.row2{margin-top:10px}
   .bkAct .money.sm input{width:100%}
   .bkAct .btn{white-space:normal;line-height:1.2;text-align:center}
 }
+.mBox .btn.wide{white-space:normal;line-height:1.25;text-align:center;padding:10px 16px}
