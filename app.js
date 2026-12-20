@@ -68,7 +68,7 @@ function art(p) {
   const mono = (p.name.match(/[A-Z0-9]/g) || ['X']).slice(0, 2).join('');
   return `<span class="art" style="--h:${hue};--h2:${hue2}"><span class="mono">${esc(mono)}</span><span class="an">${esc(pname(p))}</span></span>`;
 }
-const thumb = src => /^img\/(?!t\/|up\/)[^?]+\.webp$/.test(src || '') ? 'img/t/' + src.slice(4) : src;
+const thumb = src => /^img\/(?!t\/)[^?]+\.(webp|jpg)$/.test(src || '') ? 'img/t/' + src.slice(4) : src;
 const cmedia = p => p.card ? `<span class="cStage"></span><img class="mfg cut" src="${esc(thumb(p.card))}" data-full="${esc(p.card)}" alt="" loading="lazy" decoding="async">` : media(p, true);
 const media = (p, sm) => { if (!p.img) return art(p); const u = esc(sm ? thumb(p.img) : p.img);
   return `<img class="mbg" src="${u}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="mfg" src="${u}" data-full="${esc(p.img)}" alt="" loading="lazy" decoding="async">`; };

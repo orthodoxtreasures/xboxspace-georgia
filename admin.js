@@ -9,7 +9,9 @@ const GH_DEFAULT = { owner: 'orthodoxtreasures', repo: 'xboxspace-georgia', bran
 const GENRES = [['action', 'ექშენი'], ['adventure', 'თავგადასავალი'], ['racing', 'რბოლა'], ['sports', 'სპორტი'], ['football', 'ფეხბურთი'], ['fighting', 'საბრძოლო'], ['shooter', 'შუტერი'], ['rpg', 'RPG'], ['openworld', 'ღია სამყარო'], ['strategy', 'სტრატეგია'], ['family', 'საოჯახო'], ['coop', 'მულტიპლეიერი'], ['horror', 'საშინელება'], ['simulation', 'სიმულატორი']];
 const GROUPS = [['all', 'ყველა'], ['games', 'თამაშები'], ['gamepass', 'Game Pass'], ['acc', 'აქსესუარები'], ['sale', 'ფასდაკლებით'], ['hidden', 'დამალული']];
 const BADGES = ['ფასდაკლება', 'Black Friday', 'Winter Sale ❄️', 'ახალი წლის აქცია 🎄', 'საუკეთესო ფასი', 'ახალი', 'ჰიტი', 'ლიმიტირებული'];
-const QUAL = { std: [1600, .88], hq: [2560, .92], max: [3200, .95] };
+const QUAL = { std: [1600, .86], hq: [2000, .88], max: [2800, .92] };
+// კატალოგის ბარათისთვის მსუბუქი ასლი (img/t/...) — სუსტ ტელეფონზეც სწრაფად იტვირთება
+const thumbPath = p => /^img\/up\//.test(p || '') ? 'img/t/' + p.slice(4) : null;
 const SALE_LIKE = b => b && !['ახალი', 'ჰიტი', '3 თვე', '6 თვე', 'ლიმიტირებული'].includes(b);
 let ORIGINAL = JSON.parse(JSON.stringify(window.PRODUCTS || []));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -289,7 +291,7 @@ async function addImage(file) {
   const p = cur(), im = await decode(file), [max, q] = QUAL[load(LS.q, 'hq')] || QUAL.hq;
   const d = encode(im, max, q), ext = d.startsWith('data:image/webp') ? 'webp' : 'jpg';
   const path = `img/up/${slug(p.id)}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}.${ext}`;
-  IM[path] = d; PV[path] = encode(im, 700, .8); return path;
+  IM[path] = d; PV[path] = encode(im, 700, .8); IM[thumbPath(path)] = encode(im, 600, .8); return path;
 }
 async function withBusy(fn) { document.body.classList.add('busy'); try { await fn(); } catch (e) { toast('⚠️ ' + (e.message || e)); } document.body.classList.remove('busy'); }
 async function setCover(f) {
@@ -325,7 +327,7 @@ sortable($('#gal'), '.gi', '.gGrip', (els) => {
 });
 function usedPaths() {
   const s = new Set();
-  D.forEach(p => { [p.img, p.card, ...(p.gallery || []), ...(p.views || []).map(v => v[0])].forEach(x => x && s.add(x)); });
+  D.forEach(p => { [p.img, p.card, ...(p.gallery || []), ...(p.views || []).map(v => v[0])].forEach(x => { if (x) { s.add(x); const t = thumbPath(x); if (t) s.add(t); } }); });
   return s;
 }
 function cleanImgs() { const u = usedPaths(); Object.keys(IM).forEach(k => { if (!u.has(k)) { delete IM[k]; delete PV[k]; } }); }
