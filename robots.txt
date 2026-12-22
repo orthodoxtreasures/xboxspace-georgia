@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /admin.html
 Disallow: /tg.html
+Disallow: /new.html
 
 Sitemap: https://xboxspacegeorgia.com/sitemap.xml

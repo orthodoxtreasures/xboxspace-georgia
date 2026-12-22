@@ -27,6 +27,7 @@ const SETTINGS = {
 document.documentElement.classList.add('js');
 const P = (window.PRODUCTS || []).filter(p => !p.hidden);
 const SITE_TITLE = document.title;
+const V2 = !!window.V2; // ახალი დიზაინი (v2.js, v2.css)
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -124,6 +125,7 @@ const hero = $('#home');
 hero.style.setProperty('--dur', SETTINGS.slideSeconds + 's');
 let cur = -1, timer = null, paused = false;
 function renderSlides() {
+  if (V2) return;
   $('#slides').innerHTML = SL.map((s, i) => {
     if (s.brand) return `<div class="slide brandS ${i === cur ? 'on' : ''}" role="group" aria-label="${i + 1} / ${SL.length}">
       <div class="sIn">
@@ -150,6 +152,7 @@ function renderSlides() {
 }
 function loadBg(i) { const sl = $$('.slide'); if (!sl.length) return; [i, (i + 1) % sl.length].forEach(k => { const b = sl[k]?.querySelector('.bg[data-bg]'); if (b) { b.style.backgroundImage = `url('${b.dataset.bg}')`; b.removeAttribute('data-bg'); } }); }
 function go(i) {
+  if (V2) return;
   i = (i + SL.length) % SL.length;
   if (i === cur) return;
   cur = i;
@@ -159,9 +162,9 @@ function go(i) {
   restart();
 }
 function restart() { clearTimeout(timer); if (!paused && !reduce) timer = setTimeout(() => go(cur + 1), SETTINGS.slideSeconds * 1000); }
-$('#prev').addEventListener('click', () => go(cur - 1));
-$('#next').addEventListener('click', () => go(cur + 1));
-$('#dots').addEventListener('click', e => { const d = e.target.closest('[data-go]'); if (d) go(+d.dataset.go); });
+if (!V2) $('#prev').addEventListener('click', () => go(cur - 1));
+if (!V2) $('#next').addEventListener('click', () => go(cur + 1));
+if (!V2) $('#dots').addEventListener('click', e => { const d = e.target.closest('[data-go]'); if (d) go(+d.dataset.go); });
 hero.addEventListener('mouseenter', () => { if (!canHover) return; paused = true; hero.classList.add('paused'); clearTimeout(timer); });
 hero.addEventListener('mouseleave', () => { if (!canHover) return; paused = false; hero.classList.remove('paused'); const d = $('.dot.on'); if (d) { d.classList.remove('on'); void d.offsetWidth; d.classList.add('on'); } restart(); });
 let sx = null;
@@ -169,11 +172,11 @@ hero.addEventListener('pointerdown', e => { sx = e.clientX; });
 hero.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 50) go(cur + (e.clientX < sx ? 1 : -1)); sx = null; });
 document.addEventListener('keydown', e => {
   if (!$$('.overlay').every(o => o.hidden) || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
-  if (hero.getBoundingClientRect().bottom < 100) return;
+  if (V2 || hero.getBoundingClientRect().bottom < 100) return;
   if (e.key === 'ArrowRight') go(cur + 1);
   if (e.key === 'ArrowLeft') go(cur - 1);
 });
-if (canHover && !reduce) hero.addEventListener('pointermove', e => {
+if (!V2 && canHover && !reduce) hero.addEventListener('pointermove', e => {
   const c = $('#crest3d'); if (!c) return;
   const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
   c.style.setProperty('--ry', (x * 30) + 'deg'); c.style.setProperty('--rx', (-y * 20) + 'deg');
@@ -220,16 +223,24 @@ document.addEventListener('click', e => {
 // ---------- კატალოგი ----------
 let cat = 'games', page = 1;
 const PER = 16;
+let genre = '';
+const v2per = () => { const n = getComputedStyle($('#grid')).gridTemplateColumns.split(' ').length; return n * (n < 3 ? 6 : 3); };
+function renderGenres() { const g = $('#genres'); if (!g) return; const L = P.filter(catF('games')), on = GENRES.filter(x => L.filter(p => (p.genre || []).includes(x)).length > 1); g.hidden = cat !== 'games'; g.innerHTML = ['', ...on].map(x => `<button type="button" data-gn="${x}" aria-pressed="${x === genre}">${esc(x ? t('gn.' + x) : t('c.all'))}</button>`).join(''); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-gn]'); if (!b) return; genre = b.dataset.gn; page = 1; renderGenres(); renderGrid(); });
 function renderChips() { $('#chips').innerHTML = CATS.map(([k]) => `<button data-c="${k}" aria-pressed="${k === cat}">${esc(t('c.' + k))}<small>${count(k)}</small></button>`).join(''); }
-function setCat(k) { cat = k; page = 1; $$('#chips button').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === k)); renderGrid(); }
+function setCat(k) { cat = k; page = 1; genre = ''; renderGenres(); $$('#chips button').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === k)); renderGrid(); }
 $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) setCat(b.dataset.c); });
 $('#sort').addEventListener('change', () => { page = 1; renderGrid(); });
 function renderGrid() {
-  const list = P.filter(catF(cat));
+  const list = P.filter(catF(cat)).filter(p => !genre || (p.genre || []).includes(genre));
   const s = $('#sort').value;
   if (s === 'low') list.sort((a, b) => a.price - b.price);
   if (s === 'high') list.sort((a, b) => b.price - a.price);
   if (s === 'sale') list.sort((a, b) => off(b) - off(a));
+  if (V2) { const n = page * v2per(), rest = list.length - n;
+    $('#grid').innerHTML = list.slice(0, n).map(card).join('');
+    $('#pager').innerHTML = rest > 0 ? `<button class="v2more" data-more>${esc({ ka: 'კიდევ', en: 'Show', ru: 'Ещё' }[lang])} ${rest}${lang === 'en' ? ' more' : ''}</button>` : '';
+    $('#empty').hidden = list.length > 0; $('#countLine').textContent = t('n.products', list.length); return; }
   const pages = Math.max(1, Math.ceil(list.length / PER)); page = Math.min(page, pages);
   $('#grid').innerHTML = list.slice((page - 1) * PER, page * PER).map(card).join('');
   $('#pager').innerHTML = pages < 2 ? '' : `<button data-pg="${page - 1}" ${page === 1 ? 'disabled' : ''} aria-label="${esc(t('pg.prev'))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>` +
@@ -240,6 +251,7 @@ function renderGrid() {
 }
 
 $('#pager').addEventListener('click', e => {
+  if (e.target.closest('[data-more]')) { page = 9; renderGrid(); return; }
   const b = e.target.closest('[data-pg]'); if (!b || b.disabled) return;
   page = +b.dataset.pg; renderGrid(); $('#catalog').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 });
@@ -467,8 +479,9 @@ function add(id, opt, src) {
   flyToCart(p, fly);
 }
 // პროდუქტის სურათი ლამაზად „მიფრინავს“ კალათაში, მერე კალათა ხტება და რიცხვი იზრდება
+const cartBtn = () => { const a = $('#tabCart'); return a && a.offsetWidth ? a : $('#openCart'); };
 function cartLand() {
-  const b = $('#openCart'), c = $('#cartCount');
+  const b = cartBtn(), c = b.querySelector('em');
   b.classList.remove('bump'); c.classList.remove('pop'); void b.offsetWidth; b.classList.add('bump'); c.classList.add('pop');
   const pl = document.createElement('span'); pl.className = 'cartPlus'; pl.textContent = '+1'; b.appendChild(pl); setTimeout(() => pl.remove(), 900);
 }
@@ -482,7 +495,7 @@ function flyFrom(src) {
   return { fr, img: im && im.currentSrc };
 }
 function flyToCart(p, fl) {
-  const cb = $('#openCart'), to = cb.getBoundingClientRect();
+  const cb = cartBtn(), to = cb.getBoundingClientRect();
   if (!fl || !to.width || matchMedia('(prefers-reduced-motion: reduce)').matches) { cartLand(); return; }
   const fr = fl.fr, im = null;
   const sz = Math.min(130, Math.max(64, Math.min(fr.width, fr.height)));
@@ -884,6 +897,7 @@ function openProduct(id, fromPop) {
   $('#pmBuy').addEventListener('click', () => { if (!cart.some(i => key(i) === p.id + '|' + (opt || ''))) add(p.id, opt); close('#pmodal'); $('#ckDone').hidden = true; renderCart(); open('#cart'); });
   body.querySelector('.ytLite')?.addEventListener('click', e => { const b = e.currentTarget; b.outerHTML = `<div class="ytFrame"><iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" title="trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`; });
   initViewer(body); syncAddButtons();
+  if (V2) document.dispatchEvent(new CustomEvent('xsg:product', { detail: p }));
   if (!sOv.hidden) close('#search');
   if (!fromPop && location.hash !== '#p/' + p.id) history.pushState({ p: p.id, d: ((history.state && history.state.d) || 0) + 1 }, '', '#p/' + p.id);
   const ov = $('#pmodal'); if (ov.hidden) open('#pmodal'); ov.scrollTop = 0;
@@ -898,7 +912,7 @@ addEventListener('popstate', () => {
 });
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-add]'); if (a) { add(a.dataset.add, undefined, a); return; }
-  const o = e.target.closest('[data-open]'); if (o) openProduct(o.dataset.open);
+  const o = e.target.closest('[data-open]'); if (o) (V2 && XSG.morph ? XSG.morph : openProduct)(o.dataset.open, V2 ? o : undefined);
 });
 
 // ---------- ფანჯრები ----------
@@ -978,7 +992,8 @@ $('#reviewForm').addEventListener('submit', e => {
 });
 
 function renderAll() {
-  applyStatic(); renderSlides(); renderMarquee(); renderCats(); renderChips(); renderRail(); renderGrid(); renderPlans(); renderMenu(); renderCart(); renderReviews(); renderAiSug();
+  applyStatic(); renderSlides(); renderMarquee(); renderCats(); renderChips(); renderRail(); renderGrid(); renderPlans(); renderMenu(); renderCart(); renderReviews(); renderAiSug(); renderGenres();
+  if (V2) document.dispatchEvent(new Event('xsg:render'));
   requestAnimationFrame(() => { gpGo(gpN(), 1); gpActive(); });
   if (!sOv.hidden) renderSearch();
 }
@@ -988,6 +1003,7 @@ function setLang(l) {
   renderAll(); restart();
 }
 
+if (V2) window.XSG = { P, byId, t, esc, gel, off, pname, pdesc, pbadge, thumb, ytId, openProduct, reduce, canHover, catF, lang: () => lang };
 $('#year').textContent = new Date().getFullYear();
 renderAll(); go(0); watch();
 if (window.XSG_PREVIEW) { const b = document.createElement('div'); b.className = 'pvBanner'; b.innerHTML = '👁 გადახედვის რეჟიმი — ცვლილებები ჯერ არ გამოქვეყნებულა <button type="button">გასვლა</button>'; b.querySelector('button').onclick = () => { localStorage.removeItem('xsg-preview'); location.reload(); }; document.body.appendChild(b); }
