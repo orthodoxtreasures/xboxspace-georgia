@@ -511,6 +511,22 @@ $('#publishBtn').addEventListener('click', async () => {
     const r = await fetch(url, { method: 'PUT', headers: H, body: JSON.stringify({ message: msg, content, branch: g.branch, ...(sha ? { sha } : {}) }) });
     if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error((r.status === 403 || r.status === 404 ? 'ტოკენს არ აქვს ჩაწერის უფლება ამ საცავზე. ' : '') + (j.message || r.status)); }
   }
+  // Google-ის გვერდები (g/*.html, sitemap.xml) — ერთ ცვლილებად, რომ ფასები იქაც განახლდეს
+  async function syncPages() {
+    const repo = `https://api.github.com/repos/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}`;
+    const api = async (p, o) => { const r = await fetch(repo + p, { headers: H, cache: 'no-store', ...o }); if (!r.ok) throw new Error('GitHub ' + r.status); return r.json(); };
+    const post = (p, body, method = 'POST') => api(p, { method, body: JSON.stringify(body) });
+    const pre = g.dir ? g.dir + '/' : '', ref = '/git/refs/heads/' + g.branch;
+    const head = (await api(ref)).object.sha, base = (await api('/git/commits/' + head)).tree.sha;
+    const all = (await api('/git/trees/' + base + '?recursive=1')).tree.map(x => x.path);
+    const og = all.filter(x => x.startsWith(pre + 'img/og/')).map(x => x.slice((pre + 'img/og/').length).replace(/\.jpg$/, ''));
+    const files = XSGPages.build(D, og);
+    const tree = Object.entries(files).map(([path, content]) => ({ path: pre + path, mode: '100644', type: 'blob', content }));
+    all.filter(x => x.startsWith(pre + 'g/') && x.endsWith('.html') && !files[x.slice(pre.length)]).forEach(path => tree.push({ path, mode: '100644', type: 'blob', sha: null }));
+    const nt = (await post('/git/trees', { base_tree: base, tree })).sha; if (nt === base) return;
+    const c = await post('/git/commits', { message: 'admin: Google-ის გვერდების განახლება', tree: nt, parents: [head] });
+    await post(ref, { sha: c.sha }, 'PATCH');
+  }
   try {
     cleanImgs();
     const imgs = Object.keys(IM), total = imgs.length + 1; let n = 0;
@@ -519,6 +535,7 @@ $('#publishBtn').addEventListener('click', async () => {
     line('⬆ პროდუქტების სია…'); await put('products.js', b64(productsJS()), 'admin: პროდუქტების განახლება'); n++; prog();
     IM = {}; PV = {}; idb.del('imgs'); idb.del('pv'); localStorage.removeItem(LS.imgs); localStorage.removeItem(LS.draft); localStorage.removeItem(LS.preview);
     ORIGINAL = JSON.parse(JSON.stringify(D)); save();
+    try { line('⬆ Google-ის გვერდები…'); await syncPages(); } catch (e) { line('Google-ის გვერდები ვერ განახლდა (საიტი მაინც განახლდა). შემდეგ გამოქვეყნებაზე თავიდან სცდის.'); }
     line('✓ გამოქვეყნდა! საიტი 1–2 წუთში განახლდება.', 'ok'); $('#pubT').textContent = 'მზადაა 🎉';
     renderSide(); if (cur()) { renderMedia(); }
   } catch (err) { line('✕ ' + esc(err.message || err), 'bad'); line('ცვლილებები დაცულია ამ ბრაუზერში — სცადე თავიდან.'); $('#pubT').textContent = 'ვერ გამოქვეყნდა'; }

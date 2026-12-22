@@ -1900,3 +1900,8 @@ html{scrollbar-gutter:stable}
 }
 /* v51 — მენიუ: მყარი ფონი, უკან გვერდი ჩაბნელებული */
 .menu{background:linear-gradient(180deg,#22122a,#140a19)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 30px 80px rgba(0,0,0,.75),0 0 0 1px rgba(227,180,80,.12)!important}
+
+/* ===== v52: გაზიარების ღილაკი ===== */
+.ppShare{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 4px;margin-top:6px;background:none;border:0;color:#cfc6d6;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+.ppShare:hover{color:#fff}
+.copy a{display:inline-block;padding:12px;color:inherit}

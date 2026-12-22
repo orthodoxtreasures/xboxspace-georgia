@@ -26,6 +26,7 @@ const SETTINGS = {
 {
 document.documentElement.classList.add('js');
 const P = (window.PRODUCTS || []).filter(p => !p.hidden);
+const SITE_TITLE = document.title;
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -832,6 +833,7 @@ const PPI = {
 };
 const catOf = p => p.cats.includes('gamepass') ? 'gamepass' : (p.cats.includes('controllers') || p.cats.includes('accessories')) ? 'accessories' : 'games';
 let ppClosing = false;
+const SHARE = { ka: ['გაუზიარე მეგობარს', 'ბმული დაკოპირდა ✓'], en: ['Share with a friend', 'Link copied ✓'], ru: ['Поделиться с другом', 'Ссылка скопирована ✓'] };
 function openProduct(id, fromPop) {
   const p = byId[id]; if (!p) return;
   kill3d();
@@ -856,6 +858,7 @@ function openProduct(id, fromPop) {
         <div class="ppPrice"><span class="price">${gel(p.price)}${p.old ? `<s>${gel(p.old)}</s>` : ''}</span>${sv ? `<span class="ppSave">${esc(t('pp.save', gel(sv)))}</span>` : ''}</div>
         <span class="ok">${esc(t('pm.stock'))} · ${esc(t(p.physical ? 'pm.physical' : 'pm.digital'))}</span>
         <div class="ppBtns"><button type="button" class="btn gold" id="pmAdd">${esc(t('btn.add'))}</button><button type="button" class="btn ghost" id="pmBuy">${esc(t('btn.buy'))}</button></div>
+        <button type="button" class="ppShare" id="pmShare"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>${esc(SHARE[lang][0])}</button>
         <ul class="ppTrust"><li>${PPI.bolt}<span>${esc(t(p.physical ? 'pp.dPhys' : 'pp.dDig'))}</span></li><li>${PPI.shield}<span>${esc(t('ck.t2'))}</span></li><li>${PPI.chat}<span>${esc(t('ck.t3'))}</span></li></ul>
       </div>
     </section>
@@ -873,6 +876,11 @@ function openProduct(id, fromPop) {
     ${rel.length ? `<section class="ppRel"><h2>${esc(t('pp.related'))}</h2><div class="grid">${rel.map(card).join('')}</div></section>` : ''}`;
   body.querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => { opt = b.dataset.o; body.querySelectorAll('[data-o]').forEach(x => x.setAttribute('aria-pressed', x === b)); if (p.optImg && p.optImg[opt] != null) body.querySelector(`[data-g="${p.optImg[opt]}"]`)?.click(); if (m3inst) body.querySelector(`[data-m3c="${/თეთრ/.test(opt) ? 'white' : 'black'}"]`)?.click(); }));
   $('#pmAdd').addEventListener('click', () => add(p.id, opt));
+  $('#pmShare').addEventListener('click', async () => {
+    const url = `https://xboxspacegeorgia.com/g/${p.id}.html`;
+    if (navigator.share && !canHover) { navigator.share({ title: pname(p), url }).catch(() => {}); return; }
+    try { await navigator.clipboard.writeText(url); toast(SHARE[lang][1]); } catch (e) { prompt(SHARE[lang][0], url); }
+  });
   $('#pmBuy').addEventListener('click', () => { if (!cart.some(i => key(i) === p.id + '|' + (opt || ''))) add(p.id, opt); close('#pmodal'); $('#ckDone').hidden = true; renderCart(); open('#cart'); });
   body.querySelector('.ytLite')?.addEventListener('click', e => { const b = e.currentTarget; b.outerHTML = `<div class="ytFrame"><iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" title="trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`; });
   initViewer(body); syncAddButtons();
@@ -897,7 +905,7 @@ document.addEventListener('click', e => {
 let last = null;
 function open(s) { last = document.activeElement; $(s).hidden = false; document.body.style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden'; const f = $(s).querySelector(s === '#pmodal' ? '.ppBack' : '.x'); if (s !== '#search' && f) f.focus({ preventScroll: true }); }
 function close(s) {
-  if (s === '#pmodal') { const d = history.state && history.state.d; if (d && !ppClosing) { ppClosing = true; history.go(-d); return; } if (!d && /^#p\//.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); ppClosing = false; kill3d(); $('#pmBody').innerHTML = ''; document.title = 'XBOX SPACE GEORGIA'; } $(s).hidden = true; if ($$('.overlay').every(o => o.hidden)) { document.body.style.overflow = ''; document.documentElement.style.overflow = ''; } last?.focus?.(); }
+  if (s === '#pmodal') { const d = history.state && history.state.d; if (d && !ppClosing) { ppClosing = true; history.go(-d); return; } if (!d && /^#p\//.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); ppClosing = false; kill3d(); $('#pmBody').innerHTML = ''; document.title = SITE_TITLE; } $(s).hidden = true; if ($$('.overlay').every(o => o.hidden)) { document.body.style.overflow = ''; document.documentElement.style.overflow = ''; } last?.focus?.(); }
 $$('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o || e.target.closest('[data-close]')) close('#' + o.id); }));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('.overlay:not([hidden])').forEach(o => close('#' + o.id)); });
 $('#openCart').addEventListener('click', () => { $('#ckDone').hidden = true; renderCart(); open('#cart'); });
