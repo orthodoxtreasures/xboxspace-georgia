@@ -895,7 +895,7 @@ function openProduct(id, fromPop) {
     try { await navigator.clipboard.writeText(url); toast(SHARE[lang][1]); } catch (e) { prompt(SHARE[lang][0], url); }
   });
   $('#pmBuy').addEventListener('click', () => { if (!cart.some(i => key(i) === p.id + '|' + (opt || ''))) add(p.id, opt); close('#pmodal'); $('#ckDone').hidden = true; renderCart(); open('#cart'); });
-  body.querySelector('.ytLite')?.addEventListener('click', e => { const b = e.currentTarget; b.outerHTML = `<div class="ytFrame"><iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" title="trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`; });
+  body.querySelector('.ytLite')?.addEventListener('click', e => { const b = e.currentTarget; b.outerHTML = `<div class="ytFrame"><iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" title="trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="ytOut" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${b.dataset.yt}">${esc(t('pp.watchYt'))}</a>`; });
   initViewer(body); syncAddButtons();
   if (V2) document.dispatchEvent(new CustomEvent('xsg:product', { detail: p }));
   if (!sOv.hidden) close('#search');

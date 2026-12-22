@@ -122,7 +122,7 @@ document.addEventListener('xsg:product', e => {
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-tr]'); if (!b) return; clearTimeout(timer);
   const d = document.createElement('dialog'); d.className = 'trDlg';
-  d.innerHTML = `<button type="button" aria-label="×">×</button><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.tr)}?autoplay=1&rel=0&playsinline=1" title="trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  d.innerHTML = `<button type="button" aria-label="×">×</button><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.tr)}?autoplay=1&rel=0&playsinline=1" title="trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${encodeURIComponent(b.dataset.tr)}">${esc(t('pp.watchYt'))}</a>`;
   document.body.appendChild(d); d.showModal(); d.addEventListener('click', ev => { if (ev.target === d || ev.target.closest('button')) d.close(); }); d.addEventListener('close', () => { d.remove(); auto(8000); });
 });
 
