@@ -80,7 +80,7 @@ ${foot}`;
   }
   function list(P) {
     const url = SITE + '/g/';
-    return head({ title: 'ყველა Xbox თამაში, Game Pass და აქსესუარი — ფასები | XBOX SPACE GEORGIA', desc: `Xbox თამაშები, Game Pass და აქსესუარები საქართველოში: ${P.length} პროდუქტი ფასებით ლარში. შეუკვეთე ონლაინ.`, url, image: SITE + '/img/og/site.jpg', type: 'website',
+    return head({ title: 'ყველა Xbox თამაში, Game Pass და აქსესუარი — ფასები | XBOX SPACE GEORGIA', desc: `Xbox თამაშები, Game Pass და აქსესუარები საქართველოში: ${P.length} პროდუქტი ფასებით ლარში. შეუკვეთე ონლაინ.`, url, image: SITE + '/img/og/site-2.jpg', type: 'website',
       ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: P.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/g/${p.id}.html`, name: p.name })) }] }) + `
 <main class="gMain"><nav class="gCrumb"><a href="../">მთავარი</a> / <span>ყველა პროდუქტი</span></nav>
 <h1 class="gH1">Xbox თამაშები, Game Pass და აქსესუარები</h1>
