@@ -1906,14 +1906,3 @@ html{scrollbar-gutter:stable}
 .ppShare:hover{color:#fff}
 .copy a{display:inline-block;padding:12px;color:inherit}
 .ytOut{display:inline-flex;align-items:center;min-height:44px;color:#cfc6d6;font-size:14px}
-
-/* ===================== მთავარი სლაიდერი ტელეფონზე: სურათი მთლიანად ჩანს ===================== */
-@media (max-width:600px){
-  .hero{min-height:calc(56.25vw + 464px)}
-  .slide .bg,.slide.on .bg{transform:none;overflow:hidden}
-  .slide .bg::before{content:"";position:absolute;inset:-40px;background-image:inherit;background-size:cover;background-position:center;filter:blur(22px) brightness(.5)}
-  .slide .bg::after{content:"";position:absolute;left:0;right:0;top:66px;height:56.25vw;background-image:inherit;background-size:contain;background-position:center;background-repeat:no-repeat}
-  .slide:not(.brandS)::before{background:linear-gradient(0deg,var(--bg) 0%,rgba(18,9,20,.72) 45%,transparent 62%)}
-  .slide:not(.brandS) .sDesc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-}
-@media (max-width:345px){.hero{min-height:calc(56.25vw + 506px)}}
