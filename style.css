@@ -2036,12 +2036,4 @@ html{scrollbar-gutter:stable}
 .gN4 em{display:grid;place-items:center;min-height:42px;padding:0 20px;border-radius:12px;font:800 15px/1 var(--geo);color:#06200c;background:linear-gradient(180deg,#6fdc7b,#3f9f4c)}
 .poster .pImg{position:relative}.poster .pImg .tag.off{top:10px;right:10px;bottom:auto;left:auto}
 
-/* ===================== თოვლის პაპის ქუდი ფასდაკლებულ პროდუქტებზე ===================== */
-.hatS{position:absolute;z-index:8;left:-9px;top:-17px;width:54px;height:auto;transform:rotate(-24deg) scaleX(-1);pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.55))}
-.card.hasHat,.poster:has(>.hatS),.premCard:has(>.hatS){overflow:visible}
-.card.hasHat .shine,.poster:has(>.hatS) .shine{border-radius:inherit;overflow:hidden}
-.poster:has(>.hatS) .pImg{border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
-.premCard .hatS{width:66px;top:-22px;left:-10px}
-@media (max-width:600px){.hatS{width:42px;left:-7px;top:-14px}.premCard .hatS{width:54px;top:-18px}}
-.rail .hatS{left:-1px;top:-9px}.hasHat .t3d{margin:12px 0 0 4px}.premCard:has(>.hatS) .pmArt{border-radius:inherit}
-.hasHat .tags{align-items:flex-start}
+.posters .prem .pImg{background:#1f1427}.posters .prem .pImg img{object-fit:cover}
