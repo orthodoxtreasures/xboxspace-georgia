@@ -239,7 +239,7 @@ document.addEventListener('click', e => {
 });
 
 // ---------- კატალოგი ----------
-let cat = 'games', page = 1;
+let cat = 'games', page = 1, gridList = [];
 const PER = 16;
 function renderChips() { $('#chips').innerHTML = CATS.map(([k]) => `<button data-c="${k}" aria-pressed="${k === cat}">${esc(t('c.' + k))}<small>${count(k)}</small></button>`).join(''); }
 function setCat(k) { cat = k; page = 1; $$('#chips button').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === k)); renderGrid(); }
@@ -251,6 +251,7 @@ function renderGrid() {
   if (s === 'low') list.sort((a, b) => a.price - b.price);
   if (s === 'high') list.sort((a, b) => b.price - a.price);
   if (s === 'sale') list.sort((a, b) => off(b) - off(a));
+  gridList = list;
   const pages = Math.max(1, Math.ceil(list.length / PER)); page = Math.min(page, pages);
   $('#grid').innerHTML = list.slice((page - 1) * PER, page * PER).map(card).join('');
   $('#pager').innerHTML = pages < 2 ? '' : `<button data-pg="${page - 1}" ${page === 1 ? 'disabled' : ''} aria-label="${esc(t('pg.prev'))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>` +
@@ -262,8 +263,13 @@ function renderGrid() {
 
 $('#pager').addEventListener('click', e => {
   const b = e.target.closest('[data-pg]'); if (!b || b.disabled) return;
-  page = +b.dataset.pg; renderGrid(); $('#catalog').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  page = +b.dataset.pg; renderGrid(); $('#catalog').scrollIntoView({ behavior: 'instant' });
+  if (!reduce) $('#grid').animate([{ opacity: .25, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'ease-out' });
 });
+// მეზობელი გვერდების სურათები წინასწარ იტვირთება, რომ გადასვლა მყისიერი იყოს
+const gridSeen = new Set();
+if ('IntersectionObserver' in window) new IntersectionObserver(e => { if (!e[0].isIntersecting) return;
+  [page + 1, page - 1].forEach(n => gridList.slice((n - 1) * PER, n * PER).forEach(p => { const u = p.card || p.img; if (n > 0 && u && !gridSeen.has(u)) { gridSeen.add(u); new Image().src = thumb(u); } })); }, { rootMargin: '1500px 0px' }).observe($('#pager'));
 
 
 // ---------- AI დამხმარე ----------
@@ -364,8 +370,9 @@ document.addEventListener('keydown', e => {
 });
 
 // ---------- Game Pass ----------
+let gpStart = 0;
 function renderPlans() {
-  const gp = P.filter(p => p.cats.includes('gamepass')).sort((a, b) => !a.poster - !b.poster || a.price - b.price); // Premium ბოლოშია
+  const gp = P.filter(p => p.cats.includes('gamepass')).sort((a, b) => a.price - b.price);
   const one = gp.map(p => {
     const m = +((p.name.match(/(\d+)\s*თვ/) || [])[1] || 1);
     const best = false;
@@ -378,35 +385,44 @@ function renderPlans() {
         <button class="buyG" data-gp="${esc(p.id)}">${CARTI}<span>${esc(t('btn.order'))}</span></button>
       </div></div>`;
   }).join('');
-  $('#plans').innerHTML = one + one + one;
+  $('#plans').innerHTML = one;
+  $('#gpDots').innerHTML = gp.map((_, i) => `<button data-gd="${i}" aria-label="${i + 1}"></button>`).join('');
+  gpStart = Math.max(0, gp.findIndex(p => p.poster));
   // საახალწლო სათაური პაკეტების თავზე
   const top = Math.max(0, ...gp.map(off));
   $('#gpNy').innerHTML = top ? `<div class="gpNy"><b>❄ NEW YEAR SALE ❄</b><span>${t('ny.upto', top)}</span></div>` : '';
 }
 const plans = $('#plans');
 function gpCards() { return [...plans.children]; }
-const gpN = () => plans.children.length / 3;
+let gpCur = -1, gpAnim = 0, gpRaf = 0;
+const gpX = el => el.offsetLeft - (plans.clientWidth - el.offsetWidth) / 2;
+function gpMark(i) {
+  if (i === gpCur && plans.children[i]?.classList.contains('cur')) return; gpCur = i;
+  gpCards().forEach((el, k) => el.classList.toggle('cur', k === i));
+  $$('#gpDots button').forEach((b, k) => k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+}
 function gpBest() {
-  const c = plans.scrollLeft + plans.clientWidth / 2; let best = 0, bd = 1e9;
-  gpCards().forEach((el, i) => { const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - c); if (d < bd) { bd = d; best = i; } });
+  const c = plans.scrollLeft; let best = 0, bd = 1e9;
+  gpCards().forEach((el, i) => { const d = Math.abs(gpX(el) - c); if (d < bd) { bd = d; best = i; } });
   return best;
 }
-function gpActive() {
-  const n = gpN(); if (!n) return 0; let best = gpBest();
-  const cs = gpCards(), set = cs[n].offsetLeft - cs[0].offsetLeft;
-  if (best < n) { plans.scrollLeft += set; best += n; } else if (best >= 2 * n) { plans.scrollLeft -= set; best -= n; }
-  cs.forEach((el, i) => el.classList.toggle('cur', i === best));
-  $('#gpDots').innerHTML = Array.from({ length: n }, (_, i) => `<button data-gd="${i}" aria-label="${i + 1}" ${i === best % n ? 'aria-current="true"' : ''}></button>`).join('');
-  return best;
+// ისარზე დაჭერისას მაშინვე გადადის: მოკლე, თანაბარი მოძრაობა
+function gpGo(i, inst) {
+  const n = plans.children.length; if (!n) return; i = (i + n) % n; const el = plans.children[i], id = ++gpAnim; gpMark(i);
+  if (plans.scrollWidth <= plans.clientWidth + 2) return;
+  const a = plans.scrollLeft, d = Math.max(0, Math.min(plans.scrollWidth - plans.clientWidth, gpX(el))) - a;
+  plans.style.scrollSnapType = 'none';
+  const end = () => { plans.scrollLeft = a + d; requestAnimationFrame(() => { if (id === gpAnim) { plans.style.scrollSnapType = ''; gpAnim = 0; } }); };
+  if (reduce || inst || Math.abs(d) < 2) return end();
+  let t0 = 0; const f = now => { if (id !== gpAnim) return; t0 = t0 || now; const k = Math.min(1, (now - t0) / 260); plans.scrollLeft = a + d * (1 - Math.pow(1 - k, 3)); k < 1 ? requestAnimationFrame(f) : end(); };
+  requestAnimationFrame(f);
 }
-function gpGo(i, inst) { const el = gpCards()[i]; if (!el) return; plans.scrollTo({ left: el.offsetLeft - (plans.clientWidth - el.offsetWidth) / 2, behavior: reduce || inst ? 'auto' : 'smooth' }); }
-let gpT; plans.addEventListener('scroll', () => { clearTimeout(gpT); gpT = setTimeout(gpActive, 140); }, { passive: true });
-$('#gpPrev').addEventListener('click', () => gpGo(gpBest() - 1));
-$('#gpNext').addEventListener('click', () => gpGo(gpBest() + 1));
-$('#gpDots').addEventListener('click', e => { const b = e.target.closest('[data-gd]'); if (b) gpGo(gpN() + +b.dataset.gd); });
-addEventListener('resize', () => gpActive());
-// განყოფილებასთან მიახლოებისას სლაიდერი პირველ პაკეტზე (2 თვე) დგება
-if ('IntersectionObserver' in window) { const gpo = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; gpo.disconnect(); if (plans.children.length) { gpGo(gpN(), 1); gpActive(); } }, { rootMargin: '400px 0px' }); gpo.observe(plans); }
+plans.addEventListener('scroll', () => { if (gpAnim || gpRaf) return; gpRaf = requestAnimationFrame(() => { gpRaf = 0; if (!gpAnim) gpMark(gpBest()); }); }, { passive: true });
+plans.addEventListener('pointerdown', () => { if (gpAnim) { gpAnim = 0; plans.style.scrollSnapType = ''; } }, { passive: true });
+$('#gpPrev').addEventListener('click', () => gpGo(gpCur - 1));
+$('#gpNext').addEventListener('click', () => gpGo(gpCur + 1));
+$('#gpDots').addEventListener('click', e => { const b = e.target.closest('[data-gd]'); if (b) gpGo(+b.dataset.gd); });
+let gpW = innerWidth; addEventListener('resize', () => { if (innerWidth !== gpW) { gpW = innerWidth; gpGo(gpCur, 1); } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-gp]'); if (b) { e.stopPropagation(); add(b.dataset.gp); } }, true);
 
 // ---------- მარქი ----------
@@ -998,7 +1014,7 @@ $('#reviewForm').addEventListener('submit', e => {
 
 function renderAll() {
   applyStatic(); renderSlides(); renderMarquee(); renderCats(); renderChips(); renderRail(); renderGrid(); renderPlans(); renderMenu(); renderCart(); renderReviews(); renderAiSug();
-  requestAnimationFrame(() => { gpGo(gpN(), 1); gpActive(); });
+  requestAnimationFrame(() => gpGo(gpStart, 1));
   if (!sOv.hidden) renderSearch();
 }
 function setLang(l) {

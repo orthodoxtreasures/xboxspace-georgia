@@ -2059,21 +2059,6 @@ html{scrollbar-gutter:stable}
 .gpNy b{display:block;font:800 clamp(30px,4.6vw,54px)/1 var(--disp);background:linear-gradient(180deg,#fff8dc 0%,#ffdc78 42%,#d9992b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .gpNy span{display:block;margin-top:9px;font:600 16px/1.4 var(--geo);color:#dbe6d9}
 .gpNy span b{display:inline;font:inherit;font-weight:800;font-size:1.25em;background:none;color:#ff6b80}
-#gamepass .posters{margin:0;gap:24px;padding-block:26px 34px;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-#gamepass .poster{flex-basis:264px;border:0;border-radius:24px;background:linear-gradient(180deg,#141a15,#0a100b);opacity:.62;filter:none;box-shadow:0 0 0 1px rgba(255,255,255,.09)}
-#gamepass .poster::after{display:none}
-#gamepass .poster.cur{opacity:1;box-shadow:0 0 0 1.5px rgba(140,240,110,.75),0 0 44px rgba(90,220,70,.24),0 24px 50px rgba(0,0,0,.5)}
-#gamepass .poster .pImg{aspect-ratio:2/3;border-radius:24px 24px 0 0;background:#141616;-webkit-mask:linear-gradient(180deg,#000 76%,transparent 98%);mask:linear-gradient(180deg,#000 76%,transparent 98%)}
-#gamepass .poster .pImg img{object-fit:cover;transform:none}
-#gamepass .poster.prem .pImg{background:#2a1736}
-#gamepass .poster .tag.off{top:14px;right:14px;padding:7px 11px;border-radius:99px;font-size:14px;font-weight:800}
-#gamepass .pBody{position:relative;margin-top:-19%;padding:0 16px 16px;gap:11px;align-items:stretch;text-align:center;background:none}
-#gamepass .pMo{font-size:23px;font-weight:800;line-height:1.15;color:#fff}
-#gamepass .poster .pFrame{justify-content:center;min-height:50px;padding:0 12px}
-#gamepass .poster .buyG{width:100%;min-height:50px;padding:0 12px;font-size:16px}
-#gamepass .gpNav{width:52px;height:52px;border:1.5px solid rgba(227,180,80,.6);background:rgba(8,14,9,.92);backdrop-filter:none;box-shadow:0 0 18px rgba(227,180,80,.22)}
-#gamepass .gpNav:hover{background:#182418;color:#fff}
-#gamepass .gpNav.prev{left:max(20px,calc(50% - 720px))}#gamepass .gpNav.next{right:max(20px,calc(50% - 720px))}
 #gamepass .gpDots button[aria-current]{background:var(--gold)}
 #gamepass .gpHelp{width:calc(100% - 40px);margin-top:26px;background:rgba(255,255,255,.035);border-color:rgba(130,235,110,.2)}
 @media (max-width:600px){
@@ -2083,8 +2068,45 @@ html{scrollbar-gutter:stable}
   #gamepass .gpStats div{padding:0 7px}
   #gamepass .gpStats b{font-size:27px}#gamepass .gpStats span{font-size:11.5px}
   .gpNy{padding-top:28px}.gpNy span{font-size:15px}
-  #gamepass .posters{gap:10px;padding-block:20px 26px;-webkit-mask:none;mask:none}
-  #gamepass .poster{flex-basis:63vw}
-  #gamepass .gpNav{width:42px;height:42px;top:40%}#gamepass .gpNav.prev{left:10px}#gamepass .gpNav.next{right:10px}
   #gamepass .gpHelp{width:calc(100% - 28px)}
+}
+
+/* ---- პაკეტები: ერთი რიგი, გლუვი გადაწევა, სრული ფერები ---- */
+#gamepass .gpSlider{--w:216px;max-width:1240px;margin-inline:auto}
+#gamepass .posters{margin:0;gap:18px;padding:24px 0 30px;justify-content:center;overflow:visible;-webkit-mask:none;mask:none}
+#gamepass .poster{flex:0 0 var(--w);border:0;border-radius:20px;background:#0c130d;opacity:1;filter:none;transform:scale(.95);transition:transform .22s ease-out;box-shadow:0 0 0 1px rgba(150,240,120,.22)}
+#gamepass .poster::after{display:none}
+#gamepass .poster.cur{transform:none;box-shadow:0 0 0 2px #7bea5c,0 0 34px rgba(100,235,70,.32)}
+#gamepass .poster .shine{display:none}
+#gamepass .poster .pImg{aspect-ratio:2/3;border-radius:20px 20px 0 0;background:#141616;transform:none}
+#gamepass .poster .pImg::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:36%;background:linear-gradient(0deg,#0c130d 22%,transparent)}
+#gamepass .poster .pImg img{object-fit:cover;transform:none}
+#gamepass .poster.prem .pImg{background:#2a1736}
+#gamepass .poster .tag.off{top:10px;right:10px;padding:6px 10px;border-radius:99px;font-size:13px;font-weight:800;background:#ff3d5a;color:#fff}
+#gamepass .pBody{position:relative;margin-top:-21%;padding:0 12px 12px;gap:9px;align-items:stretch;text-align:center;background:none}
+#gamepass .pMo{font-size:18px;font-weight:800;line-height:1.2;color:#fff}
+#gamepass .poster .pFrame{justify-content:center;align-items:center;gap:9px;min-height:44px;padding:0 8px;border:1.5px solid #e9b949;border-radius:13px;background:linear-gradient(180deg,rgba(255,205,90,.24),rgba(255,190,60,.07));box-shadow:none}
+#gamepass .poster .pFrame b{font-size:23px;color:#ffd35c}
+#gamepass .poster .pFrame s{font-size:14px;color:#e3d9c4;text-decoration-color:#ff4d67;text-decoration-thickness:2px}
+#gamepass .poster .buyG{width:100%;min-width:0;min-height:44px;padding:0 8px;gap:8px;border-radius:13px;font-size:15.5px;color:#052b0a;background:linear-gradient(180deg,#a5ff80 0%,#58e04c 50%,#2fbf3a 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 6px 18px rgba(70,220,60,.34)}
+#gamepass .poster .buyG svg{width:19px;height:19px}
+#gamepass .gpNav{display:none}
+#gamepass .gpDots{display:none}
+@media (max-width:1219px){
+  #gamepass .posters{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;padding-inline:calc(50% - var(--w) / 2)!important;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  #gamepass .poster{scroll-snap-align:center;scroll-snap-stop:always}
+  #gamepass .gpSlider{padding-bottom:50px}
+  #gamepass .gpNav{display:grid;top:auto;bottom:0;translate:none;width:42px;height:42px;border:1.5px solid rgba(233,185,73,.75);background:#0c130d;color:#ffd35c;backdrop-filter:none;box-shadow:none}
+  #gamepass .gpNav.prev{left:calc(50% - 116px)}#gamepass .gpNav.next{right:calc(50% - 116px)}
+  #gamepass .gpDots{display:flex;align-items:center;height:42px;margin:-42px auto 0;width:max-content;position:relative;z-index:2}
+}
+@media (max-width:600px){
+  #gamepass .gpSlider{--w:min(46vw,190px)}
+  #gamepass .posters{gap:10px;padding-block:18px 20px}
+  #gamepass .poster,#gamepass .poster .pImg{border-radius:17px}#gamepass .poster .pImg{border-radius:17px 17px 0 0}
+  #gamepass .pBody{padding:0 9px 9px;gap:7px}
+  #gamepass .pMo{font-size:16px}
+  #gamepass .poster .pFrame{min-height:40px;border-radius:11px}#gamepass .poster .pFrame b{font-size:20px}#gamepass .poster .pFrame s{font-size:13px}
+  #gamepass .poster .buyG{min-height:41px;border-radius:11px;font-size:14.5px}
+  #gamepass .poster .tag.off{top:8px;right:8px;padding:5px 8px;font-size:12px}
 }
