@@ -90,7 +90,7 @@ ${foot}`;
   }
   const sitemap = P => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['/', '/g/', '/news.html', ...P.map(p => `/g/${p.id}.html`)].map(u => `<url><loc>${SITE}${u}</loc></url>`).join('\n')}
+${['/', '/g/', '/news.html', ...P.map(p => `/g/${p.id}.html`)].map(u => `<url><loc>${SITE}${u}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('\n')}
 </urlset>
 `;
   // products → { ფაილის გზა: შიგთავსი }. ogIds = იმ პროდუქტების id, რომლებსაც img/og/<id>.jpg აქვს
