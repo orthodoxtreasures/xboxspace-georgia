@@ -374,16 +374,14 @@ function renderPlans() {
       <button class="pImg" data-open="${esc(p.id)}" aria-label="${esc(pname(p))}"><img src="${esc(p.img)}" alt="" loading="lazy">${off(p) ? `<span class="tag off">−${off(p)}%</span>` : ''}</button>
       <div class="pBody">
         <b class="pMo">${p.poster ? '' : 'Premium · '}${esc(t('gp.months', m))}</b>
-        <span class="price">${gel(p.price)}${p.old ? `<s>${gel(p.old)}</s>` : ''}</span>
-        <button class="btn ${best ? 'gold' : 'ghost'}" data-gp="${esc(p.id)}">${esc(t('btn.order'))}</button>
+        <div class="pFrame"><b>${gel(p.price)}</b>${p.old ? `<s>${gel(p.old)}</s>` : ''}</div>
+        <button class="buyG" data-gp="${esc(p.id)}">${CARTI}<span>${esc(t('btn.order'))}</span></button>
       </div></div>`;
   }).join('');
   $('#plans').innerHTML = one + one + one;
-  // საახალწლო ზოლი: გამოწერა ყველაზე დიდი ფასდაკლებით
-  const d = gp.filter(p => off(p)).sort((a, b) => off(b) - off(a))[0];
-  $('#gpNy').innerHTML = d ? `<div class="gpNy"><b class="gN1">❄ NEW YEAR SALE ❄</b>
-    <span class="gN3">${esc(pname(d).replace(/^Xbox /, ''))}</span>
-    <button class="gN4" data-gp="${esc(d.id)}"><strong>${gel(d.price)}</strong><s>${gel(d.old)}</s><em>${esc(t('btn.order'))}</em></button></div>` : '';
+  // საახალწლო სათაური პაკეტების თავზე
+  const top = Math.max(0, ...gp.map(off));
+  $('#gpNy').innerHTML = top ? `<div class="gpNy"><b>❄ NEW YEAR SALE ❄</b><span>${t('ny.upto', top)}</span></div>` : '';
 }
 const plans = $('#plans');
 function gpCards() { return [...plans.children]; }
@@ -407,6 +405,8 @@ $('#gpPrev').addEventListener('click', () => gpGo(gpBest() - 1));
 $('#gpNext').addEventListener('click', () => gpGo(gpBest() + 1));
 $('#gpDots').addEventListener('click', e => { const b = e.target.closest('[data-gd]'); if (b) gpGo(gpN() + +b.dataset.gd); });
 addEventListener('resize', () => gpActive());
+// განყოფილებასთან მიახლოებისას სლაიდერი პირველ პაკეტზე (2 თვე) დგება
+if ('IntersectionObserver' in window) { const gpo = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; gpo.disconnect(); if (plans.children.length) { gpGo(gpN(), 1); gpActive(); } }, { rootMargin: '400px 0px' }); gpo.observe(plans); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-gp]'); if (b) { e.stopPropagation(); add(b.dataset.gp); } }, true);
 
 // ---------- მარქი ----------
