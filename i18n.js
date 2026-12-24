@@ -60,7 +60,7 @@ ka: {
   't.added': '✓ კალათაში დაემატა: ', 't.wa': 'შეკვეთა იგზავნება…', 't.copied': 'დაკოპირდა. ჩასვი Viber-ში: 571 406 633', 't.nocopy': 'ვერ დაკოპირდა. დაგვირეკე: 571 406 633',
   'o.hello': 'გამარჯობა! მინდა შევუკვეთო:', 'o.name': 'სახელი და გვარი', 'o.phone': 'ტელეფონი', 'o.addr': 'მისამართი', 'o.note': 'კომენტარი',
   's.ph': 'მოძებნე თამაში, კონტროლერი, Game Pass…', 's.none': 'ვერაფერი მოიძებნა', 's.popular': 'პოპულარული ძიებები',
-  'b.sale': 'ფასდაკლება', 'b.new': 'ახალი', 'b.hit': 'ჰიტი', 'b.best': 'საუკეთესო ფასი', 'b.3m': '3 თვე', 'b.6m': '6 თვე',
+  'b.ny': 'საახალწლო ფასდაკლება', 'b.nyS': 'საახალწლო ❄', 'b.sale': 'ფასდაკლება', 'b.new': 'ახალი', 'b.hit': 'ჰიტი', 'b.best': 'საუკეთესო ფასი', 'b.3m': '3 თვე', 'b.6m': '6 თვე',
   'months': 'თვიანი', 'opt.black': 'შავი', 'opt.white': 'თეთრი'
 },
 en: {
@@ -123,7 +123,7 @@ en: {
   't.added': '✓ Added to cart: ', 't.wa': 'Sending your order…', 't.copied': 'Copied. Paste it in Viber: 571 406 633', 't.nocopy': 'Could not copy. Call us: 571 406 633',
   'o.hello': 'Hello! I would like to order:', 'o.name': 'Full name', 'o.phone': 'Phone', 'o.addr': 'Address', 'o.note': 'Comment',
   's.ph': 'Search games, controllers, Game Pass…', 's.none': 'Nothing found', 's.popular': 'Popular searches',
-  'b.sale': 'Sale', 'b.new': 'New', 'b.hit': 'Hit', 'b.best': 'Best value', 'b.3m': '3 months', 'b.6m': '6 months',
+  'b.ny': 'New Year Sale', 'b.nyS': 'New Year ❄', 'b.sale': 'Sale', 'b.new': 'New', 'b.hit': 'Hit', 'b.best': 'Best value', 'b.3m': '3 months', 'b.6m': '6 months',
   'months': 'months', 'opt.black': 'Black', 'opt.white': 'White'
 },
 ru: {
@@ -186,7 +186,7 @@ ru: {
   't.added': '✓ Добавлено в корзину: ', 't.wa': 'Отправляем заказ…', 't.copied': 'Скопировано. Вставьте в Viber: 571 406 633', 't.nocopy': 'Не удалось скопировать. Позвоните: 571 406 633',
   'o.hello': 'Здравствуйте! Хочу заказать:', 'o.name': 'Имя и фамилия', 'o.phone': 'Телефон', 'o.addr': 'Адрес', 'o.note': 'Комментарий',
   's.ph': 'Поиск игр, геймпадов, Game Pass…', 's.none': 'Ничего не найдено', 's.popular': 'Популярные запросы',
-  'b.sale': 'Скидка', 'b.new': 'Новинка', 'b.hit': 'Хит', 'b.best': 'Лучшая цена', 'b.3m': '3 месяца', 'b.6m': '6 месяцев',
+  'b.ny': 'Новогодняя скидка', 'b.nyS': 'Новый год ❄', 'b.sale': 'Скидка', 'b.new': 'Новинка', 'b.hit': 'Хит', 'b.best': 'Лучшая цена', 'b.3m': '3 месяца', 'b.6m': '6 месяцев',
   'months': 'мес.', 'opt.black': 'Чёрный', 'opt.white': 'Белый'
 }
 };

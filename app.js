@@ -62,7 +62,7 @@ const pdesc = p => (lang === 'en' && p.descEn) || (lang === 'ru' && p.descRu) ||
 const pabout = p => (lang === 'en' && p.aboutEn) || (lang === 'ru' && p.aboutRu) || p.about || pdesc(p);
 const GENRES = ['action', 'adventure', 'racing', 'sports', 'football', 'fighting', 'shooter', 'rpg', 'openworld', 'strategy', 'family', 'coop', 'horror', 'simulation'];
 const ytId = u => ((u || '').match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/) || [])[1] || (/^[\w-]{11}$/.test(u || '') ? u : '');
-const BADGE = { 'ფასდაკლება': 'b.sale', 'ახალი': 'b.new', 'ჰიტი': 'b.hit', 'საუკეთესო ფასი': 'b.best', '3 თვე': 'b.3m', '6 თვე': 'b.6m' };
+const BADGE = { 'საახალწლო ფასდაკლება': 'b.ny', 'ფასდაკლება': 'b.sale', 'ახალი': 'b.new', 'ჰიტი': 'b.hit', 'საუკეთესო ფასი': 'b.best', '3 თვე': 'b.3m', '6 თვე': 'b.6m' };
 const pbadge = p => p.badge ? (BADGE[p.badge] ? t(BADGE[p.badge]) : p.badge) : '';
 const OPT = { 'შავი': 'opt.black', 'თეთრი': 'opt.white', 'პირად აკაუნტზე': 'opt.own', 'ახალი აკაუნტი': 'opt.new' };
 const popt = o => OPT[o] ? t(OPT[o]) : o;
@@ -221,7 +221,7 @@ $('#cats').addEventListener('click', e => {
 
 // ---------- ბარათი ----------
 function card(p) {
-  const tags = (p.badge ? `<span class="tag bdg">${esc(pbadge(p))}</span>` : '') + (p.views || p.model3d ? '<span class="tag t3d">3D</span>' : '') + (off(p) ? `<span class="tag off">−${off(p)}%</span>` : '');
+  const tags = (p.badge ? `<span class="tag bdg">${esc(BADGE[p.badge] === 'b.ny' ? t('b.nyS') : pbadge(p))}</span>` : '') + (p.views || p.model3d ? '<span class="tag t3d">3D</span>' : '') + (off(p) ? `<span class="tag off">−${off(p)}%</span>` : '');
   return `<article class="card tilt" data-pid="${esc(p.id)}">
     <span class="shine"></span>
     <button class="cover" data-open="${esc(p.id)}" aria-label="${esc(pname(p))}">${cmedia(p)}<span class="tags">${tags}</span></button>
@@ -370,7 +370,7 @@ function renderPlans() {
     const best = false;
     const perMo = Math.round(p.price / m);
     return `<div class="poster tilt rv in ${best ? 'best' : ''}" data-pid="${esc(p.id)}"><span class="shine"></span>${best ? `<span class="flag">${esc(t('gp.best'))}</span>` : ''}
-      <button class="pImg" data-open="${esc(p.id)}" aria-label="${esc(pname(p))}"><img src="${esc(p.img)}" alt="" loading="lazy">${off(p) ? `<span class="tag off">−${off(p)}%</span>` : ''}</button>
+      <button class="pImg" data-open="${esc(p.id)}" aria-label="${esc(pname(p))}"><img src="${esc(p.img)}" alt="" loading="lazy">${off(p) ? `<span class="tag off">−${off(p)}%</span><span class="nyRib">❄ ${esc(t('b.ny'))}</span>` : ''}</button>
       <div class="pBody">
         <b class="pMo">${esc(t('gp.months', m))}</b>
         <span class="price">${gel(p.price)}${p.old ? `<s>${gel(p.old)}</s>` : ''}</span>
@@ -378,12 +378,17 @@ function renderPlans() {
       </div></div>`;
   }).join('');
   $('#plans').innerHTML = one + one + one;
+  // საახალწლო ზოლი: გამოწერა ყველაზე დიდი ფასდაკლებით
+  const d = gp.filter(p => off(p)).sort((a, b) => off(b) - off(a))[0];
+  $('#gpNy').innerHTML = d ? `<div class="gpNy"><b class="gN1">❄ NEW YEAR SALE ❄</b><span class="gN2">${esc(t('b.ny'))}</span>
+    <span class="gN3">${esc(pname(d).replace(/^Xbox /, ''))}</span>
+    <button class="gN4" data-gp="${esc(d.id)}"><strong>${gel(d.price)}</strong><s>${gel(d.old)}</s><em>${esc(t('btn.order'))}</em></button></div>` : '';
   const pr = gp.find(p => !p.poster);
   const pmArtHTML = pr && pr.img ? `<div class="pmArt img" aria-hidden="true"><img src="${esc(pr.img)}" alt="" loading="lazy"></div>` : '';
   $('#premium').innerHTML = pr ? `<div class="premCard rv in" data-pid="${esc(pr.id)}">
     ${pmArtHTML}
     <div class="pmText">
-      <span class="pmTag">${esc(t('gp.premTag'))}</span>
+      <span class="pmTag">${esc(t('gp.premTag'))}</span>${off(pr) ? `<span class="nyRib st">❄ ${esc(t('b.ny'))}</span>` : ''}
       <h3>Game Pass Premium</h3>
       <ul><li>${esc(t('gp.pr1'))}</li><li>${esc(t('gp.pr2'))}</li><li>${esc(t('gp.pr3'))}</li></ul>
       <div class="pmBuy"><span class="price">${gel(pr.price)}${pr.old ? `<s>${gel(pr.old)}</s>` : ''}</span>${off(pr) ? `<span class="tag off">−${off(pr)}%</span>` : ''}
