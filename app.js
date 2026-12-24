@@ -248,17 +248,17 @@ $('#pager').addEventListener('click', e => {
 // ---------- AI დამხმარე ----------
 const GEN = {
   racing: { k: ['რბოლ', 'მანქან', 'რეის', 'ავტო', 'race', 'racing', 'car', 'drive', 'гонк', 'машин', 'авто'], ids: ['forza-horizon-6', 'forza-horizon-5', 'need-for-speed-heat', 'need-for-speed-payback', 'the-crew-motorfest', 'assetto-corsa-competizione'] },
-  shooter: { k: ['შუტერ', 'სროლ', 'ომ', 'იარაღ', 'სნაიპ', 'shoot', 'fps', 'war', 'gun', 'sniper', 'cod', 'call of duty', 'battlefield', 'стрел', 'шутер', 'войн', 'снайп'], ids: ['cod-black-ops-4', 'cod-wwii-gold-edition', 'battlefield-1', 'sniper-elite-5', 'far-cry-6', 'far-cry-5'] },
+  shooter: { k: ['შუტერ', 'სროლ', 'ომ', 'იარაღ', 'სნაიპ', 'shoot', 'fps', 'war', 'gun', 'sniper', 'cod', 'call of duty', 'battlefield', 'стрел', 'шутер', 'войн', 'снайп'], ids: ['call-of-duty-modern-warfare-4', 'call-of-duty-black-ops-cold-war', 'cod-black-ops-4', 'call-of-duty-vanguard', 'cod-wwii-gold-edition', 'battlefield-1', 'sniper-elite-5', 'far-cry-6', 'far-cry-5'] },
   fight: { k: ['ბრძოლ', 'ჩხუბ', 'მებრძოლ', 'კრივ', 'fight', 'mma', 'ufc', 'mortal', 'box', 'драк', 'бои', 'файт', 'бокс'], ids: ['ea-sports-ufc-6', 'ea-sports-ufc-5', 'mortal-kombat-1', 'mortal-kombat-11', 'ea-sports-ufc-4', 'naruto-ultimate-ninja-storm'] },
   football: { k: ['ფეხბურთ', 'ფიფა', 'football', 'soccer', 'fifa', 'fc ', 'футбол', 'фифа'], ids: ['ea-fc-27', 'fc-26', 'ea-fc-25'] },
   sport: { k: ['სპორტ', 'კალათბურთ', 'sport', 'basket', 'nba', 'спорт', 'баскет'], ids: ['nba-2k26', 'fc-26', 'ea-fc-27', 'ea-sports-ufc-6', 'assetto-corsa-competizione'] },
   open: { k: ['ღია', 'სამყარო', 'gta', 'ჯითიეი', 'open', 'world', 'sandbox', 'открыт', 'мир', 'гта'], ids: ['grand-theft-auto-vi', 'gta-5', 'red-dead-redemption-2-ultimate', 'the-witcher-3-wild-hunt', 'elden-ring', 'forza-horizon-6', 'hogwarts-legacy', 'assassins-creed-shadows'] },
-  rpg: { k: ['ფენტეზ', 'მაგი', 'ჯადო', 'რპგ', 'rpg', 'fantasy', 'magic', 'witcher', 'фэнтез', 'рпг', 'маги'], ids: ['the-witcher-3-wild-hunt', 'elden-ring', 'hogwarts-legacy', 'assassins-creed-shadows', 'assassins-creed-mirage'] },
+  rpg: { k: ['ფენტეზ', 'მაგი', 'ჯადო', 'რპგ', 'rpg', 'fantasy', 'magic', 'witcher', 'фэнтез', 'рпг', 'маги'], ids: ['the-witcher-3-wild-hunt', 'elden-ring', 'hogwarts-legacy', 'assassins-creed-valhalla', 'assassins-creed-odyssey', 'assassins-creed-shadows', 'assassins-creed-mirage'] },
   story: { k: ['სიუჟეტ', 'თავგადასავ', 'ისტორი', 'story', 'adventure', 'сюжет', 'приключ'], ids: ['red-dead-redemption-2-ultimate', 'a-way-out', 'the-witcher-3-wild-hunt', 'hogwarts-legacy', 'assassins-creed-mirage', 'far-cry-primal'] },
   coop: { k: ['ერთად', 'ორნი', 'ორი ', 'მეგობ', 'ძმა', 'შეყვარებ', 'coop', 'co-op', 'friend', 'together', 'two', 'multiplayer', 'online', 'вдво', 'кооп', 'друз', 'вместе'], ids: ['a-way-out', 'minecraft-legends', 'fc-26', 'ea-sports-ufc-6', 'far-cry-5', 'cod-black-ops-4', 'nba-2k26'] },
   strategy: { k: ['სტრატეგ', 'strategy', 'empire', 'стратег'], ids: ['age-of-empires-4', 'minecraft-legends'] },
   kids: { k: ['ბავშვ', 'პატარა', 'ოჯახ', 'kid', 'child', 'family', 'дет', 'ребен', 'семь'], ids: ['minecraft-legends', 'hogwarts-legacy', 'forza-horizon-5', 'fc-26', 'the-crew-motorfest'] },
-  new: { k: ['ახალ', 'სიახლ', 'new', 'latest', 'нов'], ids: ['grand-theft-auto-vi', 'forza-horizon-6', 'ea-sports-ufc-6', 'ea-fc-27', 'assassins-creed-shadows', 'nba-2k26'] },
+  new: { k: ['ახალ', 'სიახლ', 'new', 'latest', 'нов'], ids: ['grand-theft-auto-vi', 'forza-horizon-6', 'ea-sports-ufc-6', 'ea-fc-27', 'call-of-duty-modern-warfare-4', 'assassins-creed-black-flag-resynced', 'assassins-creed-shadows', 'nba-2k26'] },
   gp: { k: ['game pass', 'გეიმ პას', 'გეიმპას', 'გამოწერ', 'pass', 'подписк', 'гейм пасс'], cat: 'gamepass' },
   ctrl: { k: ['კონტროლ', 'ჯოისტ', 'პულტ', 'controller', 'gamepad', 'joystick', 'геймпад', 'джойст', 'контрол'], cat: 'controllers' },
   acc: { k: ['აქსესუარ', 'ბატარე', 'დამტენ', 'accessor', 'battery', 'charg', 'аксесс', 'аккум', 'заряд'], cat: 'accessories' }
