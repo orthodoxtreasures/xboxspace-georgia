@@ -12,9 +12,15 @@ const CW = 63.5, CD = 151, CH = 275, CR = 4; // Series S
 
 const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
 
+const FILES = ['top', 'panel', 'c-vent', 'c-front', 'c-back'];
+// პროდუქტის გვერდზე შესვლისთანავე სურათები წინასწარ ჩამოიტვირთება, რომ 3D დაჭერისას მაშინვე გაიხსნას
+export function preload(base = 'img/stand/') { FILES.forEach(f => { const i = new Image(); i.decoding = 'async'; i.src = base + f + '.webp'; }); }
+
 export function mount(host, opt = {}) {
+  const lite = matchMedia('(pointer:coarse)').matches; // ტელეფონი: მსუბუქი მასალები და გარჩევადობა
+  const Phys = o => { if (!lite) return new THREE.MeshPhysicalMaterial(o); const { clearcoat, clearcoatRoughness, ...k } = o; return new THREE.MeshStandardMaterial(k); };
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  let ratio = Math.min(devicePixelRatio || 1, lite ? 1.6 : 2); r.setPixelRatio(ratio);
   r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = .9;
   r.shadowMap.enabled = true; r.shadowMap.autoUpdate = false; r.shadowMap.needsUpdate = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
   host.appendChild(r.domElement);
@@ -30,7 +36,8 @@ export function mount(host, opt = {}) {
   ctl.addEventListener('end', () => { clearTimeout(idle); idle = setTimeout(() => ctl.autoRotate = true, 5000); });
 
   const loader = new THREE.TextureLoader();
-  const ld = (u, cs = true) => { const t = loader.load(u, () => { r.shadowMap.needsUpdate = true; }); if (cs) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; };
+  const waits = [], texs = [];
+  const ld = (u, cs = true) => { let ok; waits.push(new Promise(z => ok = z)); const t = loader.load(u, ok, undefined, ok); texs.push(t); if (cs) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; };
   const base = opt.base || 'img/stand/';
 
   // ---------- სადგამი (ფორმა და რელიეფი ორიგინალი ფოტოებიდან) ----------
@@ -42,7 +49,7 @@ export function mount(host, opt = {}) {
   const PK = [[-98.2, -46.3, -51.5, 84.7], [51.5, -46.3, 98.2, 84.7]], PD = 15; // ჯოისტიკის ბუდეები
   const deckShape = () => { const s = new THREE.Shape(outline.map(([x, z]) => V2(x, z))); PK.forEach(p => s.holes.push(rr(new THREE.Path(), ...p, 15))); return s; };
   const planarUV = g => { const p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) - TEX.x0) / (TEX.x1 - TEX.x0), 1 - (p.getZ(i) - TEX.z0) / (TEX.z1 - TEX.z0)); return g; };
-  const side = new THREE.MeshPhysicalMaterial({ color: 0x1e1f21, roughness: .6, clearcoat: .15, clearcoatRoughness: .6 });
+  const side = Phys({ color: 0x1e1f21, roughness: .6, clearcoat: .15, clearcoatRoughness: .6 });
   const wall = new THREE.MeshStandardMaterial({ color: 0x1c1d1f, roughness: .7, side: THREE.DoubleSide });
   const hidden = new THREE.MeshBasicMaterial({ visible: false });
   const body = new THREE.ExtrudeGeometry(deckShape(), { depth: SH - 2 * BV, bevelEnabled: true, bevelThickness: BV, bevelSize: BV, bevelSegments: 5, curveSegments: 10 });
@@ -73,7 +80,7 @@ export function mount(host, opt = {}) {
     const pad = (x, col) => { g.save(); g.translate(x, h / 2); g.strokeStyle = col; g.lineWidth = 7; g.shadowColor = col; g.shadowBlur = 14; g.beginPath(); g.moveTo(-34, -16); g.quadraticCurveTo(0, -26, 34, -16); g.quadraticCurveTo(52, 22, 34, 26); g.quadraticCurveTo(16, 20, 0, 12); g.quadraticCurveTo(-16, 20, -34, 26); g.quadraticCurveTo(-52, 22, -34, -16); g.stroke(); g.restore(); };
     pad(w * .36, '#36e06b'); pad(w * .64, '#ff3b3b');
   });
-  const pill = new THREE.Mesh(new RoundedBoxGeometry(68, 3, 18, 4, 1.4), new THREE.MeshPhysicalMaterial({ color: 0x0a0a0b, roughness: .18, clearcoat: 1, clearcoatRoughness: .1 }));
+  const pill = new THREE.Mesh(new RoundedBoxGeometry(68, 3, 18, 4, 1.4), Phys({ color: 0x0a0a0b, roughness: .18, clearcoat: 1, clearcoatRoughness: .1 }));
   pill.position.set(1, SH + 1.4, 104.3); pill.receiveShadow = true; stand.add(pill);
   const iconM = new THREE.MeshBasicMaterial({ map: iconT, transparent: true, opacity: .25, blending: THREE.AdditiveBlending, depthWrite: false });
   const icons = new THREE.Mesh(new THREE.PlaneGeometry(64, 16), iconM); icons.rotation.x = -Math.PI / 2; icons.position.set(1, SH + 3, 104.3); stand.add(icons);
@@ -85,7 +92,7 @@ export function mount(host, opt = {}) {
   const led = new THREE.Mesh(new THREE.PlaneGeometry(70, 1.6), ledM); led.position.set(3.9, 3.2, 121.7 + BV + .4); stand.add(led);
   // კაბელი USB-ით
   const path = new THREE.CatmullRomCurve3([[30, SH * .6, -95], [52, 10, -104], [92, 3, -96], [118, 3, -62], [133, 3, -20], [140, 3, 15], [141, 3, 30]].map(p => new THREE.Vector3(...p)));
-  const blackP = new THREE.MeshPhysicalMaterial({ color: 0x111113, roughness: .4, clearcoat: .3 });
+  const blackP = Phys({ color: 0x111113, roughness: .4, clearcoat: .3 });
   const cable = new THREE.Mesh(new THREE.TubeGeometry(path, 80, 2.1, 12), blackP); cable.castShadow = true; stand.add(cable);
   const plug = new THREE.Group(); plug.position.set(141, 4.2, 30); stand.add(plug);
   const pb = new THREE.Mesh(new RoundedBoxGeometry(13, 8, 26, 3, 2.5), blackP); pb.position.z = 13; pb.castShadow = true; plug.add(pb);
@@ -93,7 +100,7 @@ export function mount(host, opt = {}) {
 
   // ---------- Xbox Series S (ზედაპირები ნამდვილი ფოტოებიდან) ----------
   const con = new THREE.Group(); scene.add(con);
-  const white = new THREE.MeshPhysicalMaterial({ color: 0xf1f1ef, roughness: .5, clearcoat: .1, clearcoatRoughness: .6 });
+  const white = Phys({ color: 0xf1f1ef, roughness: .5, clearcoat: .1, clearcoatRoughness: .6 });
   const cb = new THREE.Mesh(new RoundedBoxGeometry(CW, CH, CD, 8, CR), white); cb.position.y = CH / 2; cb.castShadow = true; cb.receiveShadow = true; con.add(cb);
   const face = (file, w, h, pos, ry) => {
     const m = ld(base + file); m.repeat.set(1 - 2 * CR / w, 1 - 2 * CR / h); m.offset.set(CR / w, CR / h);
@@ -131,7 +138,7 @@ export function mount(host, opt = {}) {
   const spawnAir = a => { const s = Math.random() < .5 ? -1 : 1, onX = Math.random() < .6; a.x = onX ? s * (CW / 2 + 4 + Math.random() * 10) : (Math.random() - .5) * CW; a.z = onX ? (Math.random() - .5) * CD : s * (CD / 2 + 4 + Math.random() * 10); a.y = SH + 12; a.v = 70 + Math.random() * 80; a.life = 1; a.ph = Math.random() * 7; };
   const spawnDust = d => { const ang = Math.random() * Math.PI * 2; d.x = Math.cos(ang) * 30; d.z = Math.sin(ang) * 70; d.y = SH + 4 + Math.random() * 20; d.vx = Math.cos(ang) * (60 + Math.random() * 70); d.vz = Math.sin(ang) * (60 + Math.random() * 70); d.vy = 10 + Math.random() * 30; d.life = 1; };
 
-  let on = false, cool = 0, dirty = true, alive = true, raf = 0, last = 0, drop = null, run = 0;
+  let on = false, cool = 0, dirty = true, alive = true, raf = 0, last = 0, nf = 0, slow = 0, odd = 0, drop = null, run = 0;
   const size = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); const fit = Math.max(1, .75 / cam.aspect); cam.zoom = 1 / fit; cam.updateProjectionMatrix(); dirty = true; };
   const ro = new ResizeObserver(size); ro.observe(host); size();
   let vis = true; const io = new IntersectionObserver(e => { vis = e[0].isIntersecting; }); io.observe(host);
@@ -139,9 +146,11 @@ export function mount(host, opt = {}) {
   function frame(now) {
     if (!alive) return; raf = requestAnimationFrame(frame);
     if (!vis || document.hidden || !host.offsetParent) { last = now; return; }
-    const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+    const raw = now - (last || now), dt = Math.min(.05, raw / 1000); last = now;
+    // სუსტ მოწყობილობაზე გარჩევადობა თვითონ იკლებს, რომ მოძრაობა გლუვი დარჩეს
+    if (raw > 0 && raw < 400) { slow += raw; if (++nf === 24) { if (slow / nf > 23 && ratio > 1) { ratio = Math.max(1, ratio * .8); r.setPixelRatio(ratio); size(); } nf = slow = 0; } }
     cool += ((on ? 1 : 0) - cool) * Math.min(1, dt * 1.1);
-    if (drop) { r.shadowMap.needsUpdate = true; const k = Math.min(1, (now - drop.t0) / 1400), e = k < 1 ? 1 - Math.pow(1 - k, 3) : 1, b = k > .82 ? Math.sin((k - .82) / .18 * Math.PI) * 3 : 0; con.position.y = CON_Y + 260 * (1 - e) + b; if (k >= 1) { const f = drop.done; drop = null; con.position.y = CON_Y; f && f(); } }
+    if (drop) { drop.t += dt; const k = Math.min(1, drop.t / 1.4); if (!lite || (odd ^= 1) || k >= 1) r.shadowMap.needsUpdate = true; const e = k < 1 ? 1 - Math.pow(1 - k, 3) : 1, b = k > .82 ? Math.sin((k - .82) / .18 * Math.PI) * 3 : 0; con.position.y = CON_Y + 260 * (1 - e) + b; if (k >= 1) { const f = drop.done; drop = null; con.position.y = CON_Y; f && f(); } }
     // ფერი: ცხელი (ნარინჯისფერი) → გრილი (ცისფერი)
     const hot = 1 - cool; glow.color.setRGB(1 * hot + .25 * cool, .35 * hot + .8 * cool, .15 * hot + 1 * cool); glow.intensity = (hot * 9000 + cool * 5000) * (.85 + Math.sin(now / 380) * .15 * hot);
     ledM.opacity = .15 + cool * .85;
@@ -169,14 +178,23 @@ export function mount(host, opt = {}) {
     r.render(scene, cam);
     opt.onFrame && opt.onFrame(cool);
   }
-  // შეიდერები ფონურად კომპილირდება — გვერდი არ იჭედება
-  const start = () => { if (!alive) return; raf = requestAnimationFrame(frame); requestAnimationFrame(() => alive && opt.onReady && opt.onReady()); };
-  (r.compileAsync ? r.compileAsync(scene, cam).catch(() => {}) : Promise.resolve()).then(() => setTimeout(start, 0));
+  // ჯერ ყველა სურათი და შეიდერი მზადდება, ერთი კადრი უხილავად იხატება და მხოლოდ მერე ჩნდება
+  const tick = () => new Promise(z => requestAnimationFrame(z));
+  (async () => {
+    await Promise.race([Promise.all(waits), new Promise(z => setTimeout(z, 8000))]);
+    for (const t of texs) { if (!alive) return; if (t.image) { r.initTexture(t); await tick(); } }
+    if (!alive) return;
+    if (r.compileAsync) await r.compileAsync(scene, cam).catch(() => {});
+    if (!alive) return;
+    r.shadowMap.needsUpdate = true; r.render(scene, cam); await tick(); if (!alive) return;
+    con.position.y = CON_Y + 260; r.shadowMap.needsUpdate = true; r.render(scene, cam); await tick(); if (!alive) return;
+    opt.onReady && opt.onReady(); last = 0; raf = requestAnimationFrame(frame);
+  })();
 
   const api = {
     get cool() { return cool; },
     setFan(v) { on = v; },
-    play(done) { const id = ++run; on = false; cool = 0; air.forEach(a => a.life = 0); dust.forEach(d => d.life = 0); drop = { t0: performance.now(), done: () => id === run && done && done() }; },
+    play(done) { const id = ++run; on = false; cool = 0; air.forEach(a => a.life = 0); dust.forEach(d => d.life = 0); drop = { t: 0, done: () => id === run && done && done() }; },
     land() { drop = null; r.shadowMap.needsUpdate = true; con.position.y = CON_Y; },
     dispose() {
       alive = false; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); clearTimeout(idle); ctl.dispose();

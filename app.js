@@ -656,7 +656,7 @@ function viewerHTML(p) {
     ${v ? `<div class="v3d"><div class="stage"><div class="rig">${v.map(([s], i) => `<img src="${esc(s)}" alt="" draggable="false" decoding="async" class="${i === start ? 'on' : ''}">`).join('')}</div>
       <span class="floor"></span><span class="hint">${esc(t('v.hint'))}</span></div>
       <div class="vAngles">${v.map(([, k], i) => `<button data-v="${i}" aria-pressed="${i === start}">${esc(t(k))}</button>`).join('')}</div></div>` : ''}
-    ${m3 === 'stand' && !v ? `<div class="v3d m3d sshow"><div class="m3Stage ssStage"><div class="ssGl"><img class="ssFb" src="img/stand/s-clean.webp" alt="" draggable="false"></div>
+    ${m3 === 'stand' && !v ? `<div class="v3d m3d sshow"><div class="m3Stage ssStage"><div class="ssGl"></div><div class="m3Load"><i></i></div>
       <div class="ssGauge" aria-hidden="true"><b>${esc(t('st.temp'))}</b><span><i></i></span><em class="ssHot">${esc(t('st.hot'))}</em><em class="ssCool">${esc(t('st.cool'))}</em></div>
       <div class="ssTags" aria-hidden="true"><span>❄ ${esc(t('st.air'))}</span><span>🛡 ${esc(t('st.dust'))}</span></div>
       <span class="hint">${esc(t('v.hint'))}</span>
@@ -755,6 +755,7 @@ function initModel3d(vw) {
   box.classList.add('ready'); play();
 }
 // ---- სადგამი + Series S: ნამდვილი 3D (360°), სადგამის ზედაპირი — ორიგინალი ფოტოდან ----
+const STAND3D = './js/stand3d.js?v=2';
 function initStandShow(vw) {
   const box = vw.querySelector('.sshow'); if (!box) return;
   if (box._gl) return box._gl();
@@ -769,14 +770,14 @@ function initStandShow(vw) {
   const unmount = () => { tok++; clearTimeout(t1); if (inst) { inst.dispose(); inst = null; } box.classList.remove('gl'); };
   box._gl = () => {
     if (inst) return; const my = ++tok; m3inst = { dispose: unmount };
-    import('./js/stand3d.js').then(m => {
+    import(STAND3D).then(m => {
       if (my !== tok || !box.isConnected) return;
       lastCool = -1;
       inst = m.mount(host, { onFrame, onTouch: () => st.classList.add('used'), onReady: () => {
         if (my !== tok) return; box.classList.add('ready', 'gl');
         if (reduce) { inst.land(); setFan(true); } else play();
       } });
-    }).catch(() => box.classList.add('ready', 'nogl'));
+    }).catch(() => { host.innerHTML = '<img class="ssFb" src="img/stand/s-clean.webp" alt="">'; box.classList.add('ready', 'nogl'); });
   };
   box._gl();
 }
@@ -810,7 +811,7 @@ function initViewer(root) {
   setTimeout(() => vw.querySelectorAll('.v3d img').forEach(i => i.decode && i.decode().catch(() => {})), 300);
   vw.querySelectorAll('.vTabs [data-mode]').forEach(b => b.addEventListener('click', () => {
     vw.dataset.mode = b.dataset.mode; vw.querySelectorAll('.vTabs [data-mode]').forEach(x => x.setAttribute('aria-selected', x === b));
-    if (b.dataset.mode === '3d') initModel3d(vw); else if (vw.querySelector('.sshow')) kill3d();
+    if (b.dataset.mode === '3d') initModel3d(vw);
   }));
   const stage = vw.querySelector('.stage'); if (!stage) return;
   const rig = stage.querySelector('.rig'), imgs = [...rig.children], n = imgs.length, btns = [...vw.querySelectorAll('[data-v]')];
@@ -899,6 +900,7 @@ function openProduct(id, fromPop) {
   $('#pmBuy').addEventListener('click', () => { if (!cart.some(i => key(i) === p.id + '|' + (opt || ''))) add(p.id, opt); close('#pmodal'); $('#ckDone').hidden = true; renderCart(); open('#cart'); });
   body.querySelector('.ytLite')?.addEventListener('click', e => { const b = e.currentTarget; b.outerHTML = `<div class="ytFrame"><iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" title="trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="ytOut" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${b.dataset.yt}">${esc(t('pp.watchYt'))}</a>`; });
   initViewer(body); syncAddButtons();
+  if (p.model3d === 'stand') setTimeout(() => import(STAND3D).then(m => m.preload()).catch(() => {}), 500);
   if (!sOv.hidden) close('#search');
   if (!fromPop && location.hash !== '#p/' + p.id) history.pushState({ p: p.id, d: ((history.state && history.state.d) || 0) + 1 }, '', '#p/' + p.id);
   const ov = $('#pmodal'); if (ov.hidden) open('#pmodal'); ov.scrollTop = 0;

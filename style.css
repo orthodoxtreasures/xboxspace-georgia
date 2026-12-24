@@ -2037,3 +2037,9 @@ html{scrollbar-gutter:stable}
 .poster .pImg{position:relative}.poster .pImg .tag.off{top:10px;right:10px;bottom:auto;left:auto}
 
 .posters .prem .pImg{background:#1f1427}.posters .prem .pImg img{object-fit:cover}
+
+/* 3D სტენდი: ფოტოს ნაცვლად ჩატვირთვის რგოლი, შემდეგ რბილად ჩნდება მზა მოდელი */
+.ssGl canvas{opacity:0;transition:opacity .35s ease-out}.sshow.gl .ssGl canvas{opacity:1}
+.sshow:not(.ready) .ssGauge{opacity:0}
+.sshow .m3Btn,.sshow .ssGauge,.sshow .ssTags span,.sshow .ssFan,.sshow .hint{backdrop-filter:none;-webkit-backdrop-filter:none}
+@media(max-width:719px){.ssGauge{width:102px}.ssGauge b{font-size:10px;white-space:nowrap}}
