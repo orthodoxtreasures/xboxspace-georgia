@@ -2044,3 +2044,4 @@ html{scrollbar-gutter:stable}
 .premCard .hatS{width:66px;top:-22px;left:-10px}
 @media (max-width:600px){.hatS{width:42px;left:-7px;top:-14px}.premCard .hatS{width:54px;top:-18px}}
 .rail .hatS{left:-1px;top:-9px}.hasHat .t3d{margin:12px 0 0 4px}.premCard:has(>.hatS) .pmArt{border-radius:inherit}
+.hasHat .tags{align-items:flex-start}
