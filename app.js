@@ -14,6 +14,7 @@ const SETTINGS = {
   slideSeconds: 6,            // სლაიდის ხანგრძლივობა
   // მთავარი სლაიდერი: id = პროდუქტი products.js-დან, bg = ფონის სურათი
   slides: [
+    { sale: true },              // საახალწლო აქცია — დასამთავრებლად წაშალე ეს ხაზი
     { brand: true },
     { id: 'ea-sports-ufc-6', bg: 'img/ufc6.webp', title: 'EA Sports UFC 6' },
     { id: 'forza-horizon-6', bg: 'img/fh6.webp', title: 'Forza Horizon 6', pos: '70% center' },
@@ -119,12 +120,25 @@ const catF = k => CATS.find(c => c[0] === k)[1];
 const count = k => P.filter(catF(k)).length;
 
 // ---------- სლაიდერი ----------
-const SL = SETTINGS.slides.filter(s => s.brand || byId[s.id]);
+const maxOff = Math.max(0, ...P.map(off));
+const SL = SETTINGS.slides.filter(s => s.sale ? maxOff : s.brand || byId[s.id]);
+// აქციის სლაიდის პოსტერები: მხოლოდ ის თამაშები, რომლებსაც მართლა აქვს ფასდაკლება
+const saleTop = () => { const l = P.filter(p => off(p) && /^img\/g\//.test(p.img || '')).sort((a, b) => off(b) - off(a)), f = ['ea-fc-27', 'grand-theft-auto-vi', 'ea-sports-ufc-6'].map(i => l.find(p => p.id === i)).filter(Boolean);
+  return [...f, ...l.filter(p => !f.includes(p))].slice(0, 3); };
 const hero = $('#home');
 hero.style.setProperty('--dur', SETTINGS.slideSeconds + 's');
 let cur = -1, timer = null, paused = false;
 function renderSlides() {
   $('#slides').innerHTML = SL.map((s, i) => {
+    if (s.sale) return `<div class="slide brandS saleS ${i === cur ? 'on' : ''}" role="group" aria-label="${i + 1} / ${SL.length}">
+      <div class="fan">${saleTop().map((p, k) => `<button class="fn f${k}" data-open="${esc(p.id)}" aria-label="${esc(pname(p))}"><img src="${esc(thumb(p.img))}" alt="" draggable="false"><i>−${off(p)}%</i></button>`).join('')}</div>
+      <div class="sIn">
+        <div class="kick"><span class="nyP">❄ BIG DISCOUNT ❄</span></div>
+        <p class="nyT" lang="en"><span>NEW YEAR</span> <span>SALE</span></p>
+        <h2 class="nyH">${esc(t('ny.title'))}</h2>
+        <p class="nyO">${t('ny.upto', maxOff)}</p>
+        <div class="sBtns"><button class="btn gold" data-sale>${esc(t('ny.btn'))}</button></div>
+      </div></div>`;
     if (s.brand) return `<div class="slide brandS ${i === cur ? 'on' : ''}" role="group" aria-label="${i + 1} / ${SL.length}">
       <div class="sIn">
         <div class="kick"><span class="pill">${esc(t('hero.p1'))}</span><span class="pill">${esc(t('hero.p2'))}</span></div>
@@ -145,7 +159,7 @@ function renderSlides() {
         <div class="sBtns"><button class="btn gold" data-add="${esc(p.id)}">${esc(t('btn.add'))}</button><button class="btn ghost" data-open="${esc(p.id)}">${esc(t('btn.details'))}</button></div>
       </div></div>`;
   }).join('');
-  $('#dots').innerHTML = SL.map((s, i) => `<button class="dot ${i === cur ? 'on' : ''}" data-go="${i}" aria-label="${i + 1}">${esc(s.brand ? 'XBOX SPACE' : (s.title || pname(byId[s.id])))}</button>`).join('');
+  $('#dots').innerHTML = SL.map((s, i) => `<button class="dot ${i === cur ? 'on' : ''}" data-go="${i}" aria-label="${i + 1}">${esc(s.sale ? 'New Year Sale' : s.brand ? 'XBOX SPACE' : (s.title || pname(byId[s.id])))}</button>`).join('');
   if (cur >= 0) loadBg(cur);
 }
 function loadBg(i) { const sl = $$('.slide'); if (!sl.length) return; [i, (i + 1) % sl.length].forEach(k => { const b = sl[k]?.querySelector('.bg[data-bg]'); if (b) { b.style.backgroundImage = `url('${b.dataset.bg}')`; b.removeAttribute('data-bg'); } }); }
@@ -898,6 +912,7 @@ addEventListener('popstate', () => {
 });
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-add]'); if (a) { add(a.dataset.add, undefined, a); return; }
+  if (e.target.closest('[data-sale]')) { setCat('sale'); $('#catalog').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); return; }
   const o = e.target.closest('[data-open]'); if (o) openProduct(o.dataset.open);
 });
 

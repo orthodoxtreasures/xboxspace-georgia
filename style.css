@@ -1906,3 +1906,36 @@ html{scrollbar-gutter:stable}
 .ppShare:hover{color:#fff}
 .copy a{display:inline-block;padding:12px;color:inherit}
 .ytOut{display:inline-flex;align-items:center;min-height:44px;color:#cfc6d6;font-size:14px}
+
+/* ===================== საახალწლო აქციის სლაიდი ===================== */
+.slide.saleS::before{background:radial-gradient(ellipse at 74% 46%,rgba(227,180,80,.26),transparent 46%),radial-gradient(ellipse at 20% 30%,rgba(120,40,140,.4),transparent 60%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
+.nyP{display:inline-block;padding:8px 18px;border-radius:999px;background:linear-gradient(135deg,#ff4d63,#c4142c);color:#fff;font:800 14px/1.2 var(--disp);letter-spacing:.12em;box-shadow:0 8px 24px rgba(220,30,60,.35)}
+.nyT{margin:0;font:800 clamp(60px,8.4vw,128px)/.86 var(--disp);letter-spacing:-.01em;filter:drop-shadow(0 8px 26px rgba(227,180,80,.3))}
+.nyT span{display:inline-block;padding-right:.06em;background:linear-gradient(180deg,#fff8dc 0%,#ffdc78 42%,#d9992b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nyH{font-size:clamp(24px,2.7vw,40px);line-height:1.2;color:#fff}
+.nyO{margin:0;font:700 20px/1.3 var(--geo);color:#e6d8ea}
+.nyO b{font-size:1.45em;color:#ff6b80}
+.fan{position:absolute;z-index:2;right:max(6vw,30px);top:54%;width:min(40vw,560px);aspect-ratio:1.12;transform:translateY(-50%)}
+.fn{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:2/3;margin:-34.5% 0 0 -23%;padding:0;border:0;border-radius:18px;cursor:pointer;background:#0c0610;box-shadow:0 0 0 2px rgba(243,207,120,.75),0 26px 60px rgba(0,0,0,.6),0 0 44px rgba(227,180,80,.2);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.fn img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.fn i{position:absolute;right:-10px;top:-12px;padding:7px 12px;border-radius:999px;background:linear-gradient(135deg,#ff4d63,#c4142c);color:#fff;font:800 16px/1 var(--disp);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.f0{z-index:3}.f1{z-index:2}.f2{z-index:1}
+.saleS.on .f1{transform:translateX(-56%) rotate(-10deg) scale(.88)}
+.saleS.on .f2{transform:translateX(56%) rotate(10deg) scale(.88)}
+.saleS .f1 i{right:auto;left:-10px}
+.saleS .sIn{pointer-events:none}.saleS .sBtns{pointer-events:auto}
+@media (min-width:601px) and (max-width:900px){.fan{right:3vw;width:42vw}.saleS .sIn{max-width:54%}.nyT{font-size:9.4vw}}
+@media (min-width:901px){.saleS .sIn{max-width:58%}}
+@media (max-width:600px){
+  .slide.saleS::before{background:radial-gradient(ellipse at 50% 27%,rgba(227,180,80,.3),transparent 52%),linear-gradient(0deg,var(--bg) 6%,rgba(18,9,20,.75) 42%,transparent 60%)}
+  .fan{left:0;right:0;top:76px;margin:auto;width:min(82vw,calc(38svh * 1.15),340px);aspect-ratio:1.2;transform:none}
+  .saleS .sIn{text-align:center;align-items:center;gap:9px}
+  .saleS .kick{justify-content:center}
+  .nyP{font-size:12px;padding:6px 14px}
+  .nyT{font-size:min(14vw,9svh);line-height:.9;white-space:nowrap}
+  .nyH{font-size:clamp(17px,5.2vw,22px)}
+  .nyO{font-size:15.5px}
+  .saleS .sBtns .btn{min-height:48px;padding:0 26px;font-size:15.5px}
+  .fn{border-radius:13px}.fn i{font-size:13px;padding:6px 9px;top:-9px;right:-7px}.saleS .f1 i{left:-7px}
+}
+@media (max-width:600px) and (max-height:700px){.fan{top:66px;width:min(66vw,calc(29svh * 1.15))}.saleS .sIn{gap:6px}}
