@@ -12,14 +12,17 @@ const SETTINGS = {
   deliveryFee: 10,            // ფიზიკური ნივთის მიწოდება, ₾
   freeDeliveryFrom: 200,      // ამ თანხიდან მიწოდება უფასოა
   slideSeconds: 6,            // სლაიდის ხანგრძლივობა
-  // მთავარი სლაიდერი: id = პროდუქტი products.js-დან, bg = ფონის სურათი
+  // მთავარი სლაიდერი: id = პროდუქტი products.js-დან (სურათი მისი ვერტიკალური ფოტოა)
   slides: [
     { sale: true },              // საახალწლო აქცია — დასამთავრებლად წაშალე ეს ხაზი
-    { brand: true },
-    { id: 'ea-sports-ufc-6', bg: 'img/ufc6.webp', title: 'EA Sports UFC 6' },
-    { id: 'forza-horizon-6', bg: 'img/fh6.webp', title: 'Forza Horizon 6', pos: '70% center' },
-    { id: 'ea-sports-ufc-5', bg: 'img/ufc5.webp', title: 'EA Sports UFC 5', pos: '75% center' },
-    { id: 'pdp-rematch-radial-black', bg: 'img/pdp-black.webp', title: 'PDP Rematch Controller', pos: 'right center' }
+    { id: 'grand-theft-auto-vi' },
+    { id: 'ea-fc-27' },
+    { id: 'call-of-duty-modern-warfare-4' },
+    { id: 'ea-sports-ufc-6', img: 'img/g/ea-sports-ufc-6.webp' },
+    { id: 'assassins-creed-black-flag-resynced' },
+    { id: 'red-dead-redemption-2-ultimate', title: 'Red Dead Redemption 2' },
+    { id: 'forza-horizon-5' },
+    { brand: true }
   ]
 };
 // =============================================
@@ -33,6 +36,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const gel = n => n.toFixed(2).replace(/\.00$/, '') + ' ₾';
+const gel2 = n => Number(n).toFixed(2) + ' ₾';
 const off = p => p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -148,21 +152,22 @@ function renderSlides() {
         <div class="sBtns"><a class="btn gold" href="#catalog">${esc(t('hero.catalog'))}</a><a class="btn ghost" href="#gamepass">Game Pass</a></div>
       </div>
       <div class="crest3d" id="crest3d"><img src="img/logo-full.webp" alt="XBOX SPACE GEORGIA"></div></div>`;
-    const p = byId[s.id];
+    const p = byId[s.id], im = s.img || p.img, nm = s.title || pname(p);
     return `<div class="slide ${i === cur ? 'on' : ''}" role="group" aria-label="${i + 1} / ${SL.length}">
-      <div class="bg" data-bg="${esc(s.bg)}" style="background-position:${esc(s.pos || 'center')}"></div>
+      <div class="bg" data-bg="${esc(thumb(im))}"></div>
+      <button class="ps" data-open="${esc(p.id)}" aria-label="${esc(nm)}" tabindex="-1"><img data-src="${esc(im)}" alt="" draggable="false" decoding="async"></button>
       <div class="sIn">
-        <div class="kick">${off(p) ? `<span class="pill off">−${off(p)}%</span>` : ''}${p.badge ? `<span class="pill">${esc(pbadge(p))}</span>` : ''}<span class="pill">${esc(p.platform)}</span></div>
-        <h2 class="sTitle">${esc(s.title || pname(p))}</h2>
+        <div class="kick">${p.badge ? `<span class="pill gp">${esc(pbadge(p))}</span>` : `<span class="pill gp">${esc(p.platform)}</span>`}</div>
+        <h2 class="sTitle"><button data-open="${esc(p.id)}">${esc(nm)}</button></h2>
         <p class="sDesc">${esc(pdesc(p))}</p>
-        <div class="sPrice"><b>${gel(p.price)}</b>${p.old ? `<s>${gel(p.old)}</s>` : ''}</div>
-        <div class="sBtns"><button class="btn gold" data-add="${esc(p.id)}">${esc(t('btn.add'))}</button><button class="btn ghost" data-open="${esc(p.id)}">${esc(t('btn.details'))}</button></div>
+        <div class="sBuy"><button class="buyG" data-buy="${esc(p.id)}">${CARTI}<span>${esc(t('hero.buy'))}</span></button>
+        <div class="pFrame"><b>${gel2(p.price)}</b>${p.old ? `<s>${gel2(p.old)}</s>` : ''}</div></div>
       </div></div>`;
   }).join('');
   $('#dots').innerHTML = SL.map((s, i) => `<button class="dot ${i === cur ? 'on' : ''}" data-go="${i}" aria-label="${i + 1}">${esc(s.sale ? 'New Year Sale' : s.brand ? 'XBOX SPACE' : (s.title || pname(byId[s.id])))}</button>`).join('');
   if (cur >= 0) loadBg(cur);
 }
-function loadBg(i) { const sl = $$('.slide'); if (!sl.length) return; [i, (i + 1) % sl.length].forEach(k => { const b = sl[k]?.querySelector('.bg[data-bg]'); if (b) { b.style.backgroundImage = `url('${b.dataset.bg}')`; b.removeAttribute('data-bg'); } }); }
+function loadBg(i) { const sl = $$('.slide'); if (!sl.length) return; [i, (i + 1) % sl.length].forEach(k => { const b = sl[k]?.querySelector('.bg[data-bg]'); if (b) { b.style.backgroundImage = `url('${b.dataset.bg}')`; b.removeAttribute('data-bg'); } const m = sl[k]?.querySelector('img[data-src]'); if (m) { m.src = m.dataset.src; m.removeAttribute('data-src'); } }); }
 function go(i) {
   i = (i + SL.length) % SL.length;
   if (i === cur) return;
@@ -180,7 +185,8 @@ hero.addEventListener('mouseenter', () => { if (!canHover) return; paused = true
 hero.addEventListener('mouseleave', () => { if (!canHover) return; paused = false; hero.classList.remove('paused'); const d = $('.dot.on'); if (d) { d.classList.remove('on'); void d.offsetWidth; d.classList.add('on'); } restart(); });
 let sx = null;
 hero.addEventListener('pointerdown', e => { sx = e.clientX; });
-hero.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 50) go(cur + (e.clientX < sx ? 1 : -1)); sx = null; });
+hero.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 50) { go(cur + (e.clientX < sx ? 1 : -1)); swiped = Date.now(); } sx = null; });
+let swiped = 0; hero.addEventListener('click', e => { if (Date.now() - swiped < 350) { e.stopPropagation(); e.preventDefault(); } }, true);
 document.addEventListener('keydown', e => {
   if (!$$('.overlay').every(o => o.hidden) || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if (hero.getBoundingClientRect().bottom < 100) return;
@@ -913,6 +919,7 @@ addEventListener('popstate', () => {
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-add]'); if (a) { add(a.dataset.add, undefined, a); return; }
   if (e.target.closest('[data-sale]')) { setCat('sale'); $('#catalog').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); return; }
+  const by = e.target.closest('[data-buy]'); if (by) { if (!inCart(by.dataset.buy)) add(by.dataset.buy); $('#ckDone').hidden = true; renderCart(); open('#cart'); return; }
   const o = e.target.closest('[data-open]'); if (o) openProduct(o.dataset.open);
 });
 
