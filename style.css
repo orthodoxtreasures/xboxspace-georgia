@@ -2030,12 +2030,17 @@ html{scrollbar-gutter:stable}
 /* ===================== Game Pass: საახალწლო ფასდაკლება ===================== */
 .gpNy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;max-width:680px;margin:6px auto 30px;padding:22px 20px;text-align:center;border-radius:24px;border:1.5px solid rgba(243,207,120,.7);background:radial-gradient(ellipse at 50% 0%,rgba(255,77,99,.32),transparent 62%),linear-gradient(180deg,#2a1033,#160a1d);box-shadow:0 0 34px rgba(227,180,80,.2),0 18px 40px rgba(0,0,0,.4)}
 .gN1{font:800 clamp(27px,5vw,46px)/1 var(--disp);background:linear-gradient(180deg,#fff8dc 0%,#ffdc78 42%,#d9992b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.gN2{font:700 18px/1.3 var(--geo);color:#fff}
 .gN3{font:600 15px/1.4 var(--geo);color:#e0d2e6}
 .gN4{display:inline-flex;align-items:center;gap:12px;min-height:54px;margin-top:6px;padding:5px 6px 5px 20px;border-radius:16px;border:1.5px solid rgba(227,180,80,.62);background:rgba(18,8,22,.75);font-family:var(--geo);cursor:pointer}
 .gN4 strong{font-size:25px;font-weight:800;color:#f0c45f}.gN4 s{font-size:16px;color:#a99ab4}
 .gN4 em{display:grid;place-items:center;min-height:42px;padding:0 20px;border-radius:12px;font:800 15px/1 var(--geo);color:#06200c;background:linear-gradient(180deg,#6fdc7b,#3f9f4c)}
-.nyRib{position:absolute;left:0;right:0;bottom:0;padding:8px 6px;background:linear-gradient(90deg,#c4142c,#ff4d63,#c4142c);color:#fff;font:800 13px/1.25 var(--geo);text-align:center}
-.nyRib.st{position:static;display:inline-block;margin:8px 0 0 6px;padding:6px 13px;border-radius:999px;font-size:12.5px}
 .poster .pImg{position:relative}.poster .pImg .tag.off{top:10px;right:10px;bottom:auto;left:auto}
-.nyRib.st{align-self:flex-start;justify-self:start;width:fit-content;margin-left:0}
+
+/* ===================== თოვლის პაპის ქუდი ფასდაკლებულ პროდუქტებზე ===================== */
+.hatS{position:absolute;z-index:8;left:-9px;top:-17px;width:54px;height:auto;transform:rotate(-24deg) scaleX(-1);pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.55))}
+.card.hasHat,.poster:has(>.hatS),.premCard:has(>.hatS){overflow:visible}
+.card.hasHat .shine,.poster:has(>.hatS) .shine{border-radius:inherit;overflow:hidden}
+.poster:has(>.hatS) .pImg{border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.premCard .hatS{width:66px;top:-22px;left:-10px}
+@media (max-width:600px){.hatS{width:42px;left:-7px;top:-14px}.premCard .hatS{width:54px;top:-18px}}
+.rail .hatS{left:-1px;top:-9px}.hasHat .t3d{margin:12px 0 0 4px}.premCard:has(>.hatS) .pmArt{border-radius:inherit}
