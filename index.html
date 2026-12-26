@@ -331,7 +331,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="products.js?v=63"></script>
+<script src="products.js?v=64"></script>
 <script>/* ადმინ პანელის გადახედვის რეჟიმი (მხოლოდ ამ ბრაუზერში) */
 try { if (localStorage.getItem('xsg-preview') === '1') { const d = JSON.parse(localStorage.getItem('xsg-admin-draft') || 'null'), m = JSON.parse(localStorage.getItem('xsg-admin-imgs') || '{}');
   if (d) { const r = v => typeof v === 'string' && m[v] ? m[v] : v; d.forEach(p => { p.img = r(p.img); p.card = r(p.card); if (p.gallery) p.gallery = p.gallery.map(r); if (p.views) p.views = p.views.map(x => [r(x[0]), x[1]]); }); window.PRODUCTS = d; window.XSG_PREVIEW = 1; } } } catch (e) {}</script>
