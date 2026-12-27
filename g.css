@@ -42,3 +42,5 @@ s{color:var(--mu)}
   .gBtn{flex:1 1 140px;padding:0 14px}
   .gGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.gAbout p{white-space:pre-line}

@@ -2110,3 +2110,5 @@ html{scrollbar-gutter:stable}
   #gamepass .poster .buyG{min-height:41px;border-radius:11px;font-size:14.5px}
   #gamepass .poster .tag.off{top:8px;right:8px;padding:5px 8px;font-size:12px}
 }
+
+.ppAbout p{white-space:pre-line}
