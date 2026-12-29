@@ -1043,8 +1043,14 @@ $('#reviewForm').addEventListener('submit', e => {
 
 function renderAll() {
   applyStatic(); renderSlides(); renderMarquee(); renderCats(); renderChips(); renderRail(); renderGrid(); renderPlans(); renderMenu(); renderCart(); renderReviews(); renderAiSug();
-  requestAnimationFrame(() => gpGo(gpStart, 1));
+  requestAnimationFrame(() => gpGo(gpStart, 1)); renderGw();
   if (!sOv.hidden) renderSearch();
+}
+// გათამაშება: რამდენი დღე დარჩა; ვადის მერე ბლოკი იმალება
+function renderGw() {
+  const end = Date.parse($('#gwBar').dataset.end), d = Math.ceil((end - Date.now()) / 864e5) - 1, on = d >= 0;
+  $('#gwBar').hidden = !on; document.documentElement.classList.toggle('gwOn', on);
+  if (on) $('#gwLeft').textContent = d ? t('gw.left').replace('{n}', d) : t('gw.today');
 }
 function setLang(l) {
   if (l === lang) return;
