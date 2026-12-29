@@ -679,6 +679,11 @@ function viewerHTML(p) {
       <div class="m3Ui"><button type="button" class="m3Btn" data-ss="replay"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>${esc(t('st.replay'))}</button>
       <button type="button" class="ssFan" data-ss="fan" aria-pressed="false"><i></i><span>${esc(t('st.fan'))}</span></button></div></div>
       <p class="m3Cap">${esc(t('st.cap'))}</p></div>` : ''}
+    ${m3 === 'dock' && !v ? `<div class="v3d m3d dshow"><div class="m3Stage dkStage"><div class="dkGl"></div><div class="m3Load"><i></i></div>
+      <span class="hint">${esc(t('v.hint'))}</span>
+      <div class="m3Ui"><div class="dkCol" role="group" aria-label="RGB"><button type="button" class="dkAuto" data-dk="auto" aria-pressed="false">RGB</button>${[['cyan', '#19e6ff'], ['red', '#ff2a2a'], ['green', '#2bff45'], ['yellow', '#ffe01a'], ['blue', '#4a5bff'], ['purple', '#ff2df0'], ['white', '#fff']].map(([k, c]) => `<button type="button" data-dk="${k}" aria-pressed="${k === 'cyan'}" aria-label="${k}" style="--c:${c}"></button>`).join('')}</div>
+      <button type="button" class="m3Btn dkCh" data-dk="charge"><i></i><span>${esc(t('dk.charge'))}</span></button></div></div>
+      <p class="m3Cap">${esc(t('dk.cap'))}</p></div>` : ''}
     ${m3 === 'battery' && !v ? `<div class="v3d m3d bshow" data-model="${esc(m3)}"><div class="m3Stage bsStage"><div class="bsCard">
         <div class="bsFace bsFront"><img src="img/bat/r-front.webp" alt="" draggable="false"></div>
         <div class="bsFace bsBack"><div class="bsOn"><img src="img/bat/r-on.webp" alt="" draggable="false"><i class="bsBay"></i><canvas class="bsLcd" width="360" height="240"></canvas><i class="bsGlow"></i>
@@ -713,6 +718,7 @@ function drawLcd(cv, pct) {
 }
 function initModel3d(vw) {
   if (vw.querySelector('.sshow')) return initStandShow(vw);
+  if (vw.querySelector('.dshow')) return initDockShow(vw);
   const box = vw.querySelector('.bshow'); if (!box || box.dataset.ready) return; box.dataset.ready = 1;
   const st = box.querySelector('.bsStage'), card = box.querySelector('.bsCard'), on = box.querySelector('.bsOn'),
     pack = box.querySelector('.bsPack'), bay = box.querySelector('.bsBay'), lcd = box.querySelector('.bsLcd'), glow = box.querySelector('.bsGlow');
@@ -794,6 +800,28 @@ function initStandShow(vw) {
         if (reduce) { inst.land(); setFan(true); } else play();
       } });
     }).catch(() => { host.innerHTML = '<img class="ssFb" src="img/stand/s-clean.webp" alt="">'; box.classList.add('ready', 'nogl'); });
+  };
+  box._gl();
+}
+// ---- კონტროლერების დამტენი დოკი: ნამდვილი 3D, RGB ფერები და დატენვის მაჩვენებელი ----
+const DOCK3D = './js/dock3d.js?v=1';
+function initDockShow(vw) {
+  const box = vw.querySelector('.dshow'); if (box._gl) return box._gl();
+  const host = box.querySelector('.dkGl'), st = box.querySelector('.dkStage'), ch = box.querySelector('[data-dk=charge]'), lab = ch.querySelector('span'), cols = [...box.querySelectorAll('.dkCol button')];
+  let inst = null, tok = 0;
+  const press = k => cols.forEach(b => b.setAttribute('aria-pressed', b.dataset.dk === k));
+  const label = (c, k) => { ch.className = 'm3Btn dkCh ' + c; lab.textContent = t(k); };
+  box.addEventListener('click', e => {
+    const b = e.target.closest('[data-dk]'); if (!b || !inst) return; const k = b.dataset.dk;
+    if (k === 'charge') { inst.charge(); label('red', 'dk.on'); } else { press(k); k === 'auto' ? inst.auto() : inst.color(k); }
+  });
+  const unmount = () => { tok++; if (inst) { inst.dispose(); inst = null; } box.classList.remove('gl'); };
+  box._gl = () => {
+    if (inst) return; const my = ++tok; m3inst = { dispose: unmount }; press('cyan'); label('', 'dk.charge');
+    import(DOCK3D).then(m => {
+      if (my !== tok || !box.isConnected) return;
+      inst = m.mount(host, { still: matchMedia('(prefers-reduced-motion: reduce)').matches, onTouch: () => st.classList.add('used'), onCharged: () => label('blue', 'dk.done'), onReady: () => { if (my === tok) box.classList.add('ready', 'gl'); } });
+    }).catch(() => { host.innerHTML = '<img class="dkFb" src="img/dock/cut.webp" alt="">'; box.classList.add('ready', 'nogl'); });
   };
   box._gl();
 }
@@ -916,6 +944,7 @@ function openProduct(id, fromPop) {
   $('#pmBuy').addEventListener('click', () => { if (!cart.some(i => key(i) === p.id + '|' + (opt || ''))) add(p.id, opt); close('#pmodal'); $('#ckDone').hidden = true; renderCart(); open('#cart'); });
   body.querySelector('.ytLite')?.addEventListener('click', e => { const b = e.currentTarget; b.outerHTML = `<div class="ytFrame"><iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" title="trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="ytOut" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${b.dataset.yt}">${esc(t('pp.watchYt'))}</a>`; });
   initViewer(body); syncAddButtons();
+  if (p.model3d === 'dock') setTimeout(() => import(DOCK3D).then(m => m.preload()).catch(() => {}), 500);
   if (p.model3d === 'stand') setTimeout(() => import(STAND3D).then(m => m.preload()).catch(() => {}), 500);
   if (!sOv.hidden) close('#search');
   if (!fromPop && location.hash !== '#p/' + p.id) history.pushState({ p: p.id, d: ((history.state && history.state.d) || 0) + 1 }, '', '#p/' + p.id);
