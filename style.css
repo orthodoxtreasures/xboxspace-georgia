@@ -2185,3 +2185,8 @@ html{scrollbar-gutter:stable}
 @keyframes gwSpin{to{transform:rotate(1turn)}}
 @keyframes gwPulse{from{opacity:.62}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.gwNeon::before,.gwBox::after{animation:none}}
+/* გათამაშება: თარიღის სტრიქონი */
+.gwD{align-items:center;color:#fff;font-weight:600}
+.gwD b{font-size:25px;font-weight:800;line-height:1.25;color:#5dff94;text-shadow:0 0 14px rgba(60,255,120,.6)}
+.gwD em{background:#e3223a;font-size:13.5px;box-shadow:0 0 14px rgba(255,50,80,.45)}
+@media(max-width:860px){.gwD{gap:3px 9px}.gwD>span{flex-basis:100%;font-size:14px}.gwD b{font-size:22px}.gwD em{font-size:12.5px;padding:3px 10px}}
