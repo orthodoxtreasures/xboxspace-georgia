@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@600;700&family=Fira+Sans+Condensed:ital,wght@0,600;0,800;1,800&family=Noto+Sans+Georgian:wght@400;500;700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=72">
+<link rel="stylesheet" href="style.css?v=73">
 </head>
 <body>
 <div class="decor" aria-hidden="true">
@@ -263,6 +263,13 @@
       <p class="rNote" data-i="rev.note">შეფასება საიტზე ჩვენი დადასტურების შემდეგ გამოჩნდება.</p>
       <button class="btn gold" type="submit" data-i="rev.send">გაგზავნა</button>
     </form>
+    <div class="revDone" id="revDone" role="status" hidden>
+      <div class="rdStage" aria-hidden="true"><span class="rdGlow"></span><svg class="rdRing" viewBox="0 0 200 200"><circle cx="100" cy="100" r="94"/></svg>
+        <div class="rdLogo"><div class="rdSway"><img src="img/crest-side.webp" alt="" style="--z:-7"><img src="img/crest-side.webp" alt="" style="--z:-6"><img src="img/crest-side.webp" alt="" style="--z:-5"><img src="img/crest-side.webp" alt="" style="--z:-4"><img src="img/crest-side.webp" alt="" style="--z:-3"><img src="img/crest-side.webp" alt="" style="--z:-2"><img src="img/crest-side.webp" alt="" style="--z:-1"><img src="img/crest-side.webp" alt="" style="--z:0"><img src="img/crest-side.webp" alt="" style="--z:1"><img src="img/crest-side.webp" alt="" style="--z:2"><img src="img/crest-side.webp" alt="" style="--z:3"><img src="img/crest-side.webp" alt="" style="--z:4"><img src="img/crest-side.webp" alt="" style="--z:5"><img src="img/crest-side.webp" alt="" style="--z:6"><img src="img/crest.webp" alt="" style="--z:7"><i class="rdShine"></i></div></div></div>
+      <div class="wm rdWm" aria-hidden="true"><b>XBOX SPACE</b><small>GEORGIA</small></div>
+      <h3 data-i="rev.doneT">მადლობა შეფასებისთვის!</h3>
+      <button class="btn gold" type="button" id="rdOk" data-i="rev.see">ჩემი შეფასების ნახვა</button>
+    </div>
   </div>
 </div>
 <div class="overlay aiOv" id="ai" hidden>
@@ -352,8 +359,8 @@
 <script>/* ადმინ პანელის გადახედვის რეჟიმი (მხოლოდ ამ ბრაუზერში) */
 try { if (localStorage.getItem('xsg-preview') === '1') { const d = JSON.parse(localStorage.getItem('xsg-admin-draft') || 'null'), m = JSON.parse(localStorage.getItem('xsg-admin-imgs') || '{}');
   if (d) { const r = v => typeof v === 'string' && m[v] ? m[v] : v; d.forEach(p => { p.img = r(p.img); p.card = r(p.card); if (p.gallery) p.gallery = p.gallery.map(r); if (p.views) p.views = p.views.map(x => [r(x[0]), x[1]]); }); window.PRODUCTS = d; window.XSG_PREVIEW = 1; } } } catch (e) {}</script>
-<script src="i18n.js?v=71"></script>
-<script src="app.js?v=69"></script>
+<script src="i18n.js?v=72"></script>
+<script src="app.js?v=70"></script>
 <script src="snow.js?v=60"></script>
 </body>
 </html>

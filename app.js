@@ -991,11 +991,18 @@ const BASE_REVIEWS = [
   { n: 'ჯოჯი კორე', p: 'Hogwarts Legacy', s: 5, t: '100% რეკომენდაცია ამ ძალიან მაგარ ხალხს. საუკეთესო ფასები აქვთ მთელ საქართველოში.' },
   { n: 'Lorne Malvo', p: 'Forza Horizon 5', s: 5, t: 'დეტალურად გიხსნიან ყველაფერს, როგორ უნდა დააინსტალირო, და ნებისმიერ დროს გპასუხობენ.' }
 ];
+// მომხმარებლის საკუთარი შეფასებები: მის ტელეფონზე მაშინვე ჩანს, მაღაზიას Telegram-ზე მისდის
+let myRev = []; try { const l = JSON.parse(localStorage.getItem('xsg-myrev') || '[]'); if (Array.isArray(l)) myRev = l.filter(r => r && typeof r.n === 'string' && typeof r.t === 'string' && r.s >= 1 && r.s <= 5).slice(0, 5); } catch (e) {}
+const saveRev = () => { try { localStorage.setItem('xsg-myrev', JSON.stringify(myRev)); } catch (e) {} };
+function sendReview(r) {
+  const body = new URLSearchParams({ chat_id: SETTINGS.telegramChatId, text: `⭐ ახალი შეფასება საიტიდან\n\n${'★'.repeat(r.s)}${'☆'.repeat(5 - r.s)}\nსახელი: ${r.n}${r.p ? `\nშეიძინა: ${r.p}` : ''}\n\n${r.t}`, disable_web_page_preview: 'true' });
+  retry(() => fetch(`https://api.telegram.org/bot${SETTINGS.telegramToken}/sendMessage`, { method: 'POST', body, keepalive: true }).then(x => { if (!x.ok) throw x; r.ok = 1; saveRev(); }));
+}
 const hue = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
 const rTrack = $('#revTrack'), rDots = $('#revDots');
 function renderReviews() {
-  const list = BASE_REVIEWS;
-  $('#revSub').textContent = t('rev.sub', list.length);
+  const list = [...myRev.filter(r => !BASE_REVIEWS.some(b => b.t === r.t)).map(r => ({ ...r, mine: 1 })), ...BASE_REVIEWS];
+  $('#revSub').textContent = t('rev.sub', BASE_REVIEWS.length);
   rTrack.innerHTML = list.map(r => `<figure class="rc">
     <div class="rcTop"><span class="av" style="--h:${hue(r.n)}">${esc((r.n.trim()[0] || '?').toUpperCase())}</span>
       <div class="who"><b>${esc(r.n)}</b>${r.p ? `<small>${esc(r.p)}</small>` : ''}</div>
@@ -1027,19 +1034,26 @@ setInterval(() => { if (rVisible && !rHover && !document.hidden && Date.now() - 
 let rStars = 5;
 const paintStars = () => $$('#rate [data-s]').forEach(b => b.classList.toggle('on', +b.dataset.s <= rStars));
 $('#rate').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { rStars = +b.dataset.s; paintStars(); } });
-$('#revAdd').addEventListener('click', () => { paintStars(); $('#rErr').hidden = true; open('#revModal'); });
+$('#revAdd').addEventListener('click', () => { clearTimeout(rdT); const f = $('#reviewForm'); f.hidden = false; f.classList.remove('bye'); f.parentElement.style.minHeight = ''; $('#revDone').hidden = true; paintStars(); $('#rErr').hidden = true; open('#revModal'); });
 $('#reviewForm').addEventListener('submit', e => {
   e.preventDefault();
   const n = $('#rName').value.trim(), p = $('#rProd').value.trim(), tx = $('#rText').value.trim(), err = $('#rErr');
   const m = !n ? t('rev.errName') : tx.length < 5 ? t('rev.errText') : '';
   err.textContent = m; err.hidden = !m; if (m) return;
   const r = { n, p, s: rStars, t: tx };
-  const msg = `⭐ ${t('rev.wa')}\n${'★'.repeat(rStars)}${'☆'.repeat(5 - rStars)}\n${t('rev.name')}: ${n}${p ? `\n${t('rev.prod').replace(/\s*\(.*\)/, '')}: ${p}` : ''}\n\n${tx}`;
-  const a = document.createElement('a');
-  a.href = `https://wa.me/${SETTINGS.whatsapp}?text=${encodeURIComponent(msg)}`; a.target = '_blank'; a.rel = 'noopener';
-  document.body.appendChild(a); a.click(); a.remove();
-  e.target.reset(); rStars = 5; close('#revModal'); toast(t('rev.thanks'));
+  myRev = [r, ...myRev].slice(0, 5); saveRev(); sendReview(r); renderReviews(); rTrack.scrollTo({ left: 0 }); rHold = Date.now() + 20000;
+  e.target.reset(); rStars = 5; showRevDone();
 });
+// მადლობის ეკრანი: ფორმა ნელა ქრება, მერე ლოგო 3D-ში ამოდის
+let rdT = 0;
+function showRevDone() {
+  const f = $('#reviewForm'), d = $('#revDone'), box = f.parentElement;
+  document.activeElement && document.activeElement.blur();
+  box.style.minHeight = box.offsetHeight + 'px'; f.classList.add('bye'); clearTimeout(rdT);
+  rdT = setTimeout(() => { f.hidden = true; d.hidden = false; box.scrollTop = 0; box.style.minHeight = ''; $('#rdOk').focus({ preventScroll: true }); }, reduce ? 0 : 450);
+}
+$('#rdOk').addEventListener('click', () => { close('#revModal'); $('#reviews').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+myRev.filter(r => !r.ok).forEach(sendReview);
 
 function renderAll() {
   applyStatic(); renderSlides(); renderMarquee(); renderCats(); renderChips(); renderRail(); renderGrid(); renderPlans(); renderMenu(); renderCart(); renderReviews(); renderAiSug();
