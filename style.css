@@ -2190,3 +2190,24 @@ html{scrollbar-gutter:stable}
 .gwD b{font-size:25px;font-weight:800;line-height:1.25;color:#5dff94;text-shadow:0 0 14px rgba(60,255,120,.6)}
 .gwD em{background:#e3223a;font-size:13.5px;box-shadow:0 0 14px rgba(255,50,80,.45)}
 @media(max-width:860px){.gwD{gap:3px 9px}.gwD>span{flex-basis:100%;font-size:14px}.gwD b{font-size:22px}.gwD em{font-size:12.5px;padding:3px 10px}}
+
+/* ---- სლაიდები: ნეონი. თითო თამაშს თავისი ფერი აქვს (--nc, app.js → NEON) ---- */
+.slide{--nc:#ffcf4a}
+.slide:not(.brandS) .sTitle,.slide:not(.brandS) .sTitle button{color:var(--nc)}
+.slide:not(.brandS) .sTitle{text-shadow:0 2px 3px rgba(0,0,0,.75),0 0 20px color-mix(in srgb,var(--nc) 55%,transparent)}
+.slide .sDesc,.slide:not(.brandS) .sDesc{color:#fff;font-weight:500}
+.slide .pill{color:#fff;border:1.5px solid var(--nc);background:rgba(8,4,12,.78);box-shadow:0 0 12px color-mix(in srgb,var(--nc) 60%,transparent),inset 0 0 8px color-mix(in srgb,var(--nc) 30%,transparent)}
+.slide:not(.brandS) .ps{border:2px solid var(--nc);box-shadow:0 0 8px var(--nc),0 0 34px color-mix(in srgb,var(--nc) 60%,transparent),0 0 90px color-mix(in srgb,var(--nc) 34%,transparent)}
+.sNeon{display:none}
+.brandS:not(.saleS) .sTitle{color:#fff}.brandS:not(.saleS) .sPrice s{color:#fff}
+.saleS .nyH{color:#5dff94;text-shadow:0 2px 3px rgba(0,0,0,.6),0 0 22px rgba(60,255,120,.5)}
+.saleS .nyO{color:#fff}
+.saleS .fn{box-shadow:0 0 7px #ffcf4a,0 0 30px rgba(255,200,70,.5)}
+@media(max-width:600px){
+  .slide:not(.brandS) .ps{border:0;box-shadow:none}
+  .sNeon{display:block;position:absolute;z-index:5;inset:67px 7px 8px;border-radius:20px;border:2px solid var(--nc);pointer-events:none;box-shadow:0 0 9px var(--nc),0 0 24px color-mix(in srgb,var(--nc) 50%,transparent),inset 0 0 9px color-mix(in srgb,var(--nc) 70%,transparent),inset 0 0 26px color-mix(in srgb,var(--nc) 28%,transparent)}
+}
+@media(max-width:600px){
+  .slide:not(.brandS)::before{background:linear-gradient(0deg,var(--bg) 0%,rgba(16,6,22,.95) 18%,rgba(16,6,22,.86) 42%,rgba(16,6,22,.62) 53%,rgba(16,6,22,.12) 68%,transparent 78%)}
+  .slide:not(.brandS) .sIn{padding-left:21px;padding-right:21px}
+}
