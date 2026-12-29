@@ -1,7 +1,7 @@
 // ===== თარგმანები: ka = ქართული, en = English, ru = Русский =====
 window.I18N = {
 ka: {
-  'gw.bar': 'დიდი საახალწლო გათამაშება', 'gw.more': 'ნახე', 'gw.title': 'დიდი საახალწლო გათამაშება', 'gw.prizes': 'FC 27 · Game Pass Ultimate 2 თვე · Minecraft Legends · კონტროლერის ბატარეა', 'gw.when': 'გამარჯვებული გამოვლინდება', 'gw.date': '10 იანვარს', 'gw.left': 'დარჩა {n} დღე', 'gw.today': 'დღეს!', 'gw.btn': 'მონაწილეობა Facebook-ზე',
+  'gw.bar': 'დიდი საახალწლო გათამაშება', 'gw.more': 'ნახე', 'gw.title': 'დიდი საახალწლო გათამაშება', 'gw.sub': 'მიიღე მონაწილეობა ჩვენს Facebook გვერდზე და მოიგე საჩუქარი.', 'gw.p2': 'Game Pass Ultimate, 2 თვე', 'gw.p4': 'კონტროლერის ბატარეა', 'gw.when': 'გამარჯვებული გამოვლინდება', 'gw.date': '10 იანვარს', 'gw.left': 'დარჩა {n} დღე', 'gw.today': 'დღეს!', 'gw.btn': 'მონაწილეობა Facebook-ზე',
   'gp.title': 'Game Pass Ultimate', 'gp.sub': 'ასობით თამაში ერთი გამოწერით. აქტივაცია 15–60 წუთში.',
   'gp.st1': 'თამაში Xbox Series X|S-ისთვის', 'gp.st2': 'თამაში Xbox One / One S / One X-ისთვის', 'gp.st3': 'შედის Ultimate-ში, კონსოლზე და PC-ზე',
   'gp.note': '<b>გააქტიურება</b> — შენს პირად Xbox აკაუნტზე, ან მოგცემთ ახალ აკაუნტს, სადაც Game Pass Ultimate უკვე ჩართულია.', 'gp.actTitle': 'სად გავააქტიუროთ?', 'gp.own': 'შენს პირად აკაუნტზე', 'gp.ownD': 'გავააქტიურებთ შენს არსებულ Xbox აკაუნტზე',
@@ -66,7 +66,7 @@ ka: {
   'months': 'თვიანი', 'opt.black': 'შავი', 'opt.white': 'თეთრი'
 },
 en: {
-  'gw.bar': 'Big New Year giveaway', 'gw.more': 'View', 'gw.title': 'Big New Year giveaway', 'gw.prizes': 'FC 27 · Game Pass Ultimate, 2 months · Minecraft Legends · Controller battery', 'gw.when': 'The winner will be announced on', 'gw.date': 'January 10', 'gw.left': 'Days left: {n}', 'gw.today': 'Today!', 'gw.btn': 'Enter on Facebook',
+  'gw.bar': 'Big New Year giveaway', 'gw.more': 'View', 'gw.title': 'Big New Year giveaway', 'gw.sub': 'Enter on our Facebook page and win a gift.', 'gw.p2': 'Game Pass Ultimate, 2 months', 'gw.p4': 'Controller battery', 'gw.when': 'The winner will be announced on', 'gw.date': 'January 10', 'gw.left': 'Days left: {n}', 'gw.today': 'Today!', 'gw.btn': 'Enter on Facebook',
   'gp.title': 'Game Pass Ultimate', 'gp.sub': 'Hundreds of games with one subscription. Activated in 15–60 minutes.',
   'gp.st1': 'games for Xbox Series X|S', 'gp.st2': 'games for Xbox One / One S / One X', 'gp.st3': 'included in Ultimate, on console and PC',
   'gp.note': '<b>Activation</b> — on your own Xbox account, or we give you a new account with Game Pass Ultimate already active.', 'gp.actTitle': 'Where should we activate it?', 'gp.own': 'On your own account', 'gp.ownD': 'We activate it on your existing Xbox account',
@@ -131,7 +131,7 @@ en: {
   'months': 'months', 'opt.black': 'Black', 'opt.white': 'White'
 },
 ru: {
-  'gw.bar': 'Новогодний розыгрыш', 'gw.more': 'Смотреть', 'gw.title': 'Большой новогодний розыгрыш', 'gw.prizes': 'FC 27 · Game Pass Ultimate, 2 месяца · Minecraft Legends · Аккумулятор для геймпада', 'gw.when': 'Победитель будет объявлен', 'gw.date': '10 января', 'gw.left': 'Осталось дней: {n}', 'gw.today': 'Сегодня!', 'gw.btn': 'Участвовать в Facebook',
+  'gw.bar': 'Новогодний розыгрыш', 'gw.more': 'Смотреть', 'gw.title': 'Большой новогодний розыгрыш', 'gw.sub': 'Участвуйте на нашей странице в Facebook и выиграйте подарок.', 'gw.p2': 'Game Pass Ultimate, 2 месяца', 'gw.p4': 'Аккумулятор для геймпада', 'gw.when': 'Победитель будет объявлен', 'gw.date': '10 января', 'gw.left': 'Осталось дней: {n}', 'gw.today': 'Сегодня!', 'gw.btn': 'Участвовать в Facebook',
   'gp.title': 'Game Pass Ultimate', 'gp.sub': 'Сотни игр по одной подписке. Активация за 15–60 минут.',
   'gp.st1': 'игр для Xbox Series X|S', 'gp.st2': 'игр для Xbox One / One S / One X', 'gp.st3': 'входит в Ultimate, на консоли и ПК',
   'gp.note': '<b>Активация</b> — на ваш личный аккаунт Xbox или выдадим новый аккаунт с уже активным Game Pass Ultimate.', 'gp.actTitle': 'Куда активировать?', 'gp.own': 'На ваш личный аккаунт', 'gp.ownD': 'Активируем на вашем существующем аккаунте Xbox',
