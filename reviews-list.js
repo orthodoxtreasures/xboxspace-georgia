@@ -1,5 +1,6 @@
 // ყველასთვის ხილული შეფასებები — იცვლება ადმინ პანელიდან (⭐ შეფასებები)
 window.XSG_REVIEWS = [
+{"n":"Niloloz Bejikoshvili","p":"UFC 5","s":5,"t":"martlaa sandoo daa magarii adamianebi xart  madloba bijebo 🖤"},
 {"n":"Giorgi Dvorecki","p":"Game pass premium 1 თვიანი","s":5,"t":"dzaan kmayofili var tqveni momsaxureobit"},
 {"n":"Nikoloz Maxoxashvili","p":"","s":5,"t":"100%სანდო და ფასებიც შესაბამისია"},
 {"n":"Guka Gelashvili","p":"","s":5,"t":"⭐️⭐️⭐️⭐️⭐️"},
