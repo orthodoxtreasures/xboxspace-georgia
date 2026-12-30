@@ -224,7 +224,6 @@ window.PRODUCT_I18N = {
   'assassins-creed-shadows': { en: 'Travel to feudal Japan and meet two very different warriors.', ru: 'Отправляйтесь в феодальную Японию и познакомьтесь с двумя разными воинами.' },
   'xbox-one-controller-battery': { en: '1200 mAh • digital % display • 3–4 h charge • play & charge • black / white', ru: '1200 мАч • цифровой дисплей (%) • зарядка 3–4 ч • играй во время зарядки • чёрный / белый', nameEn: 'Xbox Series S|X controller battery pack — 1200 mAh', nameRu: 'Аккумулятор для геймпада Xbox Series S|X — 1200 мАч' },
   '8bitdo-ultimate-mini-wired-green': { en: 'Officially licensed wired controller — RGB Fire Ring lighting, Hall Effect sticks and triggers, USB-C cable.', ru: 'Официально лицензированный проводной геймпад — RGB-подсветка Fire Ring, стики и триггеры на эффекте Холла, кабель USB-C.', nameEn: '8BitDo Ultimate Mini Wired Controller for Xbox — Green', nameRu: '8BitDo Ultimate Mini Wired Controller для Xbox — зелёный' },
-  'ea-sports-ufc-4': { en: 'Digital game for Xbox', ru: 'Цифровая игра для Xbox' },
   'battlefield-1': { en: 'World War I shooter from DICE with up to 64-player multiplayer.', ru: 'Шутер о Первой мировой от DICE с мультиплеером до 64 игроков.' },
   'gta-5': { en: 'The legendary open-world action game in Los Santos, digital version for Xbox.', ru: 'Легендарный экшен в открытом мире Лос-Сантоса, цифровая версия для Xbox.' },
   'mortal-kombat-11': { en: 'Part of the legendary fighting series, digital version for Xbox.', ru: 'Часть легендарной серии файтингов, цифровая версия для Xbox.' },
