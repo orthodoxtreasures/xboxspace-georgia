@@ -1,5 +1,6 @@
 // ყველასთვის ხილული შეფასებები — იცვლება ადმინ პანელიდან (⭐ შეფასებები)
 window.XSG_REVIEWS = [
+{"n":"Geluka Xvedelize","p":"Assassin’s creed shadow","s":5,"t":"ამათზე ჯიგარი და კარგი ხალხი არარსებობს მაგარი ფასები და კარგი მომსახურეობა❤️❤️❤️❤️"},
 {"n":"Niloloz Bejikoshvili","p":"UFC 5","s":5,"t":"martlaa sandoo daa magarii adamianebi xart  madloba bijebo 🖤"},
 {"n":"Giorgi Dvorecki","p":"Game pass premium 1 თვიანი","s":5,"t":"dzaan kmayofili var tqveni momsaxureobit"},
 {"n":"Nikoloz Maxoxashvili","p":"","s":5,"t":"100%სანდო და ფასებიც შესაბამისია"},
