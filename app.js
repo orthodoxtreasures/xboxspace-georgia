@@ -133,7 +133,7 @@ const saleTop = () => { const l = P.filter(p => off(p) && /^img\/g\//.test(p.img
 const hero = $('#home');
 hero.style.setProperty('--dur', SETTINGS.slideSeconds + 's');
 let cur = -1, timer = null, paused = false;
-// სლაიდის ნეონის ფერი (პოსტერის მიხედვით)
+// სლაიდის სათაურის ფერი (პოსტერის მიხედვით)
 const NEON = { 'grand-theft-auto-vi': '#ff5ccf', 'ea-fc-27': '#3fdcff', 'call-of-duty-modern-warfare-4': '#ffe02e', 'ea-sports-ufc-6': '#ff4d4d', 'red-dead-redemption-2': '#ff9d2e', 'forza-horizon-5': '#ff5fa8' };
 const neon = id => NEON[id] || (/assassin/.test(id) ? '#45f0d0' : /red-dead/.test(id) ? '#ff9d2e' : /forza/.test(id) ? '#ff5fa8' : /call-of-duty/.test(id) ? '#ffe02e' : '#5dff94');
 function renderSlides() {
@@ -158,7 +158,7 @@ function renderSlides() {
       <div class="crest3d" id="crest3d"><img src="img/logo-full.webp" alt="XBOX SPACE GEORGIA"></div></div>`;
     const p = byId[s.id], im = s.img || p.img, nm = s.title || pname(p);
     return `<div class="slide ${i === cur ? 'on' : ''}" style="--nc:${neon(p.id)}" role="group" aria-label="${i + 1} / ${SL.length}">
-      <div class="bg" data-bg="${esc(thumb(im))}"></div><span class="sNeon" aria-hidden="true"></span>
+      <div class="bg" data-bg="${esc(thumb(im))}"></div>
       <button class="ps" data-open="${esc(p.id)}" aria-label="${esc(nm)}" tabindex="-1"><img data-src="${esc(im)}" alt="" draggable="false" decoding="async"></button>
       <div class="sIn">
         <div class="kick">${p.badge ? `<span class="pill gp">${esc(pbadge(p))}</span>` : `<span class="pill gp">${esc(p.platform)}</span>`}</div>
