@@ -40,7 +40,7 @@
     all: () => [...mine.filter(r => ![...live, ...list].some(b => same(b, r))).map(r => ({ ...r, mine: !(db && r.pub) })), ...live, ...list],
     // საჯარო შეფასებების რაოდენობა და ნამდვილი საშუალო
     stat() { const a = [...live, ...list]; return { n: a.length, avg: (a.reduce((x, r) => x + r.s, 0) / a.length).toFixed(1) }; },
-    badLink: t => /https?:|www\./i.test(t),
+    badLink: t => /http|www\./i.test(t),
     add(r) { mine = [r, ...mine].slice(0, 5); save(); send(r); },
     resend() { mine.filter(r => db ? !r.pub : !r.ok).forEach(send); },
     card: (r, pending) => `<figure class="rc">
