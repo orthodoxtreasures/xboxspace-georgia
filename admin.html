@@ -9,7 +9,7 @@
 <link rel="icon" href="img/crest.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="admin.css?v=3">
+<link rel="stylesheet" href="admin.css?v=4">
 </head>
 <body>
 
@@ -50,6 +50,7 @@
         <div class="sBtns">
           <button class="btn gold" id="addBtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>დამატება</button>
           <button class="btn ghost" id="bulkBtn"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>ფასები და აქციები</button>
+          <button class="btn ghost rvOpen" id="revBtn">⭐ შეფასებები</button>
         </div>
         <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" placeholder="ძიება სახელით…"></div>
         <div class="fChips" id="fChips"></div>
@@ -220,6 +221,34 @@
   </div>
 </div>
 
+<!-- შეფასებები -->
+<div class="modal" id="revModal" hidden>
+  <div class="mBox">
+    <div class="bkTop">
+      <h2>შეფასებები</h2>
+      <button type="button" class="ibtn" data-x title="დახურვა"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="rvTok" id="rvTok" hidden>
+      <b>ამ ბრაუზერში GitHub ტოკენი არ არის</b>
+      <p>გახსენი ეს ბმული იმ ბრაუზერში, საიდანაც ფასებს ცვლი (მაგ. Safari ან Chrome), ან ჩასვი ტოკენი აქაც, ერთხელ.</p>
+      <div class="mBtns"><button type="button" class="btn ghost" id="rvCopy">ბმულის კოპირება</button><button type="button" class="btn ghost" id="rvSet">ტოკენის ჩასმა</button></div>
+    </div>
+    <label class="f" id="rvPasteBox"><span>ჩასვი აქ Telegram-ის შეტყობინება</span><textarea id="rvPaste" rows="3" placeholder="⭐ ახალი შეფასება საიტიდან…"></textarea></label>
+    <form class="rvNew" id="rvForm" hidden>
+      <div class="rvStars" id="rvStars" role="group" aria-label="ვარსკვლავები"><button type="button" data-s="1" aria-label="1">★</button><button type="button" data-s="2" aria-label="2">★</button><button type="button" data-s="3" aria-label="3">★</button><button type="button" data-s="4" aria-label="4">★</button><button type="button" data-s="5" aria-label="5">★</button></div>
+      <div class="row2">
+        <label class="f"><span>სახელი</span><input name="n" maxlength="40" required></label>
+        <label class="f"><span>შეიძინა</span><input name="p" maxlength="60"></label>
+      </div>
+      <label class="f"><span>შეფასება</span><textarea name="t" rows="4" maxlength="500" required></textarea></label>
+      <button class="btn gold wide" id="rvPub">✅ საიტზე გამოქვეყნება</button>
+    </form>
+    <p class="rvMsg" id="rvMsg" role="status" hidden></p>
+    <h3 class="rvH">საიტზეა <small id="rvN"></small></h3>
+    <div class="rvList" id="rvList"></div>
+  </div>
+</div>
+
 <!-- პარამეტრები -->
 <div class="modal" id="setModal" hidden>
   <form class="mBox" id="setForm">
@@ -258,6 +287,6 @@
 
 <script src="products.js"></script>
 <script src="pages.js?v=3"></script>
-<script src="admin.js?v=4"></script>
+<script src="admin.js?v=5"></script>
 </body>
 </html>

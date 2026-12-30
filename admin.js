@@ -74,7 +74,7 @@ async function start() {
   // ძველი ვერსიიდან გადმოტანა
   const old = load(LS.imgs, null); if (old && !Object.keys(IM).length && Object.keys(old).length) { IM = old; save(true); }
   renderSide(); save(); if (D[0] && innerWidth > 900) select(D[0].id);
-  freshFromGitHub();
+  freshFromGitHub(); revFromHash();
 }
 // საიტის ქეშის გამო შეიძლება ძველი products.js ჩაიტვირთოს — თუ ტოკენი გვაქვს, ბოლო ვერსიას პირდაპირ GitHub-იდან ვიღებთ
 async function freshFromGitHub() {
@@ -542,6 +542,80 @@ $('#publishBtn').addEventListener('click', async () => {
   $('#pubClose').disabled = false;
 });
 
+
+// ---------- შეფასებები (reviews-list.js) ----------
+let rvL = [], rvS = 5, rvId = '', rvHash = '', rvBusy = false;
+const RF = $('#rvForm');
+const rvMsg = (m, c = '') => { const e = $('#rvMsg'); e.className = 'rvMsg ' + c; e.textContent = m; e.hidden = !m; };
+const rvStar = n => { rvS = n; $$('#rvStars button').forEach(b => b.classList.toggle('on', +b.dataset.s <= n)); };
+const rvFill = r => { rvId = r.id || ''; rvStar(r.s); ['n', 'p', 't'].forEach(k => RF.elements[k].value = r[k] || ''); RF.hidden = false; $('#rvPasteBox').hidden = true; };
+const rvParse = s => { const j = JSON.parse(s.slice(s.indexOf('['), s.lastIndexOf(']') + 1)); if (!Array.isArray(j)) throw new Error('სია ვერ წავიკითხე'); return j; };
+const rvJS = l => '// ყველასთვის ხილული შეფასებები — იცვლება ადმინ პანელიდან (⭐ შეფასებები)\nwindow.XSG_REVIEWS = [\n' + l.map(r => JSON.stringify(r)).join(',\n') + '\n];\n';
+function rvRender() {
+  $('#rvN').textContent = `(${rvL.length})`;
+  $('#rvList').innerHTML = rvL.map((r, i) => `<div class="rvIt"><div><b>${esc(r.n)}<em>${'★'.repeat(r.s)}</em></b>${r.p ? `<br><small>${esc(r.p)}</small>` : ''}</div><button type="button" class="btn danger" data-del="${i}">წაშლა</button><p>${esc(r.t)}</p></div>`).join('');
+}
+async function rvGet(g) {
+  if (!g.token) { const r = await fetch('reviews-list.js?x=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error('სია ვერ ჩაიტვირთა'); return { list: rvParse(await r.text()) }; }
+  const r = await fetch(apiBase(g) + 'reviews-list.js?ref=' + encodeURIComponent(g.branch), { headers: ghHead(g), cache: 'no-store' });
+  if (r.status === 401) throw new Error('GitHub ტოკენი არასწორია ან ვადაგასულია'); if (!r.ok) throw new Error('GitHub შეცდომა ' + r.status);
+  const j = await r.json(); return { sha: j.sha, list: rvParse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g, '')), c => c.charCodeAt(0)))) };
+}
+// ყოველთვის ბოლო სიას ვცვლით; თუ ამასობაში სხვამ შეცვალა (409), თავიდან ვცდილობთ
+async function rvChange(fn, message) {
+  const g = ghCfg(); if (!g.token) throw new Error('ჯერ საჭიროა GitHub ტოკენი');
+  for (let n = 0; ; n++) {
+    const { sha, list } = await rvGet(g), next = fn(list);
+    const r = await fetch(apiBase(g) + 'reviews-list.js', { method: 'PUT', headers: ghHead(g), body: JSON.stringify({ message, content: b64(rvJS(next)), branch: g.branch, sha }) });
+    if (r.ok) { rvL = next; rvRender(); return; }
+    if (r.status === 409 && n < 2) continue;
+    throw new Error(r.status === 403 || r.status === 404 ? 'ტოკენს არ აქვს ჩაწერის უფლება' : 'GitHub შეცდომა ' + r.status);
+  }
+}
+function openRev(r) {
+  rvMsg(''); $('#rvPaste').value = ''; $('#rvTok').hidden = !!ghCfg().token; $('#rvCopy').hidden = !r;
+  if (r) rvFill(r); else { RF.hidden = true; $('#rvPasteBox').hidden = false; }
+  $('#revModal').hidden = false;
+  rvGet(ghCfg()).then(x => { rvL = x.list; rvRender(); if (r && r.id && rvL.some(y => y.id === r.id)) { RF.hidden = true; rvMsg('✓ ეს შეფასება უკვე გამოქვეყნებულია', 'ok'); } }).catch(e => rvMsg('✕ ' + e.message, 'bad'));
+}
+// Telegram-ის ღილაკით გახსნა: admin.html#rev=…
+function revFromHash() {
+  const m = location.hash.match(/^#rev=([\w-]+)$/); if (!m) return;
+  rvHash = location.href; history.replaceState(null, '', location.pathname);
+  try {
+    const b = atob(m[1].replace(/-/g, '+').replace(/_/g, '/')); let s = ''; for (let i = 0; i + 1 < b.length; i += 2) s += String.fromCharCode(b.charCodeAt(i) | b.charCodeAt(i + 1) << 8);
+    const [id, st, n, p, ...t] = s.split('\x01'); if (!(st >= 1 && st <= 5) || !n || !t.length) throw 0;
+    openRev({ id, s: Math.round(st), n, p, t: t.join(' ') });
+  } catch (e) { openRev(); rvMsg('ბმული დაზიანებულია. დააკოპირე შეტყობინება Telegram-იდან და ჩასვი აქ.', 'bad'); }
+}
+addEventListener('hashchange', () => { if (!$('#app').hidden) revFromHash(); });
+$('#revBtn').addEventListener('click', () => openRev());
+$('#rvSet').addEventListener('click', () => { $('#revModal').hidden = true; $('#settingsBtn').click(); });
+$('#rvCopy').addEventListener('click', () => navigator.clipboard.writeText(rvHash).then(() => toast('✓ ბმული დაკოპირდა'), () => prompt('დააკოპირე:', rvHash)));
+$('#rvStars').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) rvStar(+b.dataset.s); });
+$('#rvPaste').addEventListener('input', e => {
+  const s = e.target.value.replace(/\r/g, '').trim(); if (s.length < 5) return;
+  const st = (s.match(/^[★☆]{5}$/m) || [''])[0], n = s.match(/^სახელი: *(.+)$/m), p = s.match(/^შეიძინა: *(.+)$/m), last = p || n;
+  rvFill({ s: (st.match(/★/g) || []).length || 5, n: n ? n[1].trim() : '', p: p ? p[1].trim() : '', t: (last ? s.slice(last.index + last[0].length) : s).replace(/✅ საიტზე გამოქვეყნება\s*$/, '').trim() });
+});
+RF.addEventListener('submit', async e => {
+  e.preventDefault(); if (rvBusy) return;
+  const v = k => RF.elements[k].value.trim(), r = { n: v('n'), p: v('p'), s: rvS, t: v('t') }; if (rvId) r.id = rvId; if (!r.n || !r.t) return rvMsg('შეავსე სახელი და შეფასება', 'bad');
+  rvBusy = true; $('#rvPub').disabled = true; rvMsg('ვაქვეყნებ…');
+  try {
+    await rvChange(l => [r, ...l.filter(x => !(r.id && x.id === r.id) && !(x.n === r.n && x.t === r.t))], 'admin: შეფასების დამატება');
+    RF.hidden = true; $('#rvPasteBox').hidden = false; $('#rvPaste').value = ''; rvMsg('✓ გამოქვეყნდა! საიტზე 1–2 წუთში ყველა დაინახავს.', 'ok');
+  } catch (err) { rvMsg('✕ ვერ გამოქვეყნდა: ' + (err.message || err), 'bad'); }
+  rvBusy = false; $('#rvPub').disabled = false;
+});
+$('#rvList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-del]'); if (!b || rvBusy) return; const r = rvL[b.dataset.del];
+  if (!confirm(`წავშალო საიტიდან „${r.n}“-ის შეფასება?`)) return;
+  rvBusy = true; b.disabled = true; rvMsg('ვშლი…');
+  try { await rvChange(l => l.filter(x => !(x.n === r.n && x.t === r.t)), 'admin: შეფასების წაშლა'); rvMsg('✓ წაიშალა. საიტზე 1–2 წუთში აისახება.', 'ok'); }
+  catch (err) { b.disabled = false; rvMsg('✕ ვერ წაიშალა: ' + (err.message || err), 'bad'); }
+  rvBusy = false;
+});
 
 // გაშვება
 if (sessionStorage.getItem(LS.sess) === PASS_HASH) start(); else showLogin();

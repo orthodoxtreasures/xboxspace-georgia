@@ -1040,7 +1040,7 @@ function showRevDone() {
   rdT = setTimeout(() => { f.hidden = true; d.hidden = false; box.scrollTop = 0; box.style.minHeight = ''; $('#rdOk').focus({ preventScroll: true }); }, reduce ? 0 : 450);
 }
 $('#rdOk').addEventListener('click', () => { close('#revModal'); $('#reviews').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
-REV.onchange = renderReviews; REV.load().then(x => { if (x) renderReviews(); REV.resend(); });
+REV.resend();
 
 function renderAll() {
   applyStatic(); renderSlides(); renderMarquee(); renderCats(); renderChips(); renderRail(); renderGrid(); renderPlans(); renderMenu(); renderCart(); renderReviews(); renderAiSug();

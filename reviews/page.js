@@ -26,5 +26,5 @@
   });
   $('#rdOk').addEventListener('click', () => $('#list').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }));
   $('#year').textContent = new Date().getFullYear();
-  render(); REV.onchange = cards; REV.load().then(x => { if (x) cards(); REV.resend(); });
+  render(); REV.resend();
 })();

@@ -338,3 +338,13 @@ details.tr .f+.f,details.tr .row2+.row2{margin-top:10px}
   .bkAct .btn{white-space:normal;line-height:1.2;text-align:center}
 }
 .mBox .btn.wide{white-space:normal;line-height:1.25;text-align:center;padding:10px 16px}
+
+/* შეფასებები */
+.sBtns .rvOpen{grid-column:1/-1}
+.rvTok{padding:14px 16px;border-radius:16px;border:1px solid rgba(255,190,90,.45);background:rgba(255,170,60,.09);font-size:14px;line-height:1.5}.rvTok p{margin:4px 0 12px;color:#e3d5e8}.rvTok .mBtns{margin:0;flex-wrap:wrap}
+.rvNew{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:18px;border:1px solid var(--line);background:rgba(227,180,80,.05)}
+.rvStars{display:flex;justify-content:center;gap:2px}.rvStars button{width:46px;height:46px;border:0;background:none;font-size:34px;line-height:1;color:#4a3b52;cursor:pointer}.rvStars .on{color:var(--gold)}
+.rvMsg{margin:0;padding:12px 14px;border-radius:13px;background:rgba(255,255,255,.05);font-weight:600;font-size:14.5px;line-height:1.45}.rvMsg.ok{background:rgba(70,200,110,.14);color:#9df0b7}.rvMsg.bad{background:rgba(255,95,122,.12);color:#ffb0bd}
+.rvH{margin:4px 0 0;font-size:16px}.rvH small{color:var(--mute);font-weight:500}
+.rvList{display:flex;flex-direction:column;gap:10px}
+.rvIt{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:start;padding:13px 14px;border-radius:15px;border:1px solid var(--line2);background:var(--glass)}.rvIt b{font-size:15px}.rvIt b em{font-style:normal;color:var(--gold);margin-left:6px;letter-spacing:1px}.rvIt small{color:var(--mute)}.rvIt p{grid-column:1/-1;margin:2px 0 0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}.rvIt .btn{min-height:40px;padding:0 13px;font-size:13px}
