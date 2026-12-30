@@ -1,5 +1,6 @@
 // ყველასთვის ხილული შეფასებები — იცვლება ადმინ პანელიდან (⭐ შეფასებები)
 window.XSG_REVIEWS = [
+{"n":"Jano Mikeltadze","p":"Game pass ultimate 2 თვიანი","s":5,"t":"Dzalian magari momsaxureoba da kargi fasebia🤩🤩"},
 {"n":"Luka kapanadze","p":"Need for speed payback","s":5,"t":"ძალიან კარგი და სანდო საიტია❤️"},
 {"n":"Nikolz Londaridze","p":"EA FC 27","s":5,"t":"საოცარი მომსახურება და სანდო ❤️"},
 {"n":"Giorgi Pitskhelauri","p":"Game pass ultimate 2 თვიანი","s":5,"t":"მადლობა. საუკეთესო მომსახურეობისაᲗვის 🙌 🙏❤"},
