@@ -1,5 +1,6 @@
 // ყველასთვის ხილული შეფასებები — იცვლება ადმინ პანელიდან (⭐ შეფასებები)
 window.XSG_REVIEWS = [
+{"n":"Tolo Mumladze","p":"Game pass ultimate 2 თვიანი","s":5,"t":"მშვენიერი საიტია და ძალიან კარგად მუშაობს🙌"},
 {"n":"Makharashvili Maxara","p":"Forza 5","s":5,"t":"ძალიან კარგი მომსახურებაა🙌"},
 {"n":"Gigi Burdiashvili","p":"Game pass ultimate 2 თვიანი","s":5,"t":"10/10 ❤️ 🙌"},
 {"n":"Demetre Zaqalashvili","p":"","s":5,"t":"ძალიან კარგი მომსახურება გაქვთ და ფასებიც შესანიშნავი❤️"},
