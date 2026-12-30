@@ -1,5 +1,6 @@
 // ყველასთვის ხილული შეფასებები — იცვლება ადმინ პანელიდან (⭐ შეფასებები)
 window.XSG_REVIEWS = [
+{"n":"Keri Zaqaradze","p":"","s":5,"t":"Sagool bichebs didi madloba ❤️❤️❤️"},
 {"n":"Soap Mikadze","p":"","s":5,"t":"მადლობა თქვენ კმაყოფილი ვარ მომსახურეობით და ფასებიც შესაბამისი აქვთ❤"},
 {"n":"Lasha Chochishvili","p":"","s":5,"t":"ყველანაირად სანდოები არიან გირჩევთ ყველას 👍✌️"},
 {"n":"Radwan Shhady","p":"","s":5,"t":"Very cooperative and trustworthy 🔥"},
