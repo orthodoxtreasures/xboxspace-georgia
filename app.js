@@ -1,4 +1,5 @@
 // ===== პარამეტრები: აქ შეგიძლია შეცვალო =====
+const REV = window.XSG_REV;
 const SETTINGS = {
   whatsapp: '995571406633',   // ნომერი შეკვეთებისთვის (ქვეყნის კოდით, + გარეშე)
   // შეკვეთის ბოტი (CallMeBot): შეკვეთა ავტომატურად მოდის შენს WhatsApp-ზე.
@@ -152,7 +153,7 @@ function renderSlides() {
         <div class="kick"><span class="pill">${esc(t('hero.p1'))}</span><span class="pill">${esc(t('hero.p2'))}</span></div>
         <h1 class="sTitle">${t('hero.title')}</h1>
         <p class="sDesc">${esc(t('hero.desc'))}</p>
-        <div class="sPrice"><b>5.0 ★</b><s style="text-decoration:none">${esc(t('hero.reviews', BASE_REVIEWS.length))}</s></div>
+        <div class="sPrice"><b>${REV.stat().avg} ★</b><s style="text-decoration:none">${esc(t('hero.reviews', REV.stat().n))}</s></div>
         <div class="sBtns"><a class="btn gold" href="#catalog">${esc(t('hero.catalog'))}</a><a class="btn ghost" href="#gamepass">Game Pass</a></div>
       </div>
       <div class="crest3d" id="crest3d"><img src="img/logo-full.webp" alt="XBOX SPACE GEORGIA"></div></div>`;
@@ -990,11 +991,11 @@ function applyStatic() {
 
 // ---------- შეფასებები: კარუსელი + ახალი შეფასება ----------
 // სია, ბარათი და გაგზავნა საერთოა შეფასებების გვერდთან (reviews/) — იხილე reviews.js
-const REV = window.XSG_REV, BASE_REVIEWS = REV.list;
 const rTrack = $('#revTrack'), rDots = $('#revDots');
 function renderReviews() {
   const list = REV.all();
-  $('#revSub').textContent = t('rev.sub', BASE_REVIEWS.length);
+  $('#revSub').textContent = t('rev.sub', REV.stat().n);
+  $('.revScore b').textContent = REV.stat().avg; const hs = $('.brandS .sPrice'); if (hs) { hs.children[0].textContent = REV.stat().avg + ' ★'; hs.children[1].textContent = t('hero.reviews', REV.stat().n); }
   rTrack.innerHTML = list.map(r => REV.card(r, t('rev.pending'))).join('');
   rDots.innerHTML = list.map((_, i) => `<button type="button" data-d="${i}" aria-label="${i + 1}"></button>`).join('');
   syncDots();
@@ -1024,7 +1025,7 @@ $('#revAdd').addEventListener('click', () => { clearTimeout(rdT); const f = $('#
 $('#reviewForm').addEventListener('submit', e => {
   e.preventDefault();
   const n = $('#rName').value.trim(), p = $('#rProd').value.trim(), tx = $('#rText').value.trim(), err = $('#rErr');
-  const m = !n ? t('rev.errName') : tx.length < 5 ? t('rev.errText') : '';
+  const m = !n ? t('rev.errName') : tx.length < 5 ? t('rev.errText') : REV.badLink(n + ' ' + p + ' ' + tx) ? t('rev.errLink') : '';
   err.textContent = m; err.hidden = !m; if (m) return;
   const r = { n, p, s: rStars, t: tx };
   REV.add(r); renderReviews(); rTrack.scrollTo({ left: 0 }); rHold = Date.now() + 20000;
@@ -1039,7 +1040,7 @@ function showRevDone() {
   rdT = setTimeout(() => { f.hidden = true; d.hidden = false; box.scrollTop = 0; box.style.minHeight = ''; $('#rdOk').focus({ preventScroll: true }); }, reduce ? 0 : 450);
 }
 $('#rdOk').addEventListener('click', () => { close('#revModal'); $('#reviews').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
-REV.resend();
+REV.onchange = renderReviews; REV.load().then(x => { if (x) renderReviews(); REV.resend(); });
 
 function renderAll() {
   applyStatic(); renderSlides(); renderMarquee(); renderCats(); renderChips(); renderRail(); renderGrid(); renderPlans(); renderMenu(); renderCart(); renderReviews(); renderAiSug();

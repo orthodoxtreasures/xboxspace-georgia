@@ -18,7 +18,7 @@
   $('#reviewForm').addEventListener('submit', e => {
     e.preventDefault();
     const n = $('#rName').value.trim(), p = $('#rProd').value.trim(), tx = $('#rText').value.trim(), err = $('#rErr');
-    const m = !n ? t('rev.errName') : tx.length < 5 ? t('rev.errText') : '';
+    const m = !n ? t('rev.errName') : tx.length < 5 ? t('rev.errText') : REV.badLink(n + ' ' + p + ' ' + tx) ? t('rev.errLink') : '';
     err.textContent = m; err.hidden = !m; if (m) return (n ? $('#rText') : $('#rName')).focus();
     REV.add({ n, p, s: stars, t: tx }); cards();
     const f = e.target, box = $('#rpCard'); document.activeElement.blur(); box.style.minHeight = box.offsetHeight + 'px'; f.classList.add('bye');
@@ -26,5 +26,5 @@
   });
   $('#rdOk').addEventListener('click', () => $('#list').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }));
   $('#year').textContent = new Date().getFullYear();
-  render(); REV.resend();
+  render(); REV.onchange = cards; REV.load().then(x => { if (x) cards(); REV.resend(); });
 })();
