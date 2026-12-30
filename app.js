@@ -5,8 +5,8 @@ const SETTINGS = {
   // ჩაწერე CallMeBot-ისგან მიღებული apikey. სანამ ცარიელია, მყიდველს WhatsApp გაეხსნება (ძველი გზა).
   botApiKey: '',
   // Telegram ბოტი: შეკვეთა მყისიერად მოდის Telegram-ზე. token — @BotFather-ისგან, chatId — tg.html გვერდიდან.
-  telegramToken: '9278142363:AAH4yw6Mqh5om85DU_32qH1cxTt3M9hubZ8',
-  telegramChatId: '9293393583',
+  telegramToken: window.XSG_REV.tg.token,
+  telegramChatId: window.XSG_REV.tg.chat,
   // ელფოსტა: ყოველი შეკვეთის ასლი ამ მისამართზე (FormSubmit; პირველ შეკვეთაზე მოვა დასადასტურებელი წერილი — დააჭირე „Activate“).
   orderEmail: '',
   deliveryFee: 10,            // ფიზიკური ნივთის მიწოდება, ₾
@@ -432,11 +432,11 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-gp]'
 function renderMarquee() { const h = t('mq').map(x => `<span>${esc(x)}</span>`).join(''); $('#mq').innerHTML = h + h; }
 
 // ---------- მენიუ ----------
-const MENU = [['#home', 'm.home', ICON.home], ['cat:sale', 'm.sale', ICON.sale], ['#reviews', 'm.reviews', ICON.star], ['news.html', 'nw.menu', ICON.news], ['#faq', 'm.faq', ICON.q], ['#contact', 'nav.contact', ICON.phone]];
+const MENU = [['#home', 'm.home', ICON.home], ['cat:sale', 'm.sale', ICON.sale], ['reviews/', 'm.reviews', ICON.star], ['news.html', 'nw.menu', ICON.news], ['#faq', 'm.faq', ICON.q], ['#contact', 'nav.contact', ICON.phone]];
 function renderMenu() {
   $('#mCats').innerHTML = TILES.map(x => `<a href="${x.k === 'gamepass' ? '#gamepass' : '#catalog'}" class="mCat mc-${x.k}" data-m="${x.k === 'gamepass' ? '#gamepass' : 'cat:' + x.k}">
     <span class="mcI">${ICON[x.k === 'games' ? 'series' : x.k]}</span><b>${esc(t('c.' + x.k))}</b><em>${count(x.k)}</em></a>`).join('');
-  $('#mList').innerHTML = MENU.map(m => `<a href="${m[0].startsWith('#') || m[0].endsWith('.html') ? m[0] : '#catalog'}" data-m="${m[0]}">${m[2]}<span>${esc(t(m[1]))}</span>${m[0].startsWith('cat:') ? `<em>${count(m[0].slice(4))}</em>` : ''}</a>`).join('');
+  $('#mList').innerHTML = MENU.map(m => `<a href="${!m[0].startsWith('cat:') ? m[0] : '#catalog'}" data-m="${m[0]}">${m[2]}<span>${esc(t(m[1]))}</span>${m[0].startsWith('cat:') ? `<em>${count(m[0].slice(4))}</em>` : ''}</a>`).join('');
   const lb = l => `<button data-lang="${l[0]}" aria-pressed="${l[0] === lang}">${FLAG[l[0]]}<span>${esc(l[2])}</span></button>`;
   $('#lmenu').innerHTML = LANGS.map(lb).join('');
   $('#langCur').innerHTML = FLAG[lang] + `<span>${LANGS.find(l => l[0] === lang)[1]}</span>`;
@@ -989,30 +989,13 @@ function applyStatic() {
 }
 
 // ---------- შეფასებები: კარუსელი + ახალი შეფასება ----------
-const BASE_REVIEWS = [
-  { n: 'Badri Kakhidze', p: 'Minecraft Legends', s: 5, t: 'ძალიან კმაყოფილი ვარ Xbox Space Georgia-ს მომსახურებით! ყველა კითხვაზე ამომწურავად მიპასუხეს და ზუსტად ის მივიღე, რაც მინდოდა.' },
-  { n: 'ჯოჯი კორე', p: 'Hogwarts Legacy', s: 5, t: '100% რეკომენდაცია ამ ძალიან მაგარ ხალხს. საუკეთესო ფასები აქვთ მთელ საქართველოში.' },
-  { n: 'Lorne Malvo', p: 'Forza Horizon 5', s: 5, t: 'დეტალურად გიხსნიან ყველაფერს, როგორ უნდა დააინსტალირო, და ნებისმიერ დროს გპასუხობენ.' }
-];
-// მომხმარებლის საკუთარი შეფასებები: მის ტელეფონზე მაშინვე ჩანს, მაღაზიას Telegram-ზე მისდის
-let myRev = []; try { const l = JSON.parse(localStorage.getItem('xsg-myrev') || '[]'); if (Array.isArray(l)) myRev = l.filter(r => r && typeof r.n === 'string' && typeof r.t === 'string' && r.s >= 1 && r.s <= 5).slice(0, 5); } catch (e) {}
-const saveRev = () => { try { localStorage.setItem('xsg-myrev', JSON.stringify(myRev)); } catch (e) {} };
-function sendReview(r) {
-  const body = new URLSearchParams({ chat_id: SETTINGS.telegramChatId, text: `⭐ ახალი შეფასება საიტიდან\n\n${'★'.repeat(r.s)}${'☆'.repeat(5 - r.s)}\nსახელი: ${r.n}${r.p ? `\nშეიძინა: ${r.p}` : ''}\n\n${r.t}`, disable_web_page_preview: 'true' });
-  retry(() => fetch(`https://api.telegram.org/bot${SETTINGS.telegramToken}/sendMessage`, { method: 'POST', body, keepalive: true }).then(x => { if (!x.ok) throw x; r.ok = 1; saveRev(); }));
-}
-const hue = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+// სია, ბარათი და გაგზავნა საერთოა შეფასებების გვერდთან (reviews/) — იხილე reviews.js
+const REV = window.XSG_REV, BASE_REVIEWS = REV.list;
 const rTrack = $('#revTrack'), rDots = $('#revDots');
 function renderReviews() {
-  const list = [...myRev.filter(r => !BASE_REVIEWS.some(b => b.t === r.t)).map(r => ({ ...r, mine: 1 })), ...BASE_REVIEWS];
+  const list = REV.all();
   $('#revSub').textContent = t('rev.sub', BASE_REVIEWS.length);
-  rTrack.innerHTML = list.map(r => `<figure class="rc">
-    <div class="rcTop"><span class="av" style="--h:${hue(r.n)}">${esc((r.n.trim()[0] || '?').toUpperCase())}</span>
-      <div class="who"><b>${esc(r.n)}</b>${r.p ? `<small>${esc(r.p)}</small>` : ''}</div>
-      <span class="rStars" aria-label="${r.s}/5">${'★'.repeat(r.s)}<i>${'★'.repeat(5 - r.s)}</i></span></div>
-    <blockquote>${esc(r.t)}</blockquote>
-    ${r.mine ? `<span class="pend">${esc(t('rev.pending'))}</span>` : '<span class="ver">✓ Xbox Space Georgia</span>'}
-  </figure>`).join('');
+  rTrack.innerHTML = list.map(r => REV.card(r, t('rev.pending'))).join('');
   rDots.innerHTML = list.map((_, i) => `<button type="button" data-d="${i}" aria-label="${i + 1}"></button>`).join('');
   syncDots();
 }
@@ -1044,7 +1027,7 @@ $('#reviewForm').addEventListener('submit', e => {
   const m = !n ? t('rev.errName') : tx.length < 5 ? t('rev.errText') : '';
   err.textContent = m; err.hidden = !m; if (m) return;
   const r = { n, p, s: rStars, t: tx };
-  myRev = [r, ...myRev].slice(0, 5); saveRev(); sendReview(r); renderReviews(); rTrack.scrollTo({ left: 0 }); rHold = Date.now() + 20000;
+  REV.add(r); renderReviews(); rTrack.scrollTo({ left: 0 }); rHold = Date.now() + 20000;
   e.target.reset(); rStars = 5; showRevDone();
 });
 // მადლობის ეკრანი: ფორმა ნელა ქრება, მერე ლოგო 3D-ში ამოდის
@@ -1056,7 +1039,7 @@ function showRevDone() {
   rdT = setTimeout(() => { f.hidden = true; d.hidden = false; box.scrollTop = 0; box.style.minHeight = ''; $('#rdOk').focus({ preventScroll: true }); }, reduce ? 0 : 450);
 }
 $('#rdOk').addEventListener('click', () => { close('#revModal'); $('#reviews').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
-myRev.filter(r => !r.ok).forEach(sendReview);
+REV.resend();
 
 function renderAll() {
   applyStatic(); renderSlides(); renderMarquee(); renderCats(); renderChips(); renderRail(); renderGrid(); renderPlans(); renderMenu(); renderCart(); renderReviews(); renderAiSug();

@@ -2,6 +2,7 @@
 window.I18N = {
 ka: {
   'gw.bar': 'დიდი საახალწლო გათამაშება', 'gw.more': 'ნახე', 'gw.title': 'დიდი საახალწლო გათამაშება', 'gw.sub': 'მიიღე მონაწილეობა ჩვენს Facebook გვერდზე და მოიგე საჩუქარი.', 'gw.p2': 'Game Pass Ultimate, 2 თვე', 'gw.p4': 'კონტროლერის ბატარეა', 'gw.when': 'გამარჯვებული გამოვლინდება', 'gw.date': '10 იანვარს', 'gw.left': 'დარჩა {n} დღე', 'gw.today': 'დღეს!', 'gw.btn': 'მონაწილეობა Facebook-ზე',
+  'rp.title': 'შეაფასე ჩვენი მომსახურება', 'rp.ask': 'ჩვენი თხოვნა იქნება, ამ გვერდზე დაგვიტოვოთ თქვენი შეფასება: როგორ შეაფასებდით ჩვენს მომსახურებას, ფასებს და გარემოს.', 'rp.thx': 'თქვენი აზრი ჩვენთვის ყოველთვის მნიშვნელოვანია. მადლობა დიდი წინასწარ 🩷', 'rp.stars': 'რამდენ ვარსკვლავს დაგვიწერთ?', 'rp.s1': 'ცუდი', 'rp.s2': 'საშუალოზე დაბალი', 'rp.s3': 'საშუალო', 'rp.s4': 'კარგი', 'rp.s5': 'შესანიშნავი', 'rp.others': 'მომხმარებლების შეფასებები', 'rp.shop': 'მაღაზია', 'rp.go': 'მაღაზიის ნახვა',
   'gp.title': 'Game Pass Ultimate', 'gp.sub': 'ასობით თამაში ერთი გამოწერით. აქტივაცია 15–60 წუთში.',
   'gp.st1': 'თამაში Xbox Series X|S-ისთვის', 'gp.st2': 'თამაში Xbox One / One S / One X-ისთვის', 'gp.st3': 'შედის Ultimate-ში, კონსოლზე და PC-ზე',
   'gp.note': '<b>გააქტიურება</b> — შენს პირად Xbox აკაუნტზე, ან მოგცემთ ახალ აკაუნტს, სადაც Game Pass Ultimate უკვე ჩართულია.', 'gp.actTitle': 'სად გავააქტიუროთ?', 'gp.own': 'შენს პირად აკაუნტზე', 'gp.ownD': 'გავააქტიურებთ შენს არსებულ Xbox აკაუნტზე',
@@ -67,6 +68,7 @@ ka: {
 },
 en: {
   'gw.bar': 'Big New Year giveaway', 'gw.more': 'View', 'gw.title': 'Big New Year giveaway', 'gw.sub': 'Enter on our Facebook page and win a gift.', 'gw.p2': 'Game Pass Ultimate, 2 months', 'gw.p4': 'Controller battery', 'gw.when': 'The winner will be announced on', 'gw.date': 'January 10', 'gw.left': 'Days left: {n}', 'gw.today': 'Today!', 'gw.btn': 'Enter on Facebook',
+  'rp.title': 'Rate our service', 'rp.ask': 'Please leave your review on this page: how would you rate our service, prices and atmosphere?', 'rp.thx': 'Your opinion always matters to us. Thank you very much in advance 🩷', 'rp.stars': 'How many stars would you give us?', 'rp.s1': 'Bad', 'rp.s2': 'Below average', 'rp.s3': 'Average', 'rp.s4': 'Good', 'rp.s5': 'Excellent', 'rp.others': 'Customer reviews', 'rp.shop': 'Shop', 'rp.go': 'Visit the shop',
   'gp.title': 'Game Pass Ultimate', 'gp.sub': 'Hundreds of games with one subscription. Activated in 15–60 minutes.',
   'gp.st1': 'games for Xbox Series X|S', 'gp.st2': 'games for Xbox One / One S / One X', 'gp.st3': 'included in Ultimate, on console and PC',
   'gp.note': '<b>Activation</b> — on your own Xbox account, or we give you a new account with Game Pass Ultimate already active.', 'gp.actTitle': 'Where should we activate it?', 'gp.own': 'On your own account', 'gp.ownD': 'We activate it on your existing Xbox account',
@@ -132,6 +134,7 @@ en: {
 },
 ru: {
   'gw.bar': 'Новогодний розыгрыш', 'gw.more': 'Смотреть', 'gw.title': 'Большой новогодний розыгрыш', 'gw.sub': 'Участвуйте на нашей странице в Facebook и выиграйте подарок.', 'gw.p2': 'Game Pass Ultimate, 2 месяца', 'gw.p4': 'Аккумулятор для геймпада', 'gw.when': 'Победитель будет объявлен', 'gw.date': '10 января', 'gw.left': 'Осталось дней: {n}', 'gw.today': 'Сегодня!', 'gw.btn': 'Участвовать в Facebook',
+  'rp.title': 'Оцените наш сервис', 'rp.ask': 'Пожалуйста, оставьте отзыв на этой странице: как бы вы оценили наше обслуживание, цены и атмосферу?', 'rp.thx': 'Ваше мнение всегда важно для нас. Большое спасибо заранее 🩷', 'rp.stars': 'Сколько звёзд вы нам поставите?', 'rp.s1': 'Плохо', 'rp.s2': 'Ниже среднего', 'rp.s3': 'Средне', 'rp.s4': 'Хорошо', 'rp.s5': 'Отлично', 'rp.others': 'Отзывы покупателей', 'rp.shop': 'Магазин', 'rp.go': 'Перейти в магазин',
   'gp.title': 'Game Pass Ultimate', 'gp.sub': 'Сотни игр по одной подписке. Активация за 15–60 минут.',
   'gp.st1': 'игр для Xbox Series X|S', 'gp.st2': 'игр для Xbox One / One S / One X', 'gp.st3': 'входит в Ultimate, на консоли и ПК',
   'gp.note': '<b>Активация</b> — на ваш личный аккаунт Xbox или выдадим новый аккаунт с уже активным Game Pass Ultimate.', 'gp.actTitle': 'Куда активировать?', 'gp.own': 'На ваш личный аккаунт', 'gp.ownD': 'Активируем на вашем существующем аккаунте Xbox',

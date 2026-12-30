@@ -1,0 +1,32 @@
+/* შეფასებების გვერდი */
+body{background:radial-gradient(60% 520px at 50% 0,rgba(227,180,80,.14),transparent 72%),radial-gradient(50% 620px at 0 12%,rgba(124,60,180,.2),transparent 72%),#0a070d;background-repeat:no-repeat;min-height:100vh}
+.rpTop{display:flex;align-items:center;gap:10px;padding:12px max(4vw,16px);max-width:1180px;margin:auto}
+.rpTop .brand{margin-right:auto}
+.rpLang{display:flex;gap:2px}.rpLang button{min-width:36px;min-height:40px;border:0;background:none;color:var(--mute);font:700 13px "Fira Sans",sans-serif;cursor:pointer;border-radius:10px}.rpLang button[aria-pressed=true]{color:var(--gold2);background:rgba(227,180,80,.13)}
+.rpShop{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:12px;border:1px solid var(--line2);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}.rpShop:hover{border-color:var(--gold)}
+.rpMain{max-width:1180px;margin:auto;padding:clamp(14px,4vw,56px) max(4vw,16px) 60px}
+.rpGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:clamp(28px,5vw,76px);align-items:center}
+.rpCrest{width:150px;height:auto;filter:drop-shadow(0 8px 26px rgba(227,180,80,.35))}
+.rpName{margin:14px 0 0;font:700 21px/1.2 "Fira Sans",sans-serif;color:var(--gold2)}
+.rpFive{display:flex;gap:5px;margin:8px 0 20px;font-size:27px;line-height:1;color:#ffd15a;text-shadow:0 0 18px rgba(255,200,70,.55)}.rpFive i{font-style:normal;animation:rpStar .6s cubic-bezier(.2,1.5,.4,1) both}
+.rpFive i:nth-child(2){animation-delay:.1s}.rpFive i:nth-child(3){animation-delay:.2s}.rpFive i:nth-child(4){animation-delay:.3s}.rpFive i:nth-child(5){animation-delay:.4s}
+@keyframes rpStar{from{opacity:0;scale:.2;rotate:-50deg}}
+.rpIntro h1{font-size:clamp(29px,3.7vw,46px);line-height:1.18;color:#fff}
+.rpAsk{margin:16px 0 0;font-size:18px;line-height:1.65;color:#efe6f3;max-width:32em}.rpThx{margin:12px 0 0;font-size:16.5px;line-height:1.6;color:var(--gold2);max-width:32em}
+.rpCard{position:relative;border-radius:26px;background:linear-gradient(168deg,#22142a,#130a18);border:1px solid rgba(227,180,80,.34);box-shadow:0 26px 70px rgba(0,0,0,.5);display:grid;align-items:center;scroll-margin:20px}
+.rpCard .rvForm{padding:28px}
+.rpQ{margin:0;text-align:center;font-weight:700;font-size:17px}
+.rpCard .rate{justify-content:center;gap:4px;margin:10px 0 2px}.rpCard .rate button{width:54px;height:54px;font-size:45px}
+.rpWord{margin:0 0 8px;min-height:1.5em;text-align:center;color:var(--gold2);font-weight:600;font-size:15px}
+.rpCard .btn{min-height:54px;font-size:16.5px}.rpCard .rNote{text-align:center;margin-top:12px}.rpCard .order label{color:#d8cade}
+.rpGo{margin-top:16px;color:var(--gold2);font-weight:600;font-size:15px;text-underline-offset:4px;animation:rdUp .9s 3.1s ease-out both}
+.rpList{margin-top:clamp(46px,7vw,92px);scroll-margin-top:20px}.rpList h2{margin-bottom:20px}
+.rpCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.rpFoot{padding:22px 16px 34px;text-align:center;color:var(--mute);font-size:13px}
+@media(max-width:860px){
+  .rpGrid{grid-template-columns:1fr;gap:20px}.rpIntro{text-align:center}.rpCrest{display:none}.rpName{margin-top:0;font-size:19px}.rpFive{justify-content:center;margin:6px 0 12px;font-size:23px}
+  .rpIntro h1{font-size:25px}.rpAsk{font-size:15px;line-height:1.6;margin:9px auto 0}.rpThx{font-size:14px;margin:8px auto 0}
+  .rpCard .rvForm{padding:20px 16px 18px}.rpCard .rate button{width:50px;height:50px;font-size:42px}.rpCard{border-radius:22px}
+}
+@media(max-width:380px){.rpTop{gap:5px}.rpLang button{min-width:31px;font-size:12px}.rpShop{padding:0 10px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.rpFive i{animation:none}}

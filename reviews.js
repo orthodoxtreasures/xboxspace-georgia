@@ -1,0 +1,33 @@
+// შეფასებები: საერთო ფაილი მთავარი გვერდისა (app.js) და შეფასებების გვერდისთვის (reviews/)
+(() => {
+  // ყველასთვის ხილული შეფასებები. ახლის დასამატებლად: n = სახელი, p = რა შეიძინა, s = ვარსკვლავი, t = ტექსტი
+  const list = [
+  { n: 'Badri Kakhidze', p: 'Minecraft Legends', s: 5, t: 'ძალიან კმაყოფილი ვარ Xbox Space Georgia-ს მომსახურებით! ყველა კითხვაზე ამომწურავად მიპასუხეს და ზუსტად ის მივიღე, რაც მინდოდა.' },
+  { n: 'ჯოჯი კორე', p: 'Hogwarts Legacy', s: 5, t: '100% რეკომენდაცია ამ ძალიან მაგარ ხალხს. საუკეთესო ფასები აქვთ მთელ საქართველოში.' },
+  { n: 'Lorne Malvo', p: 'Forza Horizon 5', s: 5, t: 'დეტალურად გიხსნიან ყველაფერს, როგორ უნდა დააინსტალირო, და ნებისმიერ დროს გპასუხობენ.' }
+];
+  const tg = { token: '9278142363:AAH4yw6Mqh5om85DU_32qH1cxTt3M9hubZ8', chat: '9293393583' }; // Telegram ბოტი: შეკვეთები და შეფასებები
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const hue = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+  // დამწერის საკუთარი შეფასებები: მის ტელეფონზე მაშინვე ჩანს, მაღაზიას Telegram-ზე მისდის
+  let mine = []; try { const l = JSON.parse(localStorage.getItem('xsg-myrev') || '[]'); if (Array.isArray(l)) mine = l.filter(r => r && typeof r.n === 'string' && typeof r.t === 'string' && r.s >= 1 && r.s <= 5).slice(0, 5); } catch (e) {}
+  const save = () => { try { localStorage.setItem('xsg-myrev', JSON.stringify(mine)); } catch (e) {} };
+  const retry = (fn, n = 0) => fn().catch(() => { if (n < 2) setTimeout(() => retry(fn, n + 1), 1500 * (n + 1)); });
+  function send(r) {
+    const body = new URLSearchParams({ chat_id: tg.chat, text: `⭐ ახალი შეფასება საიტიდან\n\n${'★'.repeat(r.s)}${'☆'.repeat(5 - r.s)}\nსახელი: ${r.n}${r.p ? `\nშეიძინა: ${r.p}` : ''}\n\n${r.t}`, disable_web_page_preview: 'true' });
+    retry(() => fetch(`https://api.telegram.org/bot${tg.token}/sendMessage`, { method: 'POST', body, keepalive: true }).then(x => { if (!x.ok) throw x; r.ok = 1; save(); }));
+  }
+  window.XSG_REV = {
+    list, tg,
+    all: () => [...mine.filter(r => !list.some(b => b.t === r.t)).map(r => ({ ...r, mine: 1 })), ...list],
+    add(r) { mine = [r, ...mine].slice(0, 5); save(); send(r); },
+    resend() { mine.filter(r => !r.ok).forEach(send); },
+    card: (r, pending) => `<figure class="rc">
+    <div class="rcTop"><span class="av" style="--h:${hue(r.n)}">${esc((r.n.trim()[0] || '?').replace(/[a-zа-яё]/, c => c.toUpperCase()))}</span>
+      <div class="who"><b>${esc(r.n)}</b>${r.p ? `<small>${esc(r.p)}</small>` : ''}</div>
+      <span class="rStars" aria-label="${r.s}/5">${'★'.repeat(r.s)}<i>${'★'.repeat(5 - r.s)}</i></span></div>
+    <blockquote>${esc(r.t)}</blockquote>
+    ${r.mine ? `<span class="pend">${esc(pending)}</span>` : '<span class="ver">✓ Xbox Space Georgia</span>'}
+  </figure>`
+  };
+})();
