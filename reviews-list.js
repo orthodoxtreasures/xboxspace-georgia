@@ -1,5 +1,6 @@
 // ყველასთვის ხილული შეფასებები — იცვლება ადმინ პანელიდან (⭐ შეფასებები)
 window.XSG_REVIEWS = [
+{"n":"Lasha  kutelia","p":"","s":5,"t":"მადლობა თქვენ კარგები ხართ \nXbox Space Georgia ❤️"},
 {"n":"Tornike Uzilauri","p":"EA FC 25","s":5,"t":"100% სანდო ხალხი არიან და ძალიან კარგი ფასებიცაა ყველაფერზე 10/10"},
 {"n":"Geluka Xvedelize","p":"Assassin’s creed shadow","s":5,"t":"ამათზე ჯიგარი და კარგი ხალხი არარსებობს მაგარი ფასები და კარგი მომსახურეობა❤️❤️❤️❤️"},
 {"n":"Niloloz Bejikoshvili","p":"UFC 5","s":5,"t":"martlaa sandoo daa magarii adamianebi xart  madloba bijebo 🖤"},
