@@ -348,3 +348,4 @@ details.tr .f+.f,details.tr .row2+.row2{margin-top:10px}
 .rvH{margin:4px 0 0;font-size:16px}.rvH small{color:var(--mute);font-weight:500}
 .rvList{display:flex;flex-direction:column;gap:10px}
 .rvIt{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:start;padding:13px 14px;border-radius:15px;border:1px solid var(--line2);background:var(--glass)}.rvIt b{font-size:15px}.rvIt b em{font-style:normal;color:var(--gold);margin-left:6px;letter-spacing:1px}.rvIt small{color:var(--mute)}.rvIt p{grid-column:1/-1;margin:2px 0 0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}.rvIt .btn{min-height:40px;padding:0 13px;font-size:13px}
+.rvIt.wait{border-style:dashed;border-color:rgba(227,180,80,.5)}
