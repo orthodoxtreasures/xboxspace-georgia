@@ -20,10 +20,10 @@
     retry(() => post(true).then(x => x.status === 400 ? post(false) : x).then(x => { if (!x.ok) throw x; r.ok = 1; save(); }));
   }
   // ბრაუზერი reviews-list.js-ს 10 წუთი ინახავს, საიტის აწყობასაც დრო უნდა — ამიტომ ბოლო სიას პირდაპირ საცავიდან ვკითხულობთ, თუ არა და საიტიდან, ქეშის გარეშე
-  const RAW = 'https://raw.githubusercontent.com/orthodoxtreasures/xboxspace-georgia/main/reviews-list.js';
-  const grab = u => { const c = new AbortController(), k = setTimeout(() => c.abort(), 5000); return fetch(`${u}?x=${Math.floor(Date.now() / 15000)}`, { signal: c.signal }).then(x => { if (!x.ok) throw x; return x.text(); }).then(s => { const l = JSON.parse(s.slice(s.indexOf('['), s.lastIndexOf(']') + 1)); if (!Array.isArray(l) || !l.every(r => r && typeof r.n === 'string' && typeof r.t === 'string' && r.s >= 1 && r.s <= 5)) throw 0; return l; }).finally(() => clearTimeout(k)); };
+  const REPO = 'https://api.github.com/repos/orthodoxtreasures/xboxspace-georgia/contents/reviews-list.js';
+  const grab = u => { const c = new AbortController(), k = setTimeout(() => c.abort(), 5000); return fetch(`${u}?x=${Math.floor(Date.now() / 15000)}`, { signal: c.signal, cache: 'no-store', headers: { Accept: u === REPO ? 'application/vnd.github.raw' : '*/*' } }).then(x => { if (!x.ok) throw x; return x.text(); }).then(s => { const l = JSON.parse(s.slice(s.indexOf('['), s.lastIndexOf(']') + 1)); if (!Array.isArray(l) || !l.every(r => r && typeof r.n === 'string' && typeof r.t === 'string' && r.s >= 1 && r.s <= 5)) throw 0; return l; }).finally(() => clearTimeout(k)); };
   window.XSG_REV = {
-    refresh: done => grab(RAW).catch(() => grab('/reviews-list.js')).then(l => { if (JSON.stringify(l) !== JSON.stringify(list)) { list.splice(0, list.length, ...l); done(); } }).catch(() => {}),
+    refresh: done => grab(REPO).catch(() => grab('/reviews-list.js')).then(l => { if (JSON.stringify(l) !== JSON.stringify(list)) { list.splice(0, list.length, ...l); done(); } }).catch(() => {}),
     list, tg,
     all: () => [...mine.filter(r => !list.some(b => same(b, r))).map(r => ({ ...r, mine: 1 })), ...list],
     // საჯარო შეფასებების რაოდენობა და ნამდვილი საშუალო
